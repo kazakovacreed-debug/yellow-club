@@ -499,16 +499,29 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .jf .btn{width:100%;font-size:16px;padding:17px}
 .jf .msg{font-size:14px;text-align:center;min-height:1em;color:var(--ink)}
 .jf .msg.err{color:#d6336c}
-.pk{display:grid;gap:10px;margin-top:20px}
-.pk-sub{font-size:14px;color:var(--mute);text-align:center;margin:0 0 2px}
-.pk-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;padding:17px;border-radius:16px;font:700 16px var(--text);text-decoration:none;color:#fff;transition:transform .15s}
+.pk{margin-top:22px;text-align:left}
+.pk-title{margin:0 0 8px 4px;font:800 clamp(21px,6vw,28px)/1.08 var(--display);letter-spacing:-.03em;text-transform:uppercase;color:var(--ink)}
+.pk-sub{margin:0 0 20px 4px;color:var(--mute);font:600 16px/1.4 var(--text)}
+.pk-btn{display:flex;align-items:center;gap:14px;min-height:76px;padding:0 20px 0 12px;border-radius:20px;color:#fff;text-decoration:none;font:800 21px/1 var(--display);letter-spacing:-.02em;text-transform:uppercase;transition:transform .15s,filter .15s;box-sizing:border-box}
+.pk-btn+.pk-btn{margin-top:12px}
 .pk-btn:active{transform:scale(.98)}
-.pk-btn svg{width:22px;height:22px;fill:currentColor;flex:none}
-.pk-tg{background:#2AABEE}
-.pk-max{background:linear-gradient(135deg,#4a2cff,#a23cff)}
+@media (hover:hover){.pk-btn:hover{filter:brightness(1.08);transform:translateY(-2px)}}
+.pk-ic{display:grid;place-items:center;flex:0 0 auto;width:54px;height:54px;border-radius:15px;background:rgba(255,255,255,.2)}
+.pk-ic svg{width:30px;height:30px;fill:#fff}
+.pk-tg{background:#2AABEE;box-shadow:0 10px 26px rgba(42,171,238,.38)}
+.pk-tg .pk-ic svg{margin-left:-3px}
+.pk-max{background:linear-gradient(120deg,#2F7BFF 0%,#6A4DFF 55%,#A64BFF 100%);box-shadow:0 10px 26px rgba(106,77,255,.38)}
+.legal{background:var(--ink);color:rgba(255,250,235,.7);padding:40px 0 calc(100px + env(safe-area-inset-bottom));font:400 13px/1.5 var(--text)}
+@media (min-width:900px){.legal{padding-bottom:40px}}
+.legal p{margin:0 0 4px}
+.legal ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+.legal ul a{color:#FFFAEB;text-decoration:underline;text-decoration-color:rgba(255,250,235,.35);text-underline-offset:3px}
+.legal .meta{margin:18px 0;color:rgba(255,250,235,.5);font:500 12px/1.45 var(--text)}
+.legal .care{display:inline-block;margin-top:4px;padding:10px 14px;border:1.5px solid rgba(255,250,235,.25);border-radius:12px;color:var(--y);font-weight:800;text-decoration:none}
 #join-dlg{border:0;padding:0;border-radius:28px;max-width:min(520px,calc(100vw - 24px));width:100%;background:transparent}
 #join-dlg::backdrop{background:rgba(20,10,51,.6);backdrop-filter:blur(4px)}
 #join-dlg .join-box{position:relative;box-shadow:none}
+#join-dlg .pk{margin-top:0}
 #join-dlg .x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--mute)}
 </style>
 </head>
@@ -663,12 +676,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 
 <dialog id="join-dlg" aria-label="Марафон за 990 ₽"><div class="join-box">
   <button class="x" type="button" aria-label="Закрыть" data-close>×</button>
-  <div class="eyebrow">Тестовая неделя</div>
-  <h2>расти вместе <em>с жёлтым</em></h2>
-  <div class="join-price">990 ₽<small>7 дней марафона: уроки, Айра, капитан и команда</small></div>
   <div data-jf="попап"></div>
 </div></dialog>
 <footer class="wrap foot"><span>Расти вместе с <b>жёлтым</b></span><a href="variant-b.html" style="color:var(--purple)">Вариант Б →</a><span id="updated"></span></footer>
+<footer class="legal"><div class="wrap">
+  <div>
+    <p>ИП Шакуров Айрат Нурисламович</p>
+    <p>ИНН 110313311451 · ОГРНИП 318169000019705</p>
+    <p>Лицензия № Л035-01272-16/04055243 от 23.12.2025</p>
+  </div>
+  <ul>
+    <li><a href="https://monstersreels.online/pl/fileservice/user/file/download/h/947a1520fd7af1d17caf9713731b2784.pdf" target="_blank" rel="noopener">Публичная оферта</a></li>
+    <li><a href="https://monstersreels.online/pl/fileservice/user/file/download/h/84eb4bff9b59275ef4a85c98b0743ab1.pdf" target="_blank" rel="noopener">Политика конфиденциальности</a></li>
+    <li><a href="https://monstersreels.online/soglasie" target="_blank" rel="noopener">Согласие на обработку данных</a></li>
+    <li><a href="https://monstersreels.online/soglasie_rassilka" target="_blank" rel="noopener">Согласие на рассылку</a></li>
+    <li><a href="https://airatshakurov.com/education" target="_blank" rel="noopener">Сведения об образовательной организации</a></li>
+  </ul>
+  <p class="meta">* Instagram принадлежит компании Meta Platforms Inc., деятельность которой признана экстремистской и&nbsp;запрещена на&nbsp;территории Российской Федерации.</p>
+  <a class="care" href="https://t.me/shakurov_airat" target="_blank" rel="noopener">Отдел заботы в Telegram →</a>
+</div></footer>
 
 <dialog id="dlg"><button class="x" aria-label="Закрыть">×</button><div id="dlg-body"></div></dialog>
 
@@ -1149,9 +1175,10 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
   document.querySelectorAll('[data-jf]').forEach((box) => {
     const where = box.dataset.jf;
     box.innerHTML = `<div class="pk">
-      <p class="pk-sub">Где тебе удобнее? Выбери мессенджер — оплата и доступ к марафону в боте обучения</p>
-      <a class="pk-btn pk-tg" href="${BOT_LINK}?ch=tg&${BOT_UTM}" data-platform="tg" data-goal="pay_tg">${IC_TG}<span>Оплатить в Telegram</span></a>
-      <a class="pk-btn pk-max" href="${BOT_LINK}?ch=max&${BOT_UTM}" data-platform="max" data-goal="pay_max">${IC_MAX}<span>Оплатить в MAX</span></a>
+      <h3 class="pk-title">Где вам удобнее?</h3>
+      <p class="pk-sub">Выберите мессенджер, чтобы перейти в&nbsp;бот обучения</p>
+      <a class="pk-btn pk-tg" href="${BOT_LINK}?ch=tg&${BOT_UTM}" data-platform="tg" data-goal="pay_tg"><span class="pk-ic">${IC_TG}</span><span>В Telegram</span></a>
+      <a class="pk-btn pk-max" href="${BOT_LINK}?ch=max&${BOT_UTM}" data-platform="max" data-goal="pay_max"><span class="pk-ic">${IC_MAX}</span><span>В MAX</span></a>
     </div>`;
     box.querySelectorAll('[data-goal]').forEach((a) => a.addEventListener('click', () => goal(a.dataset.goal, { where })));
   });
