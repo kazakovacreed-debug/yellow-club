@@ -313,6 +313,55 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 @media (max-width:699px){.goal-ticks span:nth-child(2),.goal-ticks span:nth-child(4){display:none}}
 .goal-cap b{color:var(--y);font:800 17px/1 var(--display);letter-spacing:-.01em;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.goal-fill,.goal-dot{transition:none;animation:none}}
+
+/* ===== правки Айрата 29.11 ===== */
+/* 1. Айрат наверху мобильной версии */
+.founder{display:none}
+@media (max-width:699px){
+  .founder{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 auto 22px}
+  .founder img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--y);box-shadow:0 10px 40px -8px rgba(255,214,10,.55)}
+  .founder b{display:block;color:#FFF7F0;font:800 16px/1.2 var(--text)}
+  .founder span{display:block;color:rgba(255,247,240,.7);font:500 13px/1.3 var(--text)}
+}
+/* 2. аватарки людей в кругляшках сфер */
+.bub .ppl{display:flex;justify-content:center;margin:0 auto 8px}
+.bub .ppl img{width:clamp(30px,3.4vw,46px);height:clamp(30px,3.4vw,46px);border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-10px;box-shadow:0 6px 14px -6px rgba(20,10,51,.5);background:var(--y3)}
+.bub .ppl img:first-child{margin-left:0}
+@media (max-width:640px){.bub .ppl img{width:34px;height:34px;margin-left:-9px}}
+/* 3. миллионники: обложки роликов как в Instagram */
+.mil .rl{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.mil .rl::-webkit-scrollbar{display:none}
+.mil .rl a{position:relative;flex:0 0 112px;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#222 center/cover;text-decoration:none}
+.mil .rl a img{display:block;width:100%;height:100%;object-fit:cover}
+.mil .rl a::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.mil .rl .vw{position:absolute;left:7px;bottom:6px;z-index:1;display:flex;align-items:center;gap:4px;color:#fff;font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.mil .rl .vw svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.mil .rl a.nocov{background:var(--grad)}.mil .rl a.nocov img{filter:blur(6px) saturate(1.2);transform:scale(1.25);opacity:.85}
+@media (max-width:640px){.mil li{flex-wrap:wrap}.mil .b{flex-basis:calc(100% - 114px)}.mil .rl{margin-left:-62px;margin-right:-4px}.mil .rl a{flex-basis:104px}}
+/* 4. кнопки «расти вместе» и форма */
+.join-cta{margin:34px auto 0;padding:22px 24px;border-radius:24px;background:var(--card);box-shadow:var(--sh);display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;max-width:900px}
+.join-cta p{margin:0;font:700 clamp(16px,1.6vw,20px)/1.3 var(--text);color:var(--ink);flex:1 1 280px}
+.join-cta.dark{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);box-shadow:none;backdrop-filter:blur(6px)}
+.join-cta.dark p{color:#FFF7F0}
+.btn-join{display:inline-block;text-decoration:none;text-align:center;box-shadow:0 10px 30px -10px rgba(255,190,0,.9)}
+.mission-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#join-s{padding-top:40px}
+.join-box{max-width:620px;margin:0 auto;padding:30px 26px;border-radius:28px;background:var(--card);box-shadow:var(--sh);text-align:center}
+.join-box h2{margin-bottom:6px}
+.join-price{font:900 clamp(34px,5vw,48px)/1 var(--display);color:var(--ink);margin:14px 0 4px}
+.join-price small{display:block;font:600 14px/1.3 var(--text);color:var(--mute);margin-top:6px}
+.jf{display:grid;gap:10px;margin-top:20px;text-align:left}
+.jf input[type=text],.jf input[type=email],.jf input[type=tel]{width:100%;box-sizing:border-box;font:500 16px var(--text);padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.jf input:focus{outline:2px solid var(--y);border-color:transparent}
+.jf .ok{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--mute);line-height:1.35}
+.jf .ok input{margin-top:2px;accent-color:var(--ink)}
+.jf .btn{width:100%;font-size:16px;padding:17px}
+.jf .msg{font-size:14px;text-align:center;min-height:1em;color:var(--ink)}
+.jf .msg.err{color:#d6336c}
+#join-dlg{border:0;padding:0;border-radius:28px;max-width:min(520px,calc(100vw - 24px));width:100%;background:transparent}
+#join-dlg::backdrop{background:rgba(20,10,51,.6);backdrop-filter:blur(4px)}
+#join-dlg .join-box{position:relative;box-shadow:none}
+#join-dlg .x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -323,9 +372,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
   <canvas id="dust" aria-hidden="true"></canvas>
   <div id="pills"></div>
   <div class="mission-in">
+    <div class="founder"><img src="https://t.me/i/userpic/320/airatshakurov.jpg" alt="Айрат Шакуров" width="96" height="96" onerror="this.onerror=null;this.src='photos/captains/airat.jpg'"><div><b>Айрат Шакуров</b><span>основатель Жёлтого клуба</span></div></div>
     <div class="eyebrow">Миссия клуба</div>
     <h2 id="h-mission">миллион счастливых людей <em>с Жёлтым</em></h2>
-    <div class="mission-cta"><button class="btn" data-go="cases-s">Смотреть кейсы</button></div>
+    <div class="mission-cta"><a class="btn btn-join" href="#join-s" data-join="1-миссия">Хочу так же · 990 ₽</a><button class="btn ghost" data-go="cases-s">Смотреть кейсы</button></div>
   </div>
 </section>
 
@@ -344,6 +394,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
   <div class="eyebrow rv">Сегментация · сферы жизни</div>
   <h2 class="rv">в каких <em>сферах</em> растём</h2>
     <div class="bubbles" id="bubbles"></div>
+  <div class="join-cta rv"><p>Найди свою сферу — и расти в ней вместе с нами</p><a class="btn btn-join" href="#join-s" data-join="2-сферы">Погнали вместе</a></div>
 </div></section>
 
 
@@ -354,6 +405,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
   <p class="lead rv" id="mil-lead"></p>
   <ol class="mil" id="mil"></ol>
   <div class="more"><button class="btn" id="more-mil">Показать всех</button></div>
+  <div class="join-cta rv"><p>Каждый из них начинал с первого ролика. Хочешь свой миллионник?</p><a class="btn btn-join" href="#join-s" data-join="3-миллионники">Хочу свой миллионник</a></div>
 </div></section>
 
 <header class="hero" id="top">
@@ -376,6 +428,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
       <div class="goal-ticks"><span style="left:0">0</span><span style="left:25%">250 000</span><span style="left:50%">500 000</span><span style="left:75%">750 000</span><span style="left:100%">1 000 000</span></div>
       <div class="goal-cap"><span>Мы прошли <b id="goal-pct">0,2%</b> пути — и это уже достижение</span><span>Цель — <b>1 000 000</b> счастливых историй</span></div>
     </div>
+
+  <div class="join-cta rv dark"><p>Стань следующей счастливой историей на пути к миллиону</p><a class="btn btn-join" href="#join-s" data-join="4-путь-к-миллиону">Стать историей</a></div>
 </div></section>
 
 <section id="cases-s"><div class="wrap">
@@ -388,6 +442,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
   </div>
   <div class="tiers" id="tiers"></div>
   <p class="note" id="tiers-note"></p>
+  <div class="join-cta rv"><p>Хочешь такие же результаты? Расти вместе с нами</p><a class="btn btn-join" href="#join-s" data-join="5-кейсы">Расти вместе с Жёлтым</a></div>
 </div></section>
 
 
@@ -402,6 +457,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
   <div class="more"><button class="btn" id="more-v">Показать ещё</button></div>
 </div></section>
 
+
+<section id="join-s"><div class="wrap">
+  <div class="join-box rv">
+    <div class="eyebrow">Тестовая неделя</div>
+    <h2>расти вместе <em>с жёлтым</em></h2>
+    <div class="join-price">990 ₽<small>тестовая неделя в Жёлтом клубе</small></div>
+    <div data-jf="6-форма-внизу"></div>
+  </div>
+</div></section>
+
+<dialog id="join-dlg" aria-label="Тестовая неделя за 990 ₽"><div class="join-box">
+  <button class="x" type="button" aria-label="Закрыть" data-close>×</button>
+  <div class="eyebrow">Тестовая неделя</div>
+  <h2>расти вместе <em>с жёлтым</em></h2>
+  <div class="join-price">990 ₽<small>тестовая неделя в Жёлтом клубе</small></div>
+  <div data-jf="попап"></div>
+</div></dialog>
 <footer class="wrap foot"><span>Расти вместе с <b>жёлтым</b></span><a href="variant-b.html" style="color:var(--purple)">Вариант Б →</a><span id="updated"></span></footer>
 
 <dialog id="dlg"><button class="x" aria-label="Закрыть">×</button><div id="dlg-body"></div></dialog>
@@ -661,11 +733,20 @@ const SPH_ICON = {
 const sph = S.bySphere.filter(([k, , n]) => n > 0);
 const maxS = Math.max(...sph.filter((s) => s[0] !== 'other').map((s) => s[2]));
 const spots = [[50, 46], [20, 26], [80, 26], [28, 76], [72, 78], [8, 58], [92, 56], [50, 12], [12, 90]];
+// в каждом кругляшке — живые люди этой сферы (с фото, самые большие аккаунты)
+function sphPpl(k) {
+  const accBy = sphPpl.m || (sphPpl.m = Object.fromEntries(D.accounts.filter((a) => a.photo && !a.gone).map((a) => [a.handle, a])));
+  const seen = new Set(), list = [];
+  D.cases.forEach((c) => { if (c.sphere === k) (c.instagram || []).forEach((h) => { const a = accBy[h]; if (a && !seen.has(h)) { seen.add(h); list.push(a); } }); });
+  list.sort((a, b) => (b.followers || 0) - (a.followers || 0));
+  const top = list.slice(0, k === 'other' ? 4 : 3);
+  return top.length ? `<span class="ppl">${top.map((a) => `<img src="${esc(a.photo)}" alt="" loading="lazy">`).join('')}</span>` : '';
+}
 $('#bubbles').innerHTML = sph.map(([k, l, n], i) => {
   const other = k === 'other';
   const size = other ? 150 : 90 + 150 * Math.sqrt(n / maxS); const [x, y] = other ? [88, 88] : spots[i % spots.length];
   return `<button class="bub rv ${k === 'other' ? 'dim' : ''}" data-sphere="${k}" style="width:${size}px;height:${size}px;left:calc(${x}% - ${size / 2}px);top:calc(${y}% - ${size / 2}px);animation-delay:${-i * 0.9}s">
-    <span>${SPH_ICON[k] ? `<span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true">${SPH_ICON[k]}</svg></span>` : ''}<b>${n}</b><span>${esc(l)}</span></span></button>`;
+    <span>${sphPpl(k)}<b>${n}</b><span>${esc(l)}</span></span></button>`;
 }).join('');
 $('#bubbles').onclick = (e) => { const b = e.target.closest('[data-sphere]'); if (b) { setFilter('sphere', b.dataset.sphere); $('#cases-s').scrollIntoView({ behavior: 'smooth' }); } };
 
@@ -739,6 +820,8 @@ render(true);
 const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
 {
   const PH = Object.fromEntries(D.accounts.filter((a) => a.photo).map((a) => [a.handle, a.photo]));
+  // просмотры как в сетке Instagram: «49,3 млн», «2 млн»
+  const igViews = (v) => (Math.floor(v / 1e5) / 10).toFixed(1).replace('.', ',').replace(',0', '') + ' млн';
   const milPh = (c) => (c.instagram || []).map((h) => PH[h]).find(Boolean);
   const people = D.cases.filter((c) => c.sourceGroup === 'Рилсы-миллионники' && milPh(c)) // только с фото
     .sort((a, b) => ((b.reels[0].views || 0) - (a.reels[0].views || 0)));
@@ -749,7 +832,7 @@ const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
     $('#mil').innerHTML = people.slice(0, milAll ? 999 : 6).map((c, i) => `<li><span class="n">${i + 1}</span><span class="mav"><img src="${esc(milPh(c))}" alt="" loading="lazy"></span><div class="b">
       <div class="nm">${esc(c.name)}${c.niche ? ` <small>· ${esc(c.niche)}</small>` : ''}</div>
       <div style="font-size:13px;color:var(--mute)">${(c.instagram || []).map((h) => `<a href="https://www.instagram.com/${esc(h)}/" target="_blank" rel="noopener" style="color:inherit">@${esc(h)}</a>`).join(' ')}${c.team ? ` · «${esc(c.team)}»` : ''}</div>
-      <div class="ch">${c.reels.map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener">▶ ${r.views ? esc(mln(r.views)) : 'миллионник'}</a>`).join('')}</div>
+      <div class="rl">${c.reels.map((r) => { const code = (/\/reel\/([^/?]+)/.exec(r.url) || [])[1]; return `<a href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="Открыть ролик, ${r.views ? esc(igViews(r.views)) : 'миллионник'} просмотров">${code ? `<img src="photos/reels/${esc(code)}.jpg" alt="" loading="lazy" data-av="${esc(milPh(c))}" onerror="this.onerror=null;this.parentNode.classList.add('nocov');this.src=this.dataset.av">` : ''}<span class="vw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>${r.views ? esc(igViews(r.views)) : '1 млн+'}</span></a>`; }).join('')}</div>
       ${c.reels.some((r) => r.maybeBeforeClub) || /⚠️/.test(c.text) ? `<div class="warn">⚠️ ${esc(c.text.split('⚠️')[1] || 'ролик, возможно, снят до клуба — проверить').trim()}</div>` : ''}
     </div></li>`).join('');
     $('#more-mil').hidden = milAll || people.length <= 6; $('#more-mil').textContent = `Ещё ${people.length - 6} ${plural(people.length - 6, 'человек', 'человека', 'человек')}`;
@@ -825,6 +908,57 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
   var s=pct<1?pct.toFixed(pct<0.1?2:1):Math.round(pct)+''; document.getElementById('goal-pct').textContent=s.replace('.',',')+'%';
   var go=function(){fill.style.width=pct+'%';dot.style.left='max(10px,'+pct+'%)';};
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();io.disconnect();}});io.observe(document.getElementById('goal'));}else go();
+})();
+</script>
+
+<script>
+/* ===== Тестовая неделя 990 ₽: форма, попап, Яндекс Метрика ===== */
+// Ссылка на оплату (боевая) — от Кирилла. Пока пусто, кнопка показывает «подключается».
+const PAY_URL = '';
+// Номер счётчика Яндекс Метрики — от Айрата/Кирилла. Пока пусто, Метрика не грузится.
+const YM_ID = 0;
+if (YM_ID) {
+  (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); }; m[i].l = 1 * new Date();
+    k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a); })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+  ym(YM_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+}
+const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachGoal', name, params); } catch (_) {} };
+(function () {
+  const esc2 = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  document.querySelectorAll('[data-jf]').forEach((box) => {
+    const where = box.dataset.jf;
+    box.innerHTML = `<form class="jf" novalidate>
+      <input type="text" name="name" placeholder="Имя" autocomplete="name" required>
+      <input type="email" name="email" placeholder="E-mail" autocomplete="email" inputmode="email" required>
+      <input type="tel" name="phone" placeholder="Телефон" autocomplete="tel" inputmode="tel" required>
+      <label class="ok"><input type="checkbox" name="ok" required><span>Согласен(на) на обработку персональных данных</span></label>
+      <button class="btn" type="submit">Купить неделю за 990 ₽</button>
+      <div class="msg" role="status"></div></form>`;
+    const form = box.querySelector('form'), msg = form.querySelector('.msg');
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      const bad = !d.name.trim() ? 'Напиши имя' : !/^\S+@\S+\.\S+$/.test(d.email) ? 'Проверь e-mail' : (d.phone.replace(/\D/g, '').length < 10) ? 'Проверь телефон' : !d.ok ? 'Нужно согласие на обработку данных' : '';
+      msg.className = 'msg' + (bad ? ' err' : ''); msg.textContent = bad;
+      if (bad) return;
+      goal('join_submit', { where });
+      if (PAY_URL) { location.href = PAY_URL; return; }
+      msg.textContent = 'Оплата подключается — скоро здесь откроется страница оплаты.';
+    };
+  });
+  const dlg = document.getElementById('join-dlg');
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-join]');
+    if (a) {
+      goal('join_click', { button: a.dataset.join });
+      // попап; если браузер не умеет — ссылка сама прокрутит к форме внизу
+      if (dlg && typeof dlg.showModal === 'function') {
+        try { e.preventDefault(); dlg.showModal(); goal('join_popup'); setTimeout(() => dlg.querySelector('input')?.focus(), 50); } catch (_) { location.hash = 'join-s'; }
+      }
+      return;
+    }
+    if (e.target.closest('[data-close]') || e.target === dlg) dlg.close();
+  });
 })();
 </script>
 </body>
