@@ -94,16 +94,16 @@ const dm=s=>s?new Date(s).toLocaleDateString('ru-RU',{day:'numeric',month:'short
 function cat(p){if(p.st!=='active')return null;if(p.o)return'out';if(p.q30)return'bad';if(p.q7)return'mid';return'ok'}
 const rows=D.chats.map(c=>{const r={n:c.n,cap:c.cap,net:c.net,link:c.link,ppl:c.ppl,ok:0,mid:0,bad:0,out:0,act:0,left:0};
 c.ppl.forEach(p=>{const k=cat(p);if(k){r[k]++;r.act++}else if(p.st==='finished'&&p.e>=NOV0&&p.e<NOV1)r.left++});
-r.pq=r.act?Math.round((r.mid+r.bad+r.out)/r.act*100):0;r.sus=r.act>=15&&r.ok===0;return r}).filter(r=>r.act>0||r.left>0);
-const T=rows.reduce((a,r)=>{['act','ok','mid','bad','out','left'].forEach(k=>a[k]+=r[k]);return a},{act:0,ok:0,mid:0,bad:0,out:0,left:0});
-document.getElementById('sub').textContent=`${rows.length} чатов команд · данные админки на ${D.checked}. Нажми на строку — откроется список людей.`;
+r.sus=r.act>=15&&r.ok===0;r.pq=r.sus?-1:r.act?Math.round((r.mid+r.bad+r.out)/r.act*100):0;return r}).filter(r=>r.act>0||r.left>0);
+const R=rows.filter(r=>!r.sus);const T=R.reduce((a,r)=>{['act','ok','mid','bad','out','left'].forEach(k=>a[k]+=r[k]);return a},{act:0,ok:0,mid:0,bad:0,out:0,left:0});
+document.getElementById('sub').textContent=`${rows.length} чатов команд · данные админки на ${D.checked}. Цифры наверху — по ${R.length} чатам, где бот видит сообщения. Нажми на строку — откроется список людей.`;
 const pc=k=>T.act?Math.round(T[k]/T.act*100)+'%':'';
 document.getElementById('kpis').innerHTML=[
 ['',fmt(T.act),'в клубе сейчас'],['ok',fmt(T.ok),'общаются · '+pc('ok')],['mid',fmt(T.mid),'затихли 7+ дней · '+pc('mid')],
 ['bad',fmt(T.bad),'молчат весь ноябрь · '+pc('bad')],['grey',fmt(T.out),'не в чате · '+pc('out')],['',fmt(T.left),'слились в ноябре']
 ].map(([c,b,s])=>`<div class="kpi ${c}"><b>${b}</b><span>${s}</span></div>`).join('');
 const sus=rows.filter(r=>r.sus).length;
-document.getElementById('note').textContent='Активность в чате админка считает по сообщениям, которые видит бот.'+(sus?` В ${sus} чатах никто не «общается» — возможно, бот там не видит сообщений, проверь вручную.`:'')+' Слились в ноябре — у кого срок в клубе закончился в ноябре и не продолжился.';
+document.getElementById('note').textContent='Активность в чате админка считает по сообщениям, которые видит бот.'+(sus?` В ${sus} чатах бот не увидел ни одного сообщения за неделю — там молчунов по админке не определить, они помечены «нет данных» и не входят в цифры наверху.`:'')+' Слились в ноябре — у кого срок в клубе закончился в ноябре и не продолжился.';
 let sortK='pq',sortD=-1,filt='all',q='',open=new Set();
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function person(p){const tg=p.tg?`<a href="https://t.me/${esc(p.tg)}" target="_blank">@${esc(p.tg)}</a>`:'';
@@ -112,16 +112,16 @@ const ig=p.ig?`<a href="${esc(p.ig.startsWith('http')?p.ig:'https://instagram.co
 const img=p.ph?`<img loading="lazy" src="${esc(p.ph)}" onerror="this.style.visibility='hidden'">`:'<img alt="">';
 const d=p.e?`<span class="d">в клубе до ${dm(p.e)}</span>`:'';
 return `<span class="p">${img}${esc(p.n)} ${tg} ${vk} ${ig} ${d}</span>`}
-function detail(r){const g={ok:[],mid:[],bad:[],out:[],left:[]};r.ppl.forEach(p=>{const k=cat(p);if(k)g[k].push(p);else if(p.st==='finished'&&p.e>=NOV0&&p.e<NOV1)g.left.push(p)});
-const L=[['bad','Молчат весь ноябрь','var(--bad)'],['mid','Затихли 7+ дней','var(--mid)'],['out','Не в чате','var(--grey)'],['ok','Общаются','var(--ok)'],['left','Слились в ноябре','#555']];
+function detail(r){const g={ok:[],mid:[],bad:[],out:[],left:[]};g.inchat=[];r.ppl.forEach(p=>{const k=cat(p);if(k){g[k].push(p);if(k!=='out')g.inchat.push(p)}else if(p.st==='finished'&&p.e>=NOV0&&p.e<NOV1)g.left.push(p)});
+const L=r.sus?[['out','Не в чате','var(--grey)'],['inchat','В чате (активность не видна)','#555'],['left','Слились в ноябре','#555']]:[['bad','Молчат весь ноябрь','var(--bad)'],['mid','Затихли 7+ дней','var(--mid)'],['out','Не в чате','var(--grey)'],['ok','Общаются','var(--ok)'],['left','Слились в ноябре','#555']];
 return L.filter(([k])=>g[k].length).map(([k,t,c])=>`<div class="grp"><h4 style="color:${c}">${t} · ${g[k].length}</h4><div class="ppl">${g[k].map(person).join('')}</div></div>`).join('')+(r.link?`<a href="${esc(r.link)}" target="_blank">Открыть чат →</a>`:'')}
 function render(){let rs=rows.filter(r=>filt==='all'||(filt==='hot'?r.pq>=50:r.net===filt));
 if(q){const Q=q.toLowerCase();rs=rs.filter(r=>(r.n+' '+r.cap).toLowerCase().includes(Q)||r.ppl.some(p=>(p.n+' '+p.tg).toLowerCase().includes(Q.replace('@',''))))}
 rs.sort((a,b)=>{const x=a[sortK],y=b[sortK];return(typeof x==='string'?x.localeCompare(y):x-y)*sortD});
 document.getElementById('tb').innerHTML=rs.map(r=>{const id=esc(r.n);const w=k=>r.act?(r[k]/r.act*100):0;
-return `<tr class="row" data-id="${id}"><td><div class="t">${esc(r.n)}<span class="net ${r.net==='vk'?'vk':''}">${r.net==='vk'?'VK':'TG'}</span></div><div class="c">${esc(r.cap||'без капитана')}${r.sus?' <span class="warn">· проверить бота</span>':''}</div></td>
-<td>${r.act}</td><td style="color:var(--ok)">${r.ok}</td><td style="color:var(--mid)">${r.mid}</td><td style="color:var(--bad)">${r.bad}</td><td style="color:var(--grey)">${r.out}</td><td class="hide-m">${r.left||''}</td>
-<td class="pct" style="color:${r.pq>=60?'var(--bad)':r.pq>=40?'var(--mid)':'var(--ok)'}">${r.pq}%</td>
+return `<tr class="row" data-id="${id}"><td><div class="t">${esc(r.n)}<span class="net ${r.net==='vk'?'vk':''}">${r.net==='vk'?'VK':'TG'}</span></div><div class="c">${esc(r.cap||'без капитана')}${r.sus?' <span class="warn">· бот не видит сообщений</span>':''}</div></td>
+<td>${r.act}</td>${r.sus?'<td colspan="3" style="text-align:center;color:var(--mut)">нет данных бота о сообщениях</td>':`<td style="color:var(--ok)">${r.ok}</td><td style="color:var(--mid)">${r.mid}</td><td style="color:var(--bad)">${r.bad}</td>`}<td style="color:var(--grey)">${r.out}</td><td class="hide-m">${r.left||''}</td>
+<td class="pct" style="color:${r.sus?'var(--mut)':r.pq>=60?'var(--bad)':r.pq>=40?'var(--mid)':'var(--ok)'}">${r.sus?'—':r.pq+'%'}</td>
 <td class="hide-m"><div class="bar"><i style="width:${w('ok')}%;background:var(--ok)"></i><i style="width:${w('mid')}%;background:var(--mid)"></i><i style="width:${w('bad')}%;background:var(--bad)"></i><i style="width:${w('out')}%;background:var(--grey)"></i></div></td></tr>`+
 (open.has(r.n)?`<tr class="det"><td colspan="9">${detail(r)}</td></tr>`:'')}).join('')}
 document.getElementById('tb').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr.row');if(!tr)return;const n=rows.find(r=>esc(r.n)===tr.dataset.id).n;open.has(n)?open.delete(n):open.add(n);render()});
