@@ -152,6 +152,7 @@ const T = JSON.parse(document.getElementById('team').textContent);
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const kfmt = (n) => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.', ',').replace(',0', '') + ' млн' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace('.', ',').replace(',0', '') + 'K' : String(n);
+const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c; };
 const dfmt = (d) => d ? new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : '';
 const M = T.members; const cap = M.find((m) => m.h === T.captainIg);
 const others = M.filter((m) => m !== cap);
@@ -171,7 +172,7 @@ const place = (ring, list) => list.forEach((m, i) => {
 const half = Math.ceil(others.length / 2);
 place($('#ring1'), others.slice(half)); place($('#ring2'), others.slice(0, half));
 
-$('#teamSize').textContent = T.teamSize ? `В команде ${T.teamSize} участников (${T.teamSizeSrc}); на странице пока ${M.length} — у кого нашли Instagram.` : '';
+$('#teamSize').textContent = T.teamSize ? `В команде ${T.teamSize} ${pl(T.teamSize, 'участник', 'участника', 'участников')} (${T.teamSizeSrc}); на странице пока ${M.length} — у кого нашли Instagram.` : '';
 // цифры
 const S = [[M.length, 'участников с Instagram'], [M.reduce((s, m) => s + m.fol, 0), 'подписчиков у команды'], [M.reduce((s, m) => s + m.nov, 0), 'рилсов в ленте за ноябрь'], [M.reduce((s, m) => s + m.views, 0), 'просмотров ноябрьских рилсов']];
 $('#stats').innerHTML = S.map(([n, l]) => `<div class="stat rv"><div class="n" data-to="${n}">0</div><div class="l">${l}</div></div>`).join('');
