@@ -1006,8 +1006,7 @@ function folInfo(a) {
 }
 const TIERS = [['t1', '3 000 – 10 000', 3e3, 1e4], ['t2', '10 000 – 100 000', 1e4, 1e5], ['t3', '100 000 – 1 млн', 1e5, Infinity]];
 const MOB = matchMedia('(max-width:699px)').matches;
-const TIER0 = MOB ? 6 : 1e9;
-const shown = { t1: TIER0, t2: TIER0, t3: TIER0 };
+const TIER0 = 10; const shown = { t1: TIER0, t2: TIER0, t3: TIER0 }; const clicks = { t1: 0, t2: 0, t3: 0 }; const stepOf = (k) => (clicks[k] % 2 ? 5 : 3);
 // на странице только люди с фотографией
 const ACC = D.accounts.filter((a) => a.photo).map((a) => ({ ...a, fi: folInfo(a), cs: casesByIg[a.handle] || [] }));
 function setFilter(f, v) { st[f] = v; render(true); }
