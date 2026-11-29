@@ -317,8 +317,8 @@ $('#mentees').innerHTML = MT.map((m) => { const t = m.team || {}; return `<artic
   </div>
   ${m.ig?.top?.length ? `<div class="top">${m.ig.top.map(([c, v]) => `<a href="https://www.instagram.com/reel/${esc(c)}/" target="_blank" rel="noopener">${kfmt(v)}</a>`).join('')}</div>` : ''}
   ${!m.igh ? '<p class="empty-ig">Instagram капитана в анкете не указан</p>' : ''}
-  <p class="mini-h">Команда ${esc(m.chat)}</p>
-  <div class="mb-kpi"><div><b>${t.active ?? '—'}</b><span>в клубе</span></div><div class="${t.risk3?.length ? 'r' : ''}"><b>${t.risk3?.length ?? '—'}</b><span>слив за 3 дня</span></div><div><b>${t.dec ?? '—'}</b><span>кончается в декабре</span></div><div><b>${t.quiet ?? '—'}</b><span>молчат 7+ дн.</span></div></div>
+  <p class="mini-h">${esc(m.chat)}</p>
+  <div class="mb-kpi"><div><b>${t.active ?? '—'}</b><span>в клубе</span></div><div class="${t.risk3?.length ? 'r' : ''}"><b>${t.risk3?.length ?? '—'}</b><span>могут слиться за 3 дня</span></div><div><b>${t.dec ?? '—'}</b><span>могут слиться в декабре</span></div><div><b>${t.quiet ?? '—'}</b><span>молчат 7+ дн.</span></div></div>
   ${t.risk3?.length ? `<ul class="plist">${t.risk3.map((x) => pli(x, whenTag(x))).join('')}</ul>` : ''}
   ${t.zhenya ? `<div class="zh">${esc(t.zhenya)}</div>` : ''}
   ${m.res?.length ? `<ul class="tl">${m.res.map((r) => `<li>${r.d ? `<time>${dfmt(r.d)}</time>` : ''}${esc(r.t)}${r.b ? `<span class="bd">${esc(r.b)}</span>` : ''}</li>`).join('')}</ul>` : ''}
