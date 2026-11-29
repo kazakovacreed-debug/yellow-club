@@ -1067,6 +1067,7 @@ const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
   const milPh = (c) => (c.instagram || []).map((h) => PH[h]).find(Boolean);
   const people = D.cases.filter((c) => c.sourceGroup === 'Рилсы-миллионники' && milPh(c)) // только с фото
     .sort((a, b) => ((b.reels[0].views || 0) - (a.reels[0].views || 0)));
+  { const ai = people.findIndex((c) => c.id === 'reel1m-pricep_rb'); if (ai > 1) people.splice(1, 0, ...people.splice(ai, 1)); } // Артём Южбаш — вторым, на виду
   const nReels = people.reduce((s, c) => s + c.reels.length, 0);
   $('#mil-lead').textContent = `${people.length} ${plural(people.length, 'человек', 'человека', 'человек')} из клуба, ${nReels} ${plural(nReels, 'ролик', 'ролика', 'роликов')}. нажми на цифру — откроется ролик.`;
   let milAll = false;
