@@ -1045,10 +1045,10 @@ $('#tiers').addEventListener('click', (e) => {
   const m = e.target.closest('[data-more]'); if (m) { const k = m.dataset.more; shown[k] += stepOf(k); clicks[k]++; return render(false); }
   const b = e.target.closest('[data-a]'); if (b) openAcc(accCur[+b.dataset.a]);
 });
-const REV = JSON.parse(document.getElementById('rev-data').textContent);
+let REV = null; const revOf = (h) => { if (!REV) { try { REV = JSON.parse(document.getElementById('rev-data').textContent); } catch (_) { REV = {}; } } return REV[h] || []; };
 // окно по фото: только Instagram человека и его отзывы его же словами
 function openAcc(a) {
-  const rv = REV[a.handle] || [];
+  const rv = revOf(a.handle);
   $('#dlg-body').innerHTML = `<div class="dlg-head"><span class="orb">${a.photo ? `<img src="${esc(a.photo)}" alt="">` : esc(initials(a.igName || a.name) || a.handle[0].toUpperCase())}</span><div><h3>@${esc(a.handle)}</h3>${a.igName ? `<b>${esc(a.igName)}</b>` : ''}</div></div>
     <p><a class="btn" style="display:inline-block;text-decoration:none" href="https://www.instagram.com/${esc(a.handle)}/" target="_blank" rel="noopener">Открыть Instagram</a></p>
     ${rv.length ? `<div class="rv-list">${rv.map((t) => `<blockquote class="rv-q">«${esc(t)}»</blockquote>`).join('')}</div>` : ''}`;
