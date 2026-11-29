@@ -399,6 +399,113 @@
     }
    ],
    "quote": "Божечки я их обожаю всех Кааак они радуются друг за друга ❤️❤️❤️❤️❤️ Потихоньку ростууу💃💃💃"
+  },
+  {
+   "h": "alllenka_ya",
+   "name": "alllenka_ya",
+   "photo": "",
+   "fol": 3209,
+   "nov": 8,
+   "views": 41792,
+   "top": [
+    [
+     "DfsIalFIkRf",
+     16300
+    ],
+    [
+     "DfxUdfYzA38",
+     5325
+    ],
+    [
+     "DgLKg6woAMm",
+     5201
+    ]
+   ],
+   "res": [],
+   "quote": ""
+  },
+  {
+   "h": "mpkmebel186",
+   "name": "mpkmebel186",
+   "photo": "",
+   "fol": 1542,
+   "nov": 13,
+   "views": null,
+   "top": [],
+   "res": [],
+   "quote": ""
+  },
+  {
+   "h": "a.a.aruuke",
+   "name": "a.a.aruuke",
+   "photo": "",
+   "fol": 6818,
+   "nov": 4,
+   "views": 4306,
+   "top": [
+    [
+     "DfgvWpSoqzB",
+     1749
+    ],
+    [
+     "DgSJUzRBpH3",
+     1041
+    ],
+    [
+     "DgPf0KUBHOa",
+     784
+    ]
+   ],
+   "res": [],
+   "quote": ""
+  },
+  {
+   "h": "irina_franco_simf",
+   "name": "irina_franco_simf",
+   "photo": "",
+   "fol": 9398,
+   "nov": 103,
+   "views": 261122,
+   "top": [
+    [
+     "Df7bP5dBAa0",
+     116000
+    ],
+    [
+     "DfNah0AIJh2",
+     22400
+    ],
+    [
+     "DfhRgKComnf",
+     15100
+    ]
+   ],
+   "res": [],
+   "quote": ""
+  },
+  {
+   "h": "minzal_deco",
+   "name": "minzal_deco",
+   "photo": "",
+   "fol": 1149,
+   "nov": 28,
+   "views": 69175,
+   "top": [
+    [
+     "DgAcpn2uzaL",
+     12300
+    ],
+    [
+     "DgICyKKOYQs",
+     10900
+    ],
+    [
+     "Dfkfk_xukhs",
+     5075
+    ]
+   ],
+   "res": [],
+   "quote": ""
   }
  ],
  "teamSize": 82,
@@ -412,6 +519,74 @@
   "Ab123_456": "labronona",
   "solovei_mag": "solovei_mag",
   "tatiana12345678": "podolog_malanova",
-  "Irina_Ponamareva1": "msk_zjdet"
- }
+  "Irina_Ponamareva1": "msk_zjdet",
+  "IrinaFrancoPsyholog": "irina_franco_simf"
+ },
+ "mentees": [
+  {
+   "name": "Ирина Франко",
+   "chat": "Команда №42",
+   "chatId": 103,
+   "igh": "irina_franco_simf",
+   "res": [
+    {
+     "d": "2026-11-01",
+     "t": "Ушла из найма и заработала первые деньги с блога",
+     "b": ""
+    },
+    {
+     "d": null,
+     "t": "500 000 просмотров и любовь аудитории",
+     "b": "500К"
+    }
+   ]
+  },
+  {
+   "name": "Павел Ткаченко",
+   "chat": "Движ Про",
+   "chatId": 52,
+   "igh": "labronona",
+   "res": []
+  },
+  {
+   "name": "Минзэль Ахтямова",
+   "chat": "Команда №37",
+   "chatId": null,
+   "igh": "minzal_deco",
+   "tg": "madama642",
+   "res": [
+    {
+     "d": null,
+     "t": "Участница команды: боялась камеры — и получила первые 3 заказа на зефирные цветы",
+     "b": "8К ₽"
+    }
+   ]
+  },
+  {
+   "name": "Елена Чернойван",
+   "chat": "Команда №43",
+   "chatId": 104,
+   "igh": "",
+   "res": [
+    {
+     "d": null,
+     "t": "Участница команды: 21 продажа с одного рилса",
+     "b": ""
+    }
+   ]
+  },
+  {
+   "name": "Татьяна | Маркетолог",
+   "chat": "Команда №45",
+   "chatId": 106,
+   "igh": "",
+   "res": [
+    {
+     "d": null,
+     "t": "Участница команды: первая серия роликов принесла 118 подписчиков",
+     "b": "+118"
+    }
+   ]
+  }
+ ]
 }

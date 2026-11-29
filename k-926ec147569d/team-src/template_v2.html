@@ -204,6 +204,13 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:13px;text-align:center}
 
 
 
+<section id="mentor-s" style="padding-top:30px"><div class="wrap">
+  <div class="eyebrow rv" style="color:var(--purple)">Наставничество</div>
+  <h2 class="rv">капитаны, которых <em>ведёт Алёна</em></h2>
+  <p class="note rv" id="mentorNote"></p>
+  <div class="grid" id="mentees"></div>
+</div></section>
+
 <section id="people-s" style="padding-top:30px"><div class="wrap">
   <div class="eyebrow rv" style="color:var(--purple)">Команда</div>
   <h2 class="rv">люди <em>команды</em></h2>
@@ -252,6 +259,25 @@ $('#stats').innerHTML = S.map(([n, l]) => `<div class="stat rv"><div class="n" d
 const byNov = withStats.filter((m) => m.ig.nov > 0).sort((a, b) => b.ig.nov - a.ig.nov); const maxN = byNov[0]?.ig.nov || 1;
 $('#race').innerHTML = byNov.map((m) => `<div class="lane rv"><a class="who" href="#m-${esc(m.tg)}" style="text-decoration:none">${img(m)}<span>${esc(m.name)}</span></a><div class="bar"><i data-w="${(m.ig.nov / maxN * 100).toFixed(1)}"></i></div><b>${m.ig.nov}</b></div>`).join('');
 $('#raceNote').textContent = `Рилсы в ленте за 1–${today.getDate()} ноября по МСК — с вкладки «Рилсы» в Instagram (проверено ${withStats.length} из ${withIg.length} аккаунтов, ${dfmt(T.checked)}). Пробные рилсы и сторис Instagram публично не показывает.`;
+
+// наставничество
+const MT = T.mentees || [];
+$('#mentorNote').textContent = MT.length ? `Алёна — наставник клуба: ведёт ${MT.length} ${pl(MT.length, 'молодого капитана', 'молодых капитанов', 'молодых капитанов')} первые месяцы. У каждого своя команда.` : '';
+$('#mentees').innerHTML = MT.map((m) => `<article class="m rv capcard">
+  <span class="rank"><span class="badge">капитан</span></span>
+  <div class="m-head"><span class="ava">${img(m)}</span><div><h3>${esc(m.name)}</h3>
+    <div class="links">${m.tg ? `<a class="tg" href="https://t.me/${esc(m.tg)}" target="_blank" rel="noopener">TG @${esc(m.tg)}</a>` : ''}${m.igh ? `<a href="https://www.instagram.com/${esc(m.igh)}/" target="_blank" rel="noopener">IG @${esc(m.igh)}</a>` : ''}</div></div></div>
+  <div class="meta"><span>команда «${esc(m.chat)}»</span>${m.members ? `<span>${m.members} ${pl(m.members, 'участник', 'участника', 'участников')}</span>` : ''}</div>
+  <div class="kpis">
+    <div class="kpi ${m.ig ? '' : 'na'}"><b>${m.ig ? kfmt(m.ig.fol) : '—'}</b><span>подписчиков в Instagram</span></div>
+    <div class="kpi ${m.ig ? '' : 'na'}"><b>${m.ig ? m.ig.nov : '—'}</b><span>рилсов в ленте за ноябрь</span></div>
+    <div class="kpi ${m.ig ? '' : 'na'}"><b>${m.ig ? kfmt(m.ig.views) : '—'}</b><span>просмотров за ноябрь</span></div>
+  </div>
+  ${m.ig?.top?.length ? `<div class="top">${m.ig.top.map(([c, v]) => `<a href="https://www.instagram.com/reel/${esc(c)}/" target="_blank" rel="noopener">${kfmt(v)}</a>`).join('')}</div>` : ''}
+  ${m.res?.length ? `<ul class="tl">${m.res.map((r) => `<li><time>${dfmt(r.d)}</time>${esc(r.t)}${r.b ? `<span class="bd">${esc(r.b)}</span>` : ''}</li>`).join('')}</ul>` : ''}
+  ${!m.igh ? '<p class="empty-ig">Instagram капитана пока не найден</p>' : ''}
+</article>`).join('');
+if (!MT.length) $('#mentor-s').remove();
 
 // карточки
 let mode = 'all', q = '';
