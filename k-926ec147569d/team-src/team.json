@@ -402,5 +402,16 @@
   }
  ],
  "teamSize": 82,
- "teamSizeSrc": "админка клуба на 27.11"
+ "teamSizeSrc": "админка клуба на 27.11",
+ "tgmap": {
+  "ElenZaGlimmer": "elenza.glimmer",
+  "maffffka1991": "m.ari.mahova",
+  "vika_fit84": "kim_victoria_fit",
+  "ALBERTSHASHKOV": "baniamira1",
+  "Goncharovaapi": "goncharovaapi",
+  "Ab123_456": "labronona",
+  "solovei_mag": "solovei_mag",
+  "tatiana12345678": "podolog_malanova",
+  "Irina_Ponamareva1": "msk_zjdet"
+ }
 }

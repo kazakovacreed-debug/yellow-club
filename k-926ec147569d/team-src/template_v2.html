@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Команда Алёны Антиповой · Жёлтый клуб</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://view.airat-reels.ru/yellow-stories-2911/logo-yellow-club.png">
+<style>
+@font-face{font-family:Unbounded;font-weight:900;font-display:swap;src:url(https://view.airat-reels.ru/yellow-stories-2911/fonts/unbounded-cyrillic-900-normal.woff2) format("woff2");unicode-range:U+0400-04FF}
+@font-face{font-family:Unbounded;font-weight:900;font-display:swap;src:url(https://view.airat-reels.ru/yellow-stories-2911/fonts/unbounded-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Unbounded;font-weight:800;font-display:swap;src:url(https://view.airat-reels.ru/yellow-stories-2911/fonts/unbounded-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0400-04FF}
+@font-face{font-family:Unbounded;font-weight:800;font-display:swap;src:url(https://view.airat-reels.ru/yellow-stories-2911/fonts/unbounded-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(https://view.airat-reels.ru/yellow-stories-2911/fonts/inter-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-04FF}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(https://view.airat-reels.ru/yellow-stories-2911/fonts/inter-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(https://view.airat-reels.ru/yellow-stories-2911/fonts/inter-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0400-04FF}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(https://view.airat-reels.ru/yellow-stories-2911/fonts/inter-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(https://view.airat-reels.ru/yellow-stories-2911/fonts/inter-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0400-04FF}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(https://view.airat-reels.ru/yellow-stories-2911/fonts/inter-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  --bg:#F8EFEA; --card:#fff; --line:rgba(20,10,51,.09);
+  --ink:#140A33; --ink2:#3a3150; --mute:#8a8296;
+  --y:#FFD21F; --y2:#FFB000; --amber:#F7931E; --red:#E5485A; --purple:#7B2A9E; --deep:#140A33;
+  --grad:linear-gradient(90deg,#F7931E,#E5485A 52%,#7B2A9E);
+  --tg:linear-gradient(140deg,#2a0a3a 0%,#5E0F38 30%,#9C1F57 62%,#D23C7C 100%);
+  --sh:0 10px 40px -18px rgba(90,30,80,.28);
+  --display:Unbounded,"Arial Black",sans-serif; --text:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.eyebrow{font:800 12px/1 var(--display);letter-spacing:.28em;text-transform:uppercase;color:var(--y)}
+h1,h2{font-family:var(--display);font-weight:900;letter-spacing:-.03em;line-height:1.02;margin:0}
+h2{font-size:clamp(28px,5vw,52px)} h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- HERO: орбита ---------- */
+.hero{position:relative;min-height:100vh;background:var(--tg);color:#fff;overflow:hidden;display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 70% 40%,rgba(255,210,31,.22),transparent 45%),radial-gradient(circle at 20% 80%,rgba(247,147,30,.25),transparent 40%);animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.12) rotate(6deg)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding-top:60px;padding-bottom:60px;width:100%}
+.back{position:absolute;top:18px;left:20px;font:700 13px var(--text);color:rgba(255,255,255,.75);text-decoration:none;z-index:3}
+.hero h1{font-size:clamp(38px,6.4vw,84px);margin:18px 0 16px}
+.hero h1 span{color:var(--y)}
+.hero p.lead{font-size:18px;color:rgba(255,255,255,.82);max-width:460px;margin:0 0 26px}
+.cap-chip{display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);text-decoration:none}
+.cap-chip img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--y)}
+.cap-chip b{display:block;font:800 15px var(--display)} .cap-chip small{color:rgba(255,255,255,.7)}
+.orbit{position:relative;aspect-ratio:1;width:min(560px,100%);margin:0 auto}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(255,255,255,.22);animation:spin 70s linear infinite}
+.ring.r2{inset:17%;animation-duration:48s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sat{position:absolute;width:13%;aspect-ratio:1;margin:-6.5% 0 0 -6.5%;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.35);background:#333;cursor:pointer;transition:transform .3s,border-color .3s}
+.ring.r2 .sat{width:15.6%;margin:-7.8% 0 0 -7.8%}
+.sat img{width:100%;height:100%;object-fit:cover;animation:spin 70s linear infinite reverse}
+.ring.r2 .sat img{animation:spin 48s linear infinite}
+.sat:hover{transform:scale(1.25);border-color:var(--y);z-index:4}
+.core{position:absolute;inset:33%;border-radius:50%;padding:6px;background:conic-gradient(var(--y),var(--amber),var(--red),var(--purple),var(--y));animation:spin 8s linear infinite;box-shadow:0 0 80px rgba(255,210,31,.45)}
+.core img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid #2a0a3a;animation:spin 8s linear infinite reverse}
+.core-label{position:absolute;left:50%;top:70%;transform:translateX(-50%);background:var(--y);color:var(--ink);font:900 12px var(--display);letter-spacing:.12em;padding:7px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:700 11px var(--display);letter-spacing:.3em;color:rgba(255,255,255,.55);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* ---------- цифры ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-56px;position:relative;z-index:2}
+.stat{background:var(--card);border-radius:24px;padding:24px 20px;box-shadow:var(--sh)}
+.stat .n{font:900 clamp(30px,4vw,46px)/1 var(--display);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{margin-top:10px;color:var(--mute);font-size:14px}
+section{padding:90px 0}
+
+/* ---------- гонка рилсов ---------- */
+.race{display:grid;gap:10px;margin-top:34px}
+.lane{display:grid;grid-template-columns:230px 1fr 70px;align-items:center;gap:14px}
+.lane .who{display:flex;align-items:center;gap:10px;font:600 14px/1.2 var(--text)}
+.lane .who span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lane .who img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+.bar{height:16px;border-radius:99px;background:rgba(20,10,51,.06);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.lane b{font:900 18px var(--display);text-align:right}
+.lane.cap .who{color:var(--purple)}
+.note{color:var(--mute);font-size:13px;margin-top:18px;max-width:780px}
+
+/* ---------- карточки участников ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;margin-top:34px}
+.m{position:relative;background:var(--card);border-radius:28px;padding:22px;box-shadow:var(--sh);transition:transform .35s,box-shadow .35s;overflow:hidden}
+.m:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(90,30,80,.45)}
+.m::after{content:"";position:absolute;right:-60px;top:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,31,.28),transparent 70%)}
+.m .rank{position:absolute;top:18px;right:20px;font:900 13px var(--display);color:var(--mute)}
+.m-head{display:flex;gap:14px;align-items:center}
+.ava{width:74px;height:74px;border-radius:50%;padding:3px;background:var(--grad);flex:none}
+.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.m h3{margin:0;font:800 16px/1.25 var(--display);letter-spacing:-.01em;padding-right:24px}
+.m .ig{display:inline-block;margin-top:4px;color:var(--red);font-weight:700;text-decoration:none;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 6px}
+.kpi{background:#FBF6F3;border-radius:16px;padding:12px 10px}
+.kpi b{display:block;font:900 20px/1 var(--display)}
+.kpi span{display:block;margin-top:6px;font-size:11.5px;color:var(--mute);line-height:1.25}
+.kpi.na b{color:#c9c2cf}
+.dates{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.dates span{font-size:12px;padding:6px 10px;border-radius:99px;background:rgba(123,42,158,.08);color:var(--purple);font-weight:600}
+.dates span.na{background:rgba(20,10,51,.05);color:var(--mute)}
+.top{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.top a{font:800 12px var(--display);text-decoration:none;padding:7px 10px;border-radius:10px;background:var(--ink);color:var(--y)}
+.top a::before{content:"▶ ";font-size:9px}
+.tl{list-style:none;margin:16px 0 0;padding:0 0 0 16px;border-left:2px solid rgba(123,42,158,.18)}
+.tl li{position:relative;margin:0 0 10px;font-size:13.5px;line-height:1.4}
+.tl li::before{content:"";position:absolute;left:-22px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--y);box-shadow:0 0 0 3px #fff}
+.tl time{display:block;font-size:11px;color:var(--mute);font-weight:600}
+.tl .bd{display:inline-block;margin-left:6px;font:800 11px var(--display);background:var(--y);padding:2px 7px;border-radius:6px}
+.q{margin:16px 0 0;padding:14px 16px;border-radius:16px;background:#FFF8D6;font-size:14px;line-height:1.5;border-left:4px solid var(--y)}
+.m.capcard{background:linear-gradient(160deg,#fff 60%,#FFF3C2)}
+.m.capcard .rank{color:var(--purple)}
+footer{padding:40px 0 70px;color:var(--mute);font-size:13px;text-align:center}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p.lead{margin:0 auto 26px}.stats{grid-template-columns:repeat(2,1fr)}.lane{grid-template-columns:150px 1fr 40px;gap:10px}.lane .who{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* v2: фильтры, лента сроков, карточки из админки */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.chip{border:0;cursor:pointer;padding:10px 16px;border-radius:999px;background:#fff;box-shadow:var(--sh);font:700 14px var(--text);color:var(--ink);transition:transform .2s,background .2s}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--y)}
+.chip:hover{transform:translateY(-2px)}
+.search{flex:1;min-width:200px;border:0;border-radius:999px;padding:10px 18px;font:500 15px var(--text);box-shadow:var(--sh);outline:none}
+.gantt{margin-top:30px;background:#fff;border-radius:28px;padding:22px 18px 14px;box-shadow:var(--sh);overflow-x:auto}
+.g-head,.g-row{display:grid;grid-template-columns:190px 1fr;align-items:center;gap:12px;min-width:720px}
+.g-head .scale{position:relative;height:22px;border-bottom:1px solid var(--line)}
+.g-head .scale span{position:absolute;top:0;transform:translateX(-50%);font:700 11px var(--text);color:var(--mute);white-space:nowrap}
+.g-row{padding:5px 0}
+.g-row .who{display:flex;align-items:center;gap:8px;font:600 13px/1.15 var(--text);min-width:0}
+.g-row .who img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none;background:#eee}
+.g-row .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{position:relative;height:14px}
+.track .now{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--red);opacity:.5}
+.span{position:absolute;top:2px;height:10px;border-radius:99px;background:var(--grad);transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.span.done{background:linear-gradient(90deg,#c9c2cf,#a59bb0)}
+.gantt.in .span{transform:scaleX(1)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 0 202px;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:18px;height:8px;border-radius:9px;margin-right:6px;vertical-align:middle;background:var(--grad)}
+.legend i.d{background:#b9afc4}.legend i.n{width:2px;height:12px;background:var(--red)}
+.badge{display:inline-block;font:800 10.5px var(--display);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:8px;background:rgba(123,42,158,.1);color:var(--purple)}
+.badge.off{background:rgba(20,10,51,.06);color:var(--mute)}
+.badge.new{background:var(--y);color:var(--ink)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.meta span{font-size:12px;padding:5px 9px;border-radius:99px;background:#FBF6F3;color:var(--ink2)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.links a{font:700 13px var(--text);text-decoration:none;color:var(--red)}
+.links a.tg{color:#229ED9}
+.m.off{opacity:.72}
+.m.off:hover{opacity:1}
+.growth{display:flex;align-items:baseline;gap:6px}
+.growth small{font:700 11px var(--text);color:#2e9d5b}
+.empty-ig{font-size:12px;color:var(--mute);margin-top:12px}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <a class="back" href="https://view.airat-reels.ru/yellow-stories-2911/">← Кейсы клуба</a>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Команда клуба · ноябрь 2026</div>
+      <h1>мышление<br><span>и действие</span></h1>
+      <p class="lead">Капитан и её люди: кто когда пришёл, кто сколько снял за ноябрь, как растут блоги. <span id="teamSize"></span></p>
+      <a class="cap-chip" id="capChip" target="_blank" rel="noopener"></a>
+    </div>
+    <div class="orbit">
+      <div class="ring r1" id="ring1"></div>
+      <div class="ring r2" id="ring2"></div>
+      <div class="core"><img id="coreImg" alt=""></div>
+      <div class="core-label">КАПИТАН</div>
+    </div>
+  </div>
+  <div class="scroll-hint">ЛИСТАЙ</div>
+</header>
+
+<div class="wrap"><div class="stats" id="stats"></div></div>
+
+<section id="race-s"><div class="wrap">
+  <div class="eyebrow rv" style="color:var(--purple)">Ноябрь</div>
+  <h2 class="rv">кто сколько <em>снял</em></h2>
+  <div class="race" id="race"></div>
+  <p class="note rv" id="raceNote"></p>
+</div></section>
+
+<section id="time-s" style="padding-top:10px"><div class="wrap">
+  <div class="eyebrow rv" style="color:var(--purple)">Путь в клубе</div>
+  <h2 class="rv">кто когда <em>пришёл</em></h2>
+  <div class="gantt rv" id="gantt"></div>
+  <div class="legend rv"><span><i></i>в клубе — до конца доступа</span><span><i class="d"></i>завершили</span><span><i class="n"></i>сегодня</span></div>
+</div></section>
+
+<section id="people-s" style="padding-top:30px"><div class="wrap">
+  <div class="eyebrow rv" style="color:var(--purple)">Команда</div>
+  <h2 class="rv">люди <em>команды</em></h2>
+  <div class="chips rv" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<footer>Жёлтый клуб · миллион счастливых людей с жёлтым<br><span id="srcNote"></span></footer>
+
+<script id="team" type="application/json">__DATA__</script>
+<script>
+const T = JSON.parse(document.getElementById('team').textContent);
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const kfmt = (n) => n == null ? '—' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.', ',').replace(',0', '') + ' млн' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace('.', ',').replace(',0', '') + 'K' : String(n);
+const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c; };
+const dfmt = (d, y) => d ? new Date(d).toLocaleDateString('ru-RU', y ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'long' }) : '';
+const AV = (m) => m.photo || '';
+const fallback = (name) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#7B2A9E"/><text x="40" y="50" font-family="Arial" font-weight="700" font-size="30" fill="#FFD21F" text-anchor="middle">${(name || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()}</text></svg>`);
+const img = (m, cls = '') => `<img class="${cls}" src="${esc(AV(m))}" data-fb="${esc(fallback(m.name))}" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy">`;
+const M = T.members, active = M.filter((m) => !m.done), done = M.filter((m) => m.done);
+const today = new Date(T.checked);
+
+// hero
+$('#coreImg').onerror = function () { this.onerror = null; this.src = T.captainPhoto; };
+$('#coreImg').src = T.captainPhotoHd || T.captainPhoto;
+$('#capChip').href = 'https://www.instagram.com/' + T.captainIg + '/';
+$('#capChip').innerHTML = `<img src="${esc(T.captainPhotoHd || T.captainPhoto)}" alt=""><span><b>${esc(T.captain)}</b><small>капитан · @${esc(T.captainTg)}</small></span>`;
+$('#teamSize').textContent = `В команде ${M.length} ${pl(M.length, 'человек', 'человека', 'человек')}: ${active.length} сейчас в клубе, ${done.length} уже ${pl(done.length, 'завершил', 'завершили', 'завершили')}.`;
+const orbitPeople = [...active].sort((a, b) => (b.ig?.fol || 0) - (a.ig?.fol || 0)).slice(0, 22);
+const place = (ring, list) => list.forEach((m, i) => {
+  const a = (i / list.length) * Math.PI * 2 - Math.PI / 2, el = document.createElement('a');
+  el.className = 'sat'; el.href = '#m-' + (m.tg || i); el.title = m.name;
+  el.style.left = (50 + 50 * Math.cos(a)) + '%'; el.style.top = (50 + 50 * Math.sin(a)) + '%';
+  el.innerHTML = img(m); ring.appendChild(el);
+});
+place($('#ring1'), orbitPeople.slice(0, 12)); place($('#ring2'), orbitPeople.slice(12));
+
+// цифры
+const withIg = M.filter((m) => m.igh), withStats = M.filter((m) => m.ig);
+const S = [[active.length, 'сейчас в клубе'], [withIg.length, 'с Instagram в анкете'], [withStats.reduce((s, m) => s + (m.ig.nov || 0), 0), 'рилсов за ноябрь (проверено ' + withStats.length + ')'], [withStats.reduce((s, m) => s + (m.ig.views || 0), 0), 'просмотров этих рилсов']];
+$('#stats').innerHTML = S.map(([n, l]) => `<div class="stat rv"><div class="n" data-to="${n}">0</div><div class="l">${l}</div></div>`).join('');
+
+// гонка рилсов
+const byNov = withStats.filter((m) => m.ig.nov > 0).sort((a, b) => b.ig.nov - a.ig.nov); const maxN = byNov[0]?.ig.nov || 1;
+$('#race').innerHTML = byNov.map((m) => `<div class="lane rv"><a class="who" href="#m-${esc(m.tg)}" style="text-decoration:none">${img(m)}<span>${esc(m.name)}</span></a><div class="bar"><i data-w="${(m.ig.nov / maxN * 100).toFixed(1)}"></i></div><b>${m.ig.nov}</b></div>`).join('');
+$('#raceNote').textContent = `Рилсы в ленте за 1–${today.getDate()} ноября по МСК — с вкладки «Рилсы» в Instagram (проверено ${withStats.length} из ${withIg.length} аккаунтов, ${dfmt(T.checked)}). Пробные рилсы и сторис Instagram публично не показывает.`;
+
+// лента сроков
+const tl = [...M].filter((m) => m.joined || m.reg).sort((a, b) => (a.joined || a.reg).localeCompare(b.joined || b.reg));
+const t0 = new Date('2026-01-01'), t1 = new Date('2027-09-30'), span = t1 - t0, X = (d) => Math.max(0, Math.min(100, (new Date(d) - t0) / span * 100));
+const months = []; for (let d = new Date(t0); d <= t1; d.setMonth(d.getMonth() + 3)) months.push(new Date(d));
+$('#gantt').innerHTML = `<div class="g-head"><div></div><div class="scale">${months.map((d) => `<span style="left:${X(d)}%">${d.toLocaleDateString('ru-RU', { month: 'short', year: '2-digit' })}</span>`).join('')}</div></div>` +
+  tl.map((m) => { const s = m.joined || m.reg, e = m.done ? (m.left || m.ends || s) : (m.ends || T.checked); return `<div class="g-row"><a class="who" href="#m-${esc(m.tg)}" style="text-decoration:none">${img(m)}<span>${esc(m.name)}</span></a><div class="track"><i class="now" style="left:${X(T.checked)}%"></i><i class="span ${m.done ? 'done' : ''}" style="left:${X(s)}%;width:${Math.max(0.8, X(e) - X(s))}%" title="${esc(dfmt(s, 1))} → ${esc(dfmt(e, 1))}"></i></div></div>`; }).join('');
+
+// карточки
+let mode = 'all', q = '';
+$('#chips').innerHTML = [['all', `Все · ${M.length}`], ['on', `В клубе · ${active.length}`], ['off', `Завершили · ${done.length}`], ['ig', `С цифрами Instagram · ${withStats.length}`]].map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${k === mode}">${l}</button>`).join('') + '<input class="search" id="q" placeholder="Поиск: имя, ник, город, ниша">';
+const card = (m) => {
+  const isNew = m.joined && (today - new Date(m.joined)) / 864e5 <= 14;
+  const g = m.subs0 != null && m.subs != null && m.subs > m.subs0 ? `<small>+${kfmt(m.subs - m.subs0)}</small>` : '';
+  return `<article class="m rv ${m.done ? 'off' : ''}" id="m-${esc(m.tg)}">
+  <span class="rank">${m.done ? '<span class="badge off">завершил(а)</span>' : isNew ? '<span class="badge new">новенький</span>' : '<span class="badge">в клубе</span>'}</span>
+  <div class="m-head"><span class="ava">${img(m)}</span><div><h3>${esc(m.name)}</h3>
+    <div class="links">${m.tg ? `<a class="tg" href="https://t.me/${esc(m.tg)}" target="_blank" rel="noopener">TG @${esc(m.tg)}</a>` : ''}${m.igh ? `<a href="https://www.instagram.com/${esc(m.igh)}/" target="_blank" rel="noopener">IG @${esc(m.igh)}</a>` : ''}</div></div></div>
+  <div class="meta">${m.city ? `<span>📍 ${esc(m.city)}</span>` : ''}${m.niche && m.niche !== 'Нет ниши' ? `<span>${esc(m.niche)}</span>` : ''}${m.mar ? `<span>пришёл с потока: ${esc(m.mar.split('|')[0])}</span>` : ''}</div>
+  <div class="kpis">
+    <div class="kpi"><b>${m.ig ? kfmt(m.ig.fol) : '—'}</b><span>подписчиков в Instagram сейчас</span></div>
+    <div class="kpi"><b>${m.ig ? m.ig.nov : '—'}</b><span>рилсов в ленте за ноябрь</span></div>
+    <div class="kpi"><b>${m.ig ? kfmt(m.ig.views) : '—'}</b><span>просмотров за ноябрь</span></div>
+    <div class="kpi ${m.subs0 == null ? 'na' : ''}"><b class="growth">${kfmt(m.subs0)}</b><span>подписчиков при входе (анкета)</span></div>
+    <div class="kpi na"><b>—</b><span>пробных рилсов</span></div>
+    <div class="kpi na"><b>—</b><span>сторис за ноябрь</span></div>
+  </div>
+  <div class="dates"><span>в клубе с ${m.joined ? dfmt(m.joined, 1) : '—'}</span>${m.done ? `<span class="na">вышел ${dfmt(m.left || m.ends, 1)}</span>` : `<span>доступ до ${m.ends ? dfmt(m.ends, 1) : '—'}</span>`}</div>
+  ${m.ig?.top?.length ? `<div class="top">${m.ig.top.map(([c, v]) => `<a href="https://www.instagram.com/reel/${esc(c)}/" target="_blank" rel="noopener">${kfmt(v)}</a>`).join('')}</div>` : ''}
+  ${m.res?.length ? `<ul class="tl">${m.res.map((r) => `<li><time>${dfmt(r.d)}</time>${esc(r.t)}${r.b ? `<span class="bd">${esc(r.b)}</span>` : ''}</li>`).join('')}</ul>` : ''}
+  ${m.quote ? `<blockquote class="q">«${esc(m.quote.length > 260 ? m.quote.slice(0, 257) + '…' : m.quote)}»</blockquote>` : ''}
+  ${!m.igh ? '<p class="empty-ig">Instagram в анкете не указан</p>' : ''}
+</article>`; };
+const order = (a, b) => (a.done - b.done) || ((b.ig?.views || 0) - (a.ig?.views || 0)) || ((b.igh ? 1 : 0) - (a.igh ? 1 : 0)) || (a.joined || '').localeCompare(b.joined || '');
+const render = () => {
+  const L = M.filter((m) => mode === 'all' || (mode === 'on' && !m.done) || (mode === 'off' && m.done) || (mode === 'ig' && m.ig))
+    .filter((m) => !q || [m.name, m.tg, m.igh, m.city, m.niche].join(' ').toLowerCase().includes(q)).sort(order);
+  $('#grid').innerHTML = L.map(card).join('');
+  $('#grid').querySelectorAll('.rv').forEach((el) => io.observe(el));
+};
+$('#chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; mode = b.dataset.k; $('#chips').querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c === b)); render(); });
+$('#chips').addEventListener('input', (e) => { if (e.target.id === 'q') { q = e.target.value.trim().toLowerCase(); render(); } });
+$('#srcNote').textContent = `Состав, даты и анкеты — админка клуба на ${dfmt(T.admChecked, 1)}; Instagram — ${dfmt(T.checked, 1)}.`;
+
+// анимации
+const countUp = (el) => { const to = +el.dataset.to, s0 = performance.now(), dur = 1600; const st = (t) => { const p = Math.min(1, (t - s0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = kfmt(Math.round(to * e)); if (p < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); };
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const el = e.target; el.classList.add('in'); el.querySelectorAll('[data-to]').forEach(countUp); el.querySelectorAll('[data-w]').forEach((b) => setTimeout(() => (b.style.width = b.dataset.w + '%'), 120)); io.unobserve(el); }), { threshold: 0.12 });
+render();
+document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = Math.min(i % 6, 5) * 60 + 'ms'; io.observe(el); });
+</script>
+</body>
+</html>
