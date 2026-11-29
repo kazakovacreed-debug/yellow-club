@@ -205,7 +205,7 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:13px;text-align:center}
     <div>
       <div class="eyebrow">Команда клуба · ноябрь 2026</div>
       <h1>мышление<br><span>и действие</span></h1>
-      <p class="lead">Капитан и её люди: подписки, активность в чате, рилсы за ноябрь и рост блогов. <span id="teamSize"></span></p>
+      <p class="lead">Капитан и её люди: кто идёт к цели, кто может слиться, активность в чате, рилсы за ноябрь и рост блогов. <span id="teamSize"></span></p>
       <a class="cap-chip" id="capChip" target="_blank" rel="noopener"></a>
     </div>
     <div class="orbit">
@@ -270,7 +270,7 @@ $('#coreImg').onerror = function () { this.onerror = null; this.src = T.captainP
 $('#coreImg').src = T.captainPhotoHd || T.captainPhoto;
 $('#capChip').href = 'https://www.instagram.com/' + T.captainIg + '/';
 $('#capChip').innerHTML = `<img src="${esc(T.captainPhotoHd || T.captainPhoto)}" alt=""><span><b>${esc(T.captain)}</b><small>капитан · @${esc(T.captainTg)}</small></span>`;
-$('#teamSize').textContent = `В команде ${M.length} ${pl(M.length, 'человек', 'человека', 'человек')}: ${active.length} сейчас в клубе, ${done.length} уже ${pl(done.length, 'завершил', 'завершили', 'завершили')}.`;
+$('#teamSize').textContent = `В команде ${M.length} ${pl(M.length, 'человек', 'человека', 'человек')}: ${active.length} сейчас в клубе, ${done.length} уже ${pl(done.length, 'слился', 'слились', 'слились')}.`;
 const orbitPeople = [...active].sort((a, b) => (b.ig?.fol ?? b.subs ?? -1) - (a.ig?.fol ?? a.subs ?? -1)).slice(0, 20);
 const place = (ring, list) => list.forEach((m, i) => {
   const a = (i / list.length) * Math.PI * 2 - Math.PI / 2, el = document.createElement('a');
@@ -288,7 +288,7 @@ $('#stats').innerHTML = S.map(([n, l]) => `<div class="stat rv"><div class="n" d
 
 // рабочее поле
 const B = T.brief || {}, dd = (d) => Math.ceil((new Date(d) - today) / 864e5);
-$('#workDate').textContent = `Сводка на ${dfmt(T.checked, 1)}. «Могут слиться» — подписка кончается и ещё не продлена (продлившиеся из списка уходят сами).`;
+$('#workDate').textContent = `Сводка на ${dfmt(T.checked, 1)}. Кто купил дальше — сразу уходит из списков «могут слиться» и получает статус «продолжает двигаться к своей цели».`;
 const pli = (m, extra) => `<li>${img(m)}<span><b>${esc(m.name)}</b>${m.tg ? `<small><a href="https://t.me/${esc(m.tg)}" target="_blank" rel="noopener" style="color:#229ED9;text-decoration:none">@${esc(m.tg)}</a></small>` : ''}</span>${extra || ''}</li>`;
 const risk3 = active.filter((m) => m.ends && dd(m.ends) >= 0 && dd(m.ends) <= 3).sort((a, b) => a.ends.localeCompare(b.ends));
 const dec = active.filter((m) => m.ends && m.ends >= '2026-12-01' && m.ends <= '2026-12-31').sort((a, b) => a.ends.localeCompare(b.ends));
@@ -296,9 +296,9 @@ const nov = active.filter((m) => m.ends && dd(m.ends) >= 0 && m.ends < '2026-12-
 const quiet = active.filter((m) => m.chat === 'quiet'), outc = active.filter((m) => m.chat === 'out');
 const whenTag = (m) => { const d = dd(m.ends); return `<span class="when ${d > 3 ? 'mid' : ''}">${d === 0 ? 'сегодня' : d === 1 ? 'завтра' : dfmt(m.ends)}</span>`; };
 $('#work').innerHTML = `
-  <div class="wcard red rv"><h4>⚠️ Могут слиться в ближайшие 3 дня</h4><div class="big">${risk3.length}</div><p>${risk3.length ? 'Напиши каждому лично до конца подписки: что получилось, что дальше, предложи продлить.' : 'В ближайшие 3 дня ни у кого не кончается подписка.'}</p><ul class="plist">${risk3.map((m) => pli(m, whenTag(m))).join('')}</ul></div>
-  <div class="wcard orange rv"><h4>📅 План продлений на декабрь</h4><div class="big">${dec.length}</div><p>У стольких людей подписка кончается в декабре${nov.length ? ` (и ещё ${nov.length} — до конца ноября)` : ''}.</p><ul class="plist">${[...nov, ...dec].map((m) => pli(m, whenTag(m))).join('')}</ul></div>
-  <div class="wcard purple rv"><h4>🤫 Молчат в чате 7+ дней</h4><div class="big">${quiet.length}</div><p>${outc.length ? `Ещё ${outc.length} ${pl(outc.length, 'человек', 'человека', 'человек')} с активной подпиской вообще не в чате команды.` : ''} Позови в чат, спроси, как дела с роликами.</p><ul class="plist">${quiet.map((m) => pli(m, m.ends ? `<span class="when mid">до ${dfmt(m.ends)}</span>` : '')).join('')}</ul></div>
+  <div class="wcard red rv"><h4>⚠️ Могут слиться в ближайшие 3 дня</h4><div class="big">${risk3.length}</div><p>${risk3.length ? 'Напиши каждому лично: что получилось, что дальше, позови остаться и идти к цели вместе.' : 'В ближайшие 3 дня никто не может слиться.'}</p><ul class="plist">${risk3.map((m) => pli(m, whenTag(m))).join('')}</ul></div>
+  <div class="wcard orange rv"><h4>📅 Могут слиться в декабре</h4><div class="big">${dec.length}</div><p>${dec.length} ${pl(dec.length, 'человек может', 'человека могут', 'человек могут')} слиться в декабре${nov.length ? `, ещё ${nov.length} — до конца ноября` : ''}. Отметь их себе заранее.</p><ul class="plist">${[...nov, ...dec].map((m) => pli(m, whenTag(m))).join('')}</ul></div>
+  <div class="wcard purple rv"><h4>🤫 Молчат в чате 7+ дней</h4><div class="big">${quiet.length}</div><p>${outc.length ? `Ещё ${outc.length} ${pl(outc.length, 'человек', 'человека', 'человек')} в клубе, но вообще не в чате команды.` : ''} Позови в чат, спроси, как дела с роликами.</p><ul class="plist">${quiet.map((m) => pli(m, m.ends ? `<span class="when mid">до ${dfmt(m.ends)}</span>` : '')).join('')}</ul></div>
   ${B.zhenya ? `<div class="wcard green rv"><h4>💬 Чат команды за сутки</h4><p>${esc(B.zhenya)}</p><p style="color:var(--mute);font-size:12px">${esc(B.zhenyaSrc || '')}</p></div>` : ''}`;
 
 
@@ -327,15 +327,22 @@ if (!MT.length) $('#mentor-s').remove();
 
 // карточки
 let mode = 'on', q = '', limit = 12;
-$('#chips').innerHTML = [['all', `Все · ${M.length}`], ['on', `В клубе · ${active.length}`], ['off', `Завершили · ${done.length}`], ['ig', `С цифрами Instagram · ${withStats.length}`], ['quiet', `Молчат в чате · ${M.filter((m) => !m.done && m.chat !== 'on').length}`], ['soon', `Подписка кончается до 31.12 · ${active.filter((m) => m.ends && m.ends <= '2026-12-31').length}`]].map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${k === mode}">${l}</button>`).join('') + '<input class="search" id="q" placeholder="Поиск: имя, ник, город, ниша">';
-const subOf = (m) => { if (m.done) return { cls: 'end', t: 'Подписка закончилась', s: (m.ends ? dfmt(m.ends, 1) : '') + (m.joined ? ' · была в клубе с ' + dfmt(m.joined, 1) : '') }; if (!m.ends) return { cls: '', t: 'Подписка действует', s: 'срок в админке не указан' }; const d = Math.ceil((new Date(m.ends) - today) / 864e5); return { cls: d <= 14 ? 'soon' : d <= 45 ? 'mid' : 'ok', t: `Подписка до ${dfmt(m.ends, 1)}`, s: `осталось ${d} ${pl(d, 'день', 'дня', 'дней')}` + (m.joined ? ` · в клубе с ${dfmt(m.joined, 1)}` : '') }; };
+$('#chips').innerHTML = [['all', `Все · ${M.length}`], ['on', `В клубе · ${active.length}`], ['off', `Слились · ${done.length}`], ['ig', `С цифрами Instagram · ${withStats.length}`], ['quiet', `Молчат в чате · ${M.filter((m) => !m.done && m.chat !== 'on').length}`], ['soon', `Могут слиться до 31.12 · ${active.filter((m) => m.ends && m.ends <= '2026-12-31').length}`]].map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${k === mode}">${l}</button>`).join('') + '<input class="search" id="q" placeholder="Поиск: имя, ник, город, ниша">';
+const subOf = (m) => {
+  const was = m.joined ? ' · в клубе с ' + dfmt(m.joined, 1) : '';
+  if (m.done) return { cls: 'end', t: 'Слился(ась)', s: (m.ends ? dfmt(m.ends, 1) : '') + was };
+  if (!m.ends) return { cls: 'ok', t: 'Продолжает двигаться к своей цели', s: was.replace(' · ', '') };
+  const d = Math.ceil((new Date(m.ends) - today) / 864e5);
+  if (m.ends <= '2026-12-31') return { cls: d <= 3 ? 'soon' : 'mid', t: `Может слиться ${d === 0 ? 'сегодня' : d === 1 ? 'завтра' : dfmt(m.ends, 1)}`, s: `через ${d} ${pl(d, 'день', 'дня', 'дней')}` + was };
+  return { cls: 'ok', t: 'Продолжает двигаться к своей цели', s: `в клубе до ${dfmt(m.ends, 1)}` + was };
+};
 const chatOf = (m) => m.chat === 'out' ? ['out', 'не в чате'] : m.chat === 'quiet' ? ['quiet', 'молчит в чате 7+ дней'] : ['on', 'активен в чате'];
 const card = (m) => {
   const sub = subOf(m), ch = chatOf(m);
   const isNew = m.joined && (today - new Date(m.joined)) / 864e5 <= 14;
   const g = m.subs0 != null && m.subs != null && m.subs > m.subs0 ? `<small>+${kfmt(m.subs - m.subs0)}</small>` : '';
   return `<article class="m rv ${m.done ? 'off' : ''}" id="m-${esc(m.tg)}">
-  <span class="rank">${m.done ? '<span class="badge off">завершил(а)</span>' : isNew ? '<span class="badge new">новенький</span>' : '<span class="badge">в клубе</span>'}</span>
+  <span class="rank">${m.done ? '<span class="badge off">слился(ась)</span>' : isNew ? '<span class="badge new">новенький</span>' : '<span class="badge">в клубе</span>'}</span>
   <div class="m-head"><span class="ava">${img(m)}</span><div><h3>${esc(m.name)}</h3>
     <div class="links">${m.tg ? `<a class="tg" href="https://t.me/${esc(m.tg)}" target="_blank" rel="noopener">TG @${esc(m.tg)}</a>` : ''}${m.igh ? `<a href="https://www.instagram.com/${esc(m.igh)}/" target="_blank" rel="noopener">IG @${esc(m.igh)}</a>` : ''}</div></div></div>
   <div class="meta"><span class="chat ${ch[0]}">${ch[1]}</span>${m.city ? `<span>📍 ${esc(m.city)}</span>` : ''}${m.niche && m.niche !== 'Нет ниши' ? `<span>${esc(m.niche)}</span>` : ''}${m.mar ? `<span>пришёл с потока: ${esc(m.mar.split('|')[0])}</span>` : ''}</div>
@@ -364,7 +371,7 @@ const render = () => {
 $('#more').addEventListener('click', () => { limit += 12; render(); });
 $('#chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; mode = b.dataset.k; limit = 12; $('#chips').querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c === b)); render(); });
 $('#chips').addEventListener('input', (e) => { if (e.target.id === 'q') { q = e.target.value.trim().toLowerCase(); limit = 12; render(); } });
-$('#srcNote').textContent = `Состав, подписки, активность в чате и анкеты — админка клуба на ${dfmt(T.admChecked, 1)}; Instagram — ${dfmt(T.checked, 1)}.`;
+$('#srcNote').textContent = `Состав, сроки в клубе, активность в чате и анкеты — админка клуба на ${dfmt(T.admChecked, 1)}; Instagram — ${dfmt(T.checked, 1)}.`;
 
 // анимации
 const countUp = (el) => { const to = +el.dataset.to, s0 = performance.now(), dur = 1600; const st = (t) => { const p = Math.min(1, (t - s0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = kfmt(Math.round(to * e)); if (p < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); };
