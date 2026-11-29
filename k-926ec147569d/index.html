@@ -420,6 +420,38 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .mr-cta span{display:block;margin-top:4px;font-size:13px;color:rgba(255,247,240,.75)}
 .mr-cta .btn{font-size:15px;padding:16px 26px}
 @media (max-width:640px){.mr-res{grid-template-columns:1fr 1fr}.mr-cta .btn{width:100%}.mr-card{padding:16px}.mr-stories{justify-content:flex-start}}
+
+/* ===== мобильная версия: липкая кнопка, меню, просмотр роликов ===== */
+.m-bar,.m-nav{display:none}
+@media (max-width:699px){
+  .m-bar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(20,10,51,.92);backdrop-filter:blur(10px);box-shadow:0 16px 40px -12px rgba(20,10,51,.6);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .m-bar.show{transform:none}
+  .m-bar span{flex:1;color:#FFF7F0;font:700 13px/1.2 var(--text)}.m-bar span b{color:var(--y)}
+  .m-bar .btn{padding:12px 18px;font-size:14px;white-space:nowrap}
+  .m-nav{display:flex;position:fixed;top:0;left:0;right:0;z-index:59;gap:6px;overflow-x:auto;scrollbar-width:none;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:rgba(248,238,234,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(20,10,51,.06);transform:translateY(-110%);transition:transform .3s}
+  .m-nav::-webkit-scrollbar{display:none}
+  .m-nav.show{transform:none}
+  .m-nav a{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:#fff;color:var(--ink);font:700 13px/1 var(--text);text-decoration:none;box-shadow:0 2px 8px -4px rgba(20,10,51,.3)}
+  .m-nav a.on{background:var(--ink);color:#fff}
+  .m-nav a.buy{background:var(--y)}
+  body{padding-bottom:80px}
+  section[id]{scroll-margin-top:56px}
+}
+.rv-view{position:fixed;inset:0;z-index:90;background:#000;display:flex;flex-direction:column}
+.rv-view[hidden]{display:none}
+.rv-strip{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rv-strip::-webkit-scrollbar{display:none}
+.rv-slide{flex:0 0 100%;scroll-snap-align:center;position:relative;display:flex;align-items:center;justify-content:center}
+.rv-slide img{height:min(74vh,calc(92vw*16/9));width:auto;max-width:92vw;aspect-ratio:9/16;object-fit:cover;border-radius:14px}
+.rv-slide .vw{position:absolute;left:18px;bottom:96px;color:#fff;font:700 18px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;gap:6px;align-items:center;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.rv-slide .vw svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.rv-top{position:absolute;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:center;gap:10px;z-index:2;color:#fff}
+.rv-top img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.rv-top b{flex:1;font:700 14px/1.2 var(--text)}
+.rv-top button{border:0;background:rgba(255,255,255,.18);color:#fff;width:38px;height:38px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
+.rv-dots{position:absolute;top:calc(58px + env(safe-area-inset-top));left:14px;right:14px;display:flex;gap:4px;z-index:2}
+.rv-dots i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}.rv-dots i.on{background:#fff}
+.rv-go{position:absolute;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:2;text-align:center;text-decoration:none;font-size:15px;padding:16px}
 /* ===== правки Айрата 29.11 ===== */
 /* 1. Айрат наверху мобильной версии */
 .founder{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 26px;text-align:left}
@@ -615,6 +647,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
     <p class="join-note">Истории на этой странице — реальные результаты участников клуба. У каждого свой путь, и он начинается с первого ролика.</p>
   </div>
 </div></section>
+
+<nav class="m-nav" id="m-nav" aria-label="Разделы">
+  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#how-s">Отзывы</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a><a class="buy" href="#join-s" data-join="меню">990 ₽</a>
+</nav>
+<div class="m-bar" id="m-bar"><span>Марафон Жёлтого · <b>990 ₽</b></span><a class="btn btn-join" href="#join-s" data-join="липкая-кнопка">Хочу →</a></div>
+<div class="rv-view" id="rv-view" hidden><div class="rv-top"><img id="rv-ava" alt=""><b id="rv-name"></b><button type="button" id="rv-x" aria-label="Закрыть">×</button></div><div class="rv-dots" id="rv-dots"></div><div class="rv-strip" id="rv-strip"></div><a class="btn rv-go" id="rv-go" target="_blank" rel="noopener">Смотреть в Instagram</a></div>
 
 <dialog id="join-dlg" aria-label="Тестовая неделя за 990 ₽"><div class="join-box">
   <button class="x" type="button" aria-label="Закрыть" data-close>×</button>
@@ -930,7 +968,9 @@ function folInfo(a) {
   return t ? { n: t, src: 'text' } : null;
 }
 const TIERS = [['t1', '3 000 – 10 000', 3e3, 1e4], ['t2', '10 000 – 100 000', 1e4, 1e5], ['t3', '100 000 – 1 млн', 1e5, Infinity]];
-const shown = { t1: 1e9, t2: 1e9, t3: 1e9 };
+const MOB = matchMedia('(max-width:699px)').matches;
+const TIER0 = MOB ? 6 : 1e9;
+const shown = { t1: TIER0, t2: TIER0, t3: TIER0 };
 // на странице только люди с фотографией
 const ACC = D.accounts.filter((a) => a.photo).map((a) => ({ ...a, fi: folInfo(a), cs: casesByIg[a.handle] || [] }));
 function setFilter(f, v) { st[f] = v; render(true); }
@@ -950,7 +990,7 @@ function acard(a, i, r) {
 }
 let accCur = [];
 function render(reset) {
-  if (reset) Object.keys(shown).forEach((k) => (shown[k] = 1e9));
+  if (reset) Object.keys(shown).forEach((k) => (shown[k] = TIER0));
   accCur = accList();
   const lab = { cat: (v) => CAT[v]?.short, sphere: (v) => SPHERE[v]?.label, sub: (v) => v, cap: (v) => 'капитан ' + v };
   $('#active').innerHTML = ['cat', 'sphere', 'sub', 'cap'].filter((f) => st[f]).map((f) => `<button class="act" data-clear="${f}">${esc(lab[f](st[f]))} ×</button>`).join('');
@@ -996,14 +1036,15 @@ const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
   $('#mil-lead').textContent = `${people.length} ${plural(people.length, 'человек', 'человека', 'человек')} из клуба, ${nReels} ${plural(nReels, 'ролик', 'ролика', 'роликов')}. нажми на цифру — откроется ролик.`;
   let milAll = false;
   const draw = () => {
-    $('#mil').innerHTML = people.slice(0, milAll ? 999 : 6).map((c, i) => `<li><span class="n">${i + 1}</span><span class="mav"><img src="${esc(milPh(c))}" alt="" loading="lazy"></span><div class="b">
+    const MIL0 = matchMedia('(max-width:699px)').matches ? 3 : 6;
+    $('#mil').innerHTML = people.slice(0, milAll ? 999 : MIL0).map((c, i) => `<li><span class="n">${i + 1}</span><span class="mav"><img src="${esc(milPh(c))}" alt="" loading="lazy"></span><div class="b">
       <div class="nm">${esc(c.name)}${c.niche ? ` <small>· ${esc(c.niche)}</small>` : ''}</div>
       <div style="font-size:13px;color:var(--mute)">${(c.instagram || []).map((h) => `<a href="https://www.instagram.com/${esc(h)}/" target="_blank" rel="noopener" style="color:inherit">@${esc(h)}</a>`).join(' ')}${c.team ? ` · «${esc(c.team)}»` : ''}</div>
       <div class="rl">${c.reels.map((r) => { const code = (/\/reel\/([^/?]+)/.exec(r.url) || [])[1]; return `<a href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="Открыть ролик, ${r.views ? esc(igViews(r.views)) : 'миллионник'} просмотров">${code ? `<img src="photos/reels/${esc(code)}.jpg" alt="" loading="lazy" data-av="${esc(milPh(c))}" onerror="this.onerror=null;this.parentNode.classList.add('nocov');this.src=this.dataset.av">` : ''}<span class="vw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>${r.views ? esc(igViews(r.views)) : '1 млн+'}</span></a>`; }).join('')}</div>
       ${c.quote ? `<blockquote class="mq" tabindex="0">${c.quote.title ? `<b>${esc(c.quote.title.replace(/\s*[🚀🔥💛☀️]+\s*$/u, ''))}</b>` : ''}<p>${esc(c.quote.t)}</p><small>${c.quote.src === 'chat' ? 'из капитанского чата' : 'из отзыва в клубе'}${c.quote.dt ? ' · ' + esc(dtq(c.quote.dt)) : ''}</small></blockquote>` : ''}
       ${c.reels.some((r) => r.maybeBeforeClub) || /⚠️/.test(c.text) ? `<div class="warn">⚠️ ${esc(c.text.split('⚠️')[1] || 'ролик, возможно, снят до клуба — проверить').trim()}</div>` : ''}
     </div></li>`).join('');
-    $('#more-mil').hidden = milAll || people.length <= 6; $('#more-mil').textContent = `Ещё ${people.length - 6} ${plural(people.length - 6, 'человек', 'человека', 'человек')}`;
+    $('#more-mil').hidden = milAll || people.length <= MIL0; $('#more-mil').textContent = `Ещё ${people.length - MIL0} ${plural(people.length - MIL0, 'человек', 'человека', 'человек')}`;
   };
   $('#mil').addEventListener('click', (e) => { const q = e.target.closest('.mq'); if (q) q.classList.toggle('open'); });
   $('#more-mil').onclick = () => { milAll = true; draw(); };
@@ -1043,7 +1084,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
   document.getElementById('v-stats').innerHTML =
     `<div><b>${fmt(V.length)}</b><span>сообщений</span></div><div><b>${fmt(people)}</b><span>участников</span></div><div><b>${fmt(teams)}</b><span>команд</span></div><div><b>${fmt(thanks)}</b><span>со словом «спасибо»</span></div>`;
   const FILTERS = [['all', 'Все'], ['g', '💛 Благодарность'], ['b', '🚀 С цифрами роста']];
-  let mode = 'all', shown = 0; const STEP = 40;
+  let mode = 'all', shown = 0; const STEP = matchMedia('(max-width:699px)').matches ? 12 : 40;
   const wall = document.getElementById('wall'), more = document.getElementById('more-v'), chips = document.getElementById('v-chips');
   chips.innerHTML = FILTERS.map(([k, l]) => `<button class="v-chip" data-k="${k}" aria-pressed="${k === mode}">${l}</button>`).join('');
   const list = () => V.filter((v) => mode === 'all' || (mode === 'g' ? v.g : v.b));
@@ -1097,13 +1138,23 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
   document.querySelectorAll('[data-jf]').forEach((box) => {
     const where = box.dataset.jf;
     box.innerHTML = `<form class="jf" novalidate>
-      <input type="text" name="name" placeholder="Имя" autocomplete="name" required>
-      <input type="email" name="email" placeholder="E-mail" autocomplete="email" inputmode="email" required>
-      <input type="tel" name="phone" placeholder="Телефон" autocomplete="tel" inputmode="tel" required>
+      <input type="text" name="name" placeholder="Имя" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
+      <input type="email" name="email" placeholder="E-mail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required>
+      <input type="tel" name="phone" placeholder="+7 (999) 123-45-67" autocomplete="tel" inputmode="tel" enterkeyhint="done" required>
       <label class="ok"><input type="checkbox" name="ok" required><span>Согласен(на) на обработку персональных данных</span></label>
       <button class="btn" type="submit">Купить неделю за 990 ₽</button>
       <div class="msg" role="status"></div></form>`;
     const form = box.querySelector('form'), msg = form.querySelector('.msg');
+    // маска: российские номера → +7 (XXX) XXX-XX-XX, другие страны (с «+») — как есть
+    const tel = form.querySelector('[name=phone]');
+    tel.addEventListener('input', () => {
+      let v = tel.value, d = v.replace(/\D/g, '');
+      if (/^\s*\+(?!7)/.test(v)) return;
+      if (!d) { tel.value = ''; return; }
+      if (d[0] === '8') d = '7' + d.slice(1); else if (d[0] === '9') d = '7' + d;
+      d = d.slice(0, 11); const p = d.slice(1);
+      tel.value = '+7' + (p.length ? ' (' + p.slice(0, 3) : '') + (p.length > 3 ? ') ' + p.slice(3, 6) : '') + (p.length > 6 ? '-' + p.slice(6, 8) : '') + (p.length > 8 ? '-' + p.slice(8, 10) : '');
+    });
     form.onsubmit = (e) => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(form));
@@ -1146,6 +1197,47 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
   };
   box.onclick = (ev) => { const b = ev.target.closest('.mr-st'); if (b) { show(+b.dataset.i); b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } };
   show(0);
+})();
+</script>
+
+<script>
+/* мобильная версия: липкая кнопка, меню разделов, просмотр роликов на весь экран */
+(function () {
+  const mob = () => matchMedia('(max-width:699px)').matches;
+  const bar = document.getElementById('m-bar'), nav = document.getElementById('m-nav');
+  const mission = document.getElementById('mission-s'), join = document.getElementById('join-s');
+  let joinVis = false;
+  if ('IntersectionObserver' in window && join) new IntersectionObserver((es) => { joinVis = es[0].isIntersecting; upd(); }, { threshold: 0.1 }).observe(join);
+  const upd = () => {
+    const past = mission ? mission.getBoundingClientRect().bottom < 60 : scrollY > 600;
+    bar.classList.toggle('show', past && !joinVis); nav.classList.toggle('show', past);
+  };
+  addEventListener('scroll', upd, { passive: true }); upd();
+  // подсветка текущего раздела в меню
+  const links = [...nav.querySelectorAll('a[href^="#"]:not(.buy)')];
+  const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); const on = nav.querySelector('a.on'); on && on.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } }), { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach((x) => io.observe(x));
+  }
+  // ролики-миллионники: на телефоне открываются на весь экран, листаются пальцем
+  const V = document.getElementById('rv-view'), strip = document.getElementById('rv-strip'), dots = document.getElementById('rv-dots'), go = document.getElementById('rv-go');
+  document.getElementById('mil').addEventListener('click', (e) => {
+    const a = e.target.closest('.rl a'); if (!a || !mob()) return;
+    e.preventDefault();
+    const li = a.closest('li'), tiles = [...li.querySelectorAll('.rl a')], start = tiles.indexOf(a);
+    document.getElementById('rv-ava').src = li.querySelector('.mav img')?.src || '';
+    document.getElementById('rv-name').textContent = li.querySelector('.nm')?.childNodes[0]?.textContent?.trim() || '';
+    strip.innerHTML = tiles.map((t) => `<div class="rv-slide" data-url="${t.href}"><img src="${t.querySelector('img')?.src || ''}" alt=""><span class="vw">${t.querySelector('.vw')?.innerHTML || ''}</span></div>`).join('');
+    dots.innerHTML = tiles.map(() => '<i></i>').join('');
+    V.hidden = false; document.body.style.overflow = 'hidden';
+    const set = (i) => { dots.querySelectorAll('i').forEach((d, j) => d.classList.toggle('on', j === i)); go.href = tiles[i].href; };
+    requestAnimationFrame(() => { strip.scrollLeft = start * strip.clientWidth; set(start); });
+    strip.onscroll = () => set(Math.round(strip.scrollLeft / strip.clientWidth));
+  });
+  const close = () => { V.hidden = true; document.body.style.overflow = ''; strip.innerHTML = ''; };
+  document.getElementById('rv-x').onclick = close;
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !V.hidden) close(); });
 })();
 </script>
 </body>
