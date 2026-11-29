@@ -210,7 +210,7 @@ const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y 
 const dfmt = (d, y) => d ? new Date(d).toLocaleDateString('ru-RU', y ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'long' }) : '';
 const AV = (m) => m.photo || '';
 const fallback = (name) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#7B2A9E"/><text x="40" y="50" font-family="Arial" font-weight="700" font-size="30" fill="#FFD21F" text-anchor="middle">${(name || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()}</text></svg>`);
-const img = (m, cls = '') => `<img class="${cls}" src="${esc(AV(m))}" data-fb="${esc(fallback(m.name))}" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy">`;
+const img = (m, cls = '') => `<img class="${cls}" src="${esc(AV(m))}" data-fb="${esc(fallback(m.name))}" onerror="this.onerror=null;this.src=this.dataset.fb" onload="if(this.naturalWidth<40&&this.src!==this.dataset.fb)this.src=this.dataset.fb" alt="" loading="lazy">`;
 const M = T.members, active = M.filter((m) => !m.done), done = M.filter((m) => m.done);
 const today = new Date(T.checked);
 
@@ -240,7 +240,7 @@ $('#race').innerHTML = byNov.map((m) => `<div class="lane rv"><a class="who" hre
 $('#raceNote').textContent = `Рилсы в ленте за 1–${today.getDate()} ноября по МСК — с вкладки «Рилсы» в Instagram (проверено ${withStats.length} из ${withIg.length} аккаунтов, ${dfmt(T.checked)}). Пробные рилсы и сторис Instagram публично не показывает.`;
 
 // лента сроков
-const tl = [...M].filter((m) => m.joined || m.reg).sort((a, b) => (a.joined || a.reg).localeCompare(b.joined || b.reg));
+const tl = [...M].filter((m) => m.joined || m.reg).sort((a, b) => (a.done - b.done) || (a.joined || a.reg).localeCompare(b.joined || b.reg));
 const t0 = new Date('2026-01-01'), t1 = new Date('2027-09-30'), span = t1 - t0, X = (d) => Math.max(0, Math.min(100, (new Date(d) - t0) / span * 100));
 const months = []; for (let d = new Date(t0); d <= t1; d.setMonth(d.getMonth() + 3)) months.push(new Date(d));
 $('#gantt').innerHTML = `<div class="g-head"><div></div><div class="scale">${months.map((d) => `<span style="left:${X(d)}%">${d.toLocaleDateString('ru-RU', { month: 'short', year: '2-digit' })}</span>`).join('')}</div></div>` +
