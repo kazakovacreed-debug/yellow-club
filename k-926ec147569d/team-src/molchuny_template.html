@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Молчуны по чатам Жёлтого клуба</title>
+<style>
+@font-face{font-family:Unbounded;src:url(https://view.airat-reels.ru/yellow-stories-2911/fonts/Unbounded.woff2) format('woff2');font-weight:400 900}
+:root{--y:#FFD60A;--ink:#141414;--mut:#6b6b6b;--bg:#fffdf3;--ok:#1f9d55;--mid:#e0a100;--bad:#d64545;--grey:#9a9a9a;--line:#ece6cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 80px}
+h1{font-family:Unbounded,sans-serif;font-size:30px;margin:6px 0 4px;letter-spacing:-.5px}
+.badge{display:inline-block;background:var(--ink);color:var(--y);font:700 11px Unbounded,sans-serif;padding:5px 10px;border-radius:99px;letter-spacing:.5px}
+.sub{color:var(--mut);margin:0 0 20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{display:block;font:800 28px Unbounded,sans-serif}
+.kpi span{color:var(--mut);font-size:13px}
+.kpi.ok b{color:var(--ok)}.kpi.mid b{color:var(--mid)}.kpi.bad b{color:var(--bad)}.kpi.grey b{color:var(--grey)}
+.legend{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:13.5px;color:#333;margin-bottom:16px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 6px 0 12px;vertical-align:middle}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 12px}
+.ctrl input{flex:1;min-width:220px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:15px;background:#fff}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 13px;cursor:pointer;font-size:13.5px}
+.chip.on{background:var(--ink);color:var(--y);border-color:var(--ink)}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #f3eedb;font-size:14px;white-space:nowrap}
+th{background:#fbf6e2;font-size:12px;color:#555;cursor:pointer;user-select:none;position:sticky;top:0}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+tr.row{cursor:pointer}tr.row:hover td{background:#fffbe6}
+td .t{font-weight:600}td .c{color:var(--mut);font-size:12.5px}
+.net{font-size:11px;padding:2px 6px;border-radius:6px;background:#eef3ff;color:#3657c9;margin-left:6px}
+.net.vk{background:#e9f0ff;color:#0077ff}
+.bar{display:flex;height:8px;border-radius:5px;overflow:hidden;min-width:120px;background:#eee}
+.bar i{display:block;height:100%}
+.pct{font-weight:700}
+.warn{color:var(--bad);font-size:11px}
+tr.det td{background:#fffdf6;padding:14px 16px;white-space:normal}
+.grp{margin:4px 0 14px}
+.grp h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+.ppl{display:flex;flex-wrap:wrap;gap:6px}
+.p{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 10px 3px 3px;font-size:13px}
+.p img{width:24px;height:24px;border-radius:50%;object-fit:cover;background:#eee}
+.p a{color:#3657c9;text-decoration:none;font-size:12px}
+.p .d{color:var(--mut);font-size:11.5px}
+.note{color:var(--mut);font-size:12.5px;margin-top:18px}
+@media(max-width:720px){.hide-m{display:none}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge">ЖЁЛТЫЙ КЛУБ · НОЯБРЬ</span>
+<h1>Молчуны по всем чатам</h1>
+<p class="sub" id="sub"></p>
+<div class="kpis" id="kpis"></div>
+<div class="legend">
+<b>Как считаем</b> (по людям, которые сейчас в клубе):
+<i style="background:var(--ok)"></i>общаются — писали в чат за последние 7 дней
+<i style="background:var(--mid)"></i>затихли — не пишут 7–30 дней
+<i style="background:var(--bad)"></i>молчат весь ноябрь — ни одного сообщения за 30 дней
+<i style="background:var(--grey)"></i>не в чате — не зашли или вышли из чата
+</div>
+<div class="ctrl">
+<input id="q" placeholder="Поиск: команда, капитан, участник или @ник">
+<button class="chip on" data-f="all">Все чаты</button>
+<button class="chip" data-f="telegram">Telegram</button>
+<button class="chip" data-f="vk">ВКонтакте</button>
+<button class="chip" data-f="hot">Молчат больше половины</button>
+</div>
+<table>
+<thead><tr>
+<th data-k="n">Команда · капитан</th>
+<th data-k="act">В клубе</th>
+<th data-k="ok">Общаются</th>
+<th data-k="mid">Затихли 7+ дн.</th>
+<th data-k="bad">Молчат весь ноябрь</th>
+<th data-k="out">Не в чате</th>
+<th data-k="left" class="hide-m">Слились в ноябре</th>
+<th data-k="pq">Молчунов, %</th>
+<th class="hide-m">Картина</th>
+</tr></thead>
+<tbody id="tb"></tbody>
+</table>
+<p class="note" id="note"></p>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const NOV0='2026-11-01',NOV1='2026-12-01';
+const fmt=n=>n.toLocaleString('ru-RU');
+const dm=s=>s?new Date(s).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'';
+function cat(p){if(p.st!=='active')return null;if(p.o)return'out';if(p.q30)return'bad';if(p.q7)return'mid';return'ok'}
+const rows=D.chats.map(c=>{const r={n:c.n,cap:c.cap,net:c.net,link:c.link,ppl:c.ppl,ok:0,mid:0,bad:0,out:0,act:0,left:0};
+c.ppl.forEach(p=>{const k=cat(p);if(k){r[k]++;r.act++}else if(p.st==='finished'&&p.e>=NOV0&&p.e<NOV1)r.left++});
+r.pq=r.act?Math.round((r.mid+r.bad+r.out)/r.act*100):0;r.sus=r.act>=15&&r.ok===0;return r}).filter(r=>r.act>0||r.left>0);
+const T=rows.reduce((a,r)=>{['act','ok','mid','bad','out','left'].forEach(k=>a[k]+=r[k]);return a},{act:0,ok:0,mid:0,bad:0,out:0,left:0});
+document.getElementById('sub').textContent=`${rows.length} чатов команд · данные админки на ${D.checked}. Нажми на строку — откроется список людей.`;
+const pc=k=>T.act?Math.round(T[k]/T.act*100)+'%':'';
+document.getElementById('kpis').innerHTML=[
+['',fmt(T.act),'в клубе сейчас'],['ok',fmt(T.ok),'общаются · '+pc('ok')],['mid',fmt(T.mid),'затихли 7+ дней · '+pc('mid')],
+['bad',fmt(T.bad),'молчат весь ноябрь · '+pc('bad')],['grey',fmt(T.out),'не в чате · '+pc('out')],['',fmt(T.left),'слились в ноябре']
+].map(([c,b,s])=>`<div class="kpi ${c}"><b>${b}</b><span>${s}</span></div>`).join('');
+const sus=rows.filter(r=>r.sus).length;
+document.getElementById('note').textContent='Активность в чате админка считает по сообщениям, которые видит бот.'+(sus?` В ${sus} чатах никто не «общается» — возможно, бот там не видит сообщений, проверь вручную.`:'')+' Слились в ноябре — у кого срок в клубе закончился в ноябре и не продолжился.';
+let sortK='pq',sortD=-1,filt='all',q='',open=new Set();
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function person(p){const tg=p.tg?`<a href="https://t.me/${esc(p.tg)}" target="_blank">@${esc(p.tg)}</a>`:'';
+const vk=p.vk?`<a href="${esc(p.vk.startsWith('http')?p.vk:'https://vk.com/'+p.vk)}" target="_blank">VK</a>`:'';
+const ig=p.ig?`<a href="${esc(p.ig.startsWith('http')?p.ig:'https://instagram.com/'+p.ig.replace('@',''))}" target="_blank">IG</a>`:'';
+const img=p.ph?`<img loading="lazy" src="${esc(p.ph)}" onerror="this.style.visibility='hidden'">`:'<img alt="">';
+const d=p.e?`<span class="d">в клубе до ${dm(p.e)}</span>`:'';
+return `<span class="p">${img}${esc(p.n)} ${tg} ${vk} ${ig} ${d}</span>`}
+function detail(r){const g={ok:[],mid:[],bad:[],out:[],left:[]};r.ppl.forEach(p=>{const k=cat(p);if(k)g[k].push(p);else if(p.st==='finished'&&p.e>=NOV0&&p.e<NOV1)g.left.push(p)});
+const L=[['bad','Молчат весь ноябрь','var(--bad)'],['mid','Затихли 7+ дней','var(--mid)'],['out','Не в чате','var(--grey)'],['ok','Общаются','var(--ok)'],['left','Слились в ноябре','#555']];
+return L.filter(([k])=>g[k].length).map(([k,t,c])=>`<div class="grp"><h4 style="color:${c}">${t} · ${g[k].length}</h4><div class="ppl">${g[k].map(person).join('')}</div></div>`).join('')+(r.link?`<a href="${esc(r.link)}" target="_blank">Открыть чат →</a>`:'')}
+function render(){let rs=rows.filter(r=>filt==='all'||(filt==='hot'?r.pq>=50:r.net===filt));
+if(q){const Q=q.toLowerCase();rs=rs.filter(r=>(r.n+' '+r.cap).toLowerCase().includes(Q)||r.ppl.some(p=>(p.n+' '+p.tg).toLowerCase().includes(Q.replace('@',''))))}
+rs.sort((a,b)=>{const x=a[sortK],y=b[sortK];return(typeof x==='string'?x.localeCompare(y):x-y)*sortD});
+document.getElementById('tb').innerHTML=rs.map(r=>{const id=esc(r.n);const w=k=>r.act?(r[k]/r.act*100):0;
+return `<tr class="row" data-id="${id}"><td><div class="t">${esc(r.n)}<span class="net ${r.net==='vk'?'vk':''}">${r.net==='vk'?'VK':'TG'}</span></div><div class="c">${esc(r.cap||'без капитана')}${r.sus?' <span class="warn">· проверить бота</span>':''}</div></td>
+<td>${r.act}</td><td style="color:var(--ok)">${r.ok}</td><td style="color:var(--mid)">${r.mid}</td><td style="color:var(--bad)">${r.bad}</td><td style="color:var(--grey)">${r.out}</td><td class="hide-m">${r.left||''}</td>
+<td class="pct" style="color:${r.pq>=60?'var(--bad)':r.pq>=40?'var(--mid)':'var(--ok)'}">${r.pq}%</td>
+<td class="hide-m"><div class="bar"><i style="width:${w('ok')}%;background:var(--ok)"></i><i style="width:${w('mid')}%;background:var(--mid)"></i><i style="width:${w('bad')}%;background:var(--bad)"></i><i style="width:${w('out')}%;background:var(--grey)"></i></div></td></tr>`+
+(open.has(r.n)?`<tr class="det"><td colspan="9">${detail(r)}</td></tr>`:'')}).join('')}
+document.getElementById('tb').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr.row');if(!tr)return;const n=rows.find(r=>esc(r.n)===tr.dataset.id).n;open.has(n)?open.delete(n):open.add(n);render()});
+document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:(k==='n'?1:-1);sortK=k;render()});
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');filt=b.dataset.f;render()});
+document.getElementById('q').oninput=e=>{q=e.target.value.trim();render()};
+render();
+</script>
+</body>
+</html>
