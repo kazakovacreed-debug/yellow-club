@@ -499,6 +499,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .jf .btn{width:100%;font-size:16px;padding:17px}
 .jf .msg{font-size:14px;text-align:center;min-height:1em;color:var(--ink)}
 .jf .msg.err{color:#d6336c}
+.pk{display:grid;gap:10px;margin-top:20px}
+.pk-sub{font-size:14px;color:var(--mute);text-align:center;margin:0 0 2px}
+.pk-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;padding:17px;border-radius:16px;font:700 16px var(--text);text-decoration:none;color:#fff;transition:transform .15s}
+.pk-btn:active{transform:scale(.98)}
+.pk-btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.pk-tg{background:#2AABEE}
+.pk-max{background:linear-gradient(135deg,#4a2cff,#a23cff)}
 #join-dlg{border:0;padding:0;border-radius:28px;max-width:min(520px,calc(100vw - 24px));width:100%;background:transparent}
 #join-dlg::backdrop{background:rgba(20,10,51,.6);backdrop-filter:blur(4px)}
 #join-dlg .join-box{position:relative;box-shadow:none}
@@ -654,7 +661,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 <div class="m-bar" id="m-bar"><span>Марафон Жёлтого · <b>990 ₽</b></span><a class="btn btn-join" href="#join-s" data-join="липкая-кнопка">Хочу →</a></div>
 <div class="rv-view" id="rv-view" hidden><div class="rv-top"><img id="rv-ava" alt=""><b id="rv-name"></b><button type="button" id="rv-x" aria-label="Закрыть">×</button></div><div class="rv-dots" id="rv-dots"></div><div class="rv-strip" id="rv-strip"></div><a class="btn rv-go" id="rv-go" target="_blank" rel="noopener">Смотреть в Instagram</a></div>
 
-<dialog id="join-dlg" aria-label="Тестовая неделя за 990 ₽"><div class="join-box">
+<dialog id="join-dlg" aria-label="Марафон за 990 ₽"><div class="join-box">
   <button class="x" type="button" aria-label="Закрыть" data-close>×</button>
   <div class="eyebrow">Тестовая неделя</div>
   <h2>расти вместе <em>с жёлтым</em></h2>
@@ -1122,9 +1129,12 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
 </script>
 
 <script>
-/* ===== Тестовая неделя 990 ₽: форма, попап, Яндекс Метрика ===== */
-// Ссылка на оплату (боевая) — от Кирилла. Пока пусто, кнопка показывает «подключается».
-const PAY_URL = '';
+/* ===== Марафон 990 ₽: как на view.airat-reels.ru/marafon — выбор мессенджера → бот @Airat_help_bot =====
+   Оплата идёт внутри бота: бот получает TG/MAX ID до оплаты и после оплаты выдаёт чат потока.
+   Ссылки link.airat-reels.com/marathon — их редиректор; userid и UTM добавляет трекер ниже (копия трекера с их лендинга). */
+const BOT_LINK = 'https://link.airat-reels.com/marathon';
+// метки по умолчанию для этой страницы; если в ссылке на сайт есть свои utm_* — трекер подставит их
+const BOT_UTM = 'utm_source=ig&utm_medium=stories&utm_campaign=cases_site';
 // Номер счётчика Яндекс Метрики — от Айрата/Кирилла. Пока пусто, Метрика не грузится.
 const YM_ID = 0;
 if (YM_ID) {
@@ -1134,37 +1144,16 @@ if (YM_ID) {
 }
 const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachGoal', name, params); } catch (_) {} };
 (function () {
-  const esc2 = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const IC_TG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 4.2 18.4 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L5.8 13.3l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.3 2.8c.9-.3 1.6.2 1.3 1.4Z"/></svg>';
+  const IC_MAX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.3 14.1L2.6 21l4.6-1.1A9.5 9.5 0 1 0 12 2.5Zm0 4.2a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6Z" fill-rule="evenodd"/></svg>';
   document.querySelectorAll('[data-jf]').forEach((box) => {
     const where = box.dataset.jf;
-    box.innerHTML = `<form class="jf" novalidate>
-      <input type="text" name="name" placeholder="Имя" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
-      <input type="email" name="email" placeholder="E-mail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required>
-      <input type="tel" name="phone" placeholder="+7 (999) 123-45-67" autocomplete="tel" inputmode="tel" enterkeyhint="done" required>
-      <label class="ok"><input type="checkbox" name="ok" required><span>Согласен(на) на обработку персональных данных</span></label>
-      <button class="btn" type="submit">Купить неделю за 990 ₽</button>
-      <div class="msg" role="status"></div></form>`;
-    const form = box.querySelector('form'), msg = form.querySelector('.msg');
-    // маска: российские номера → +7 (XXX) XXX-XX-XX, другие страны (с «+») — как есть
-    const tel = form.querySelector('[name=phone]');
-    tel.addEventListener('input', () => {
-      let v = tel.value, d = v.replace(/\D/g, '');
-      if (/^\s*\+(?!7)/.test(v)) return;
-      if (!d) { tel.value = ''; return; }
-      if (d[0] === '8') d = '7' + d.slice(1); else if (d[0] === '9') d = '7' + d;
-      d = d.slice(0, 11); const p = d.slice(1);
-      tel.value = '+7' + (p.length ? ' (' + p.slice(0, 3) : '') + (p.length > 3 ? ') ' + p.slice(3, 6) : '') + (p.length > 6 ? '-' + p.slice(6, 8) : '') + (p.length > 8 ? '-' + p.slice(8, 10) : '');
-    });
-    form.onsubmit = (e) => {
-      e.preventDefault();
-      const d = Object.fromEntries(new FormData(form));
-      const bad = !d.name.trim() ? 'Напиши имя' : !/^\S+@\S+\.\S+$/.test(d.email) ? 'Проверь e-mail' : (d.phone.replace(/\D/g, '').length < 10) ? 'Проверь телефон' : !d.ok ? 'Нужно согласие на обработку данных' : '';
-      msg.className = 'msg' + (bad ? ' err' : ''); msg.textContent = bad;
-      if (bad) return;
-      goal('join_submit', { where });
-      if (PAY_URL) { location.href = PAY_URL; return; }
-      msg.textContent = 'Оплата подключается — скоро здесь откроется страница оплаты.';
-    };
+    box.innerHTML = `<div class="pk">
+      <p class="pk-sub">Где тебе удобнее? Выбери мессенджер — оплата и доступ к марафону в боте обучения</p>
+      <a class="pk-btn pk-tg" href="${BOT_LINK}?ch=tg&${BOT_UTM}" data-platform="tg" data-goal="pay_tg">${IC_TG}<span>Оплатить в Telegram</span></a>
+      <a class="pk-btn pk-max" href="${BOT_LINK}?ch=max&${BOT_UTM}" data-platform="max" data-goal="pay_max">${IC_MAX}<span>Оплатить в MAX</span></a>
+    </div>`;
+    box.querySelectorAll('[data-goal]').forEach((a) => a.addEventListener('click', () => goal(a.dataset.goal, { where })));
   });
   const dlg = document.getElementById('join-dlg');
   document.addEventListener('click', (e) => {
@@ -1173,7 +1162,7 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
       goal('join_click', { button: a.dataset.join });
       // попап; если браузер не умеет — ссылка сама прокрутит к форме внизу
       if (dlg && typeof dlg.showModal === 'function') {
-        try { e.preventDefault(); dlg.showModal(); goal('join_popup'); setTimeout(() => dlg.querySelector('input')?.focus(), 50); } catch (_) { location.hash = 'join-s'; }
+        try { e.preventDefault(); dlg.showModal(); goal('join_popup'); setTimeout(() => dlg.querySelector('.pk-btn')?.focus(), 50); } catch (_) { location.hash = 'join-s'; }
       }
       return;
     }
@@ -1238,6 +1227,269 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
   const close = () => { V.hidden = true; document.body.style.overflow = ''; strip.innerHTML = ''; };
   document.getElementById('rv-x').onclick = close;
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !V.hidden) close(); });
+})();
+</script>
+<script>
+/* Трекер с view.airat-reels.ru/marafon (без изменений): userid + UTM в ссылки на бот, события landing_view / bot_link_click в analytics.airat-reels.com */
+(function () {
+  'use strict';
+
+  var CONFIG = {
+    endpoint: 'https://analytics.airat-reels.com/api/v1/landing/hit',
+    botHosts: ['link.airat-reels.ru', 'bot.airat-reels.ru', 'link.airat-reels.com'],
+    useridParam: 'userid',
+    utmParams: ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'],
+    trackBotClick: true,
+  };
+
+  var ENCODING = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function ulid() {
+    var now = Date.now();
+    var ts = '';
+    for (var i = 0; i < 10; i++) {
+      ts = ENCODING.charAt(now % 32) + ts;
+      now = Math.floor(now / 32);
+    }
+    var bytes = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) {
+      window.crypto.getRandomValues(bytes);
+    } else {
+      for (var b = 0; b < 16; b++) bytes[b] = Math.floor(Math.random() * 256);
+    }
+    var rand = '';
+    for (var j = 0; j < 16; j++) rand += ENCODING.charAt(bytes[j] % 32);
+    return ts + rand;
+  }
+
+  var SS_KEY = 'airat_userid';
+  var SS_UTM = 'airat_utm';
+  function ssGet(key) {
+    try {
+      return window.sessionStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+  function ssSet(key, val) {
+    try {
+      window.sessionStorage.setItem(key, val);
+    } catch (e) {
+    }
+  }
+
+  var ID_SOURCE = 'generated';
+  function resolveUserId() {
+    var fromUrl = null;
+    try {
+      fromUrl = new URL(window.location.href).searchParams.get(CONFIG.useridParam);
+    } catch (e) {
+    }
+    if (fromUrl) {
+      ID_SOURCE = 'url';
+      ssSet(SS_KEY, fromUrl);
+      return fromUrl;
+    }
+    var fromSession = ssGet(SS_KEY);
+    if (fromSession) {
+      ID_SOURCE = 'session';
+      return fromSession;
+    }
+    var minted = ulid();
+    ID_SOURCE = 'generated';
+    ssSet(SS_KEY, minted);
+    return minted;
+  }
+
+  var USERID = resolveUserId();
+
+  function resolveUtm() {
+    var found = {};
+    var has = false;
+    try {
+      var sp = new URL(window.location.href).searchParams;
+      for (var i = 0; i < CONFIG.utmParams.length; i++) {
+        var k = CONFIG.utmParams[i];
+        var v = sp.get(k);
+        if (v) {
+          found[k] = String(v).slice(0, 200);
+          has = true;
+        }
+      }
+    } catch (e) {
+    }
+    if (has) {
+      ssSet(SS_UTM, JSON.stringify(found));
+      return found;
+    }
+    var raw = ssGet(SS_UTM);
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') return parsed;
+      } catch (e) {
+      }
+    }
+    return {};
+  }
+
+  var UTM = resolveUtm();
+
+  function send(event, extra) {
+    if (location.protocol === "file:" || ["localhost", "127.0.0.1"].indexOf(location.hostname) !== -1) return;
+    var body = { event: event, userid: USERID, occurred_at: new Date().toISOString() };
+    for (var u = 0; u < CONFIG.utmParams.length; u++) {
+      var uk = CONFIG.utmParams[u];
+      if (UTM[uk]) body[uk] = UTM[uk];
+    }
+    if (extra) {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k) && extra[k] != null) body[k] = extra[k];
+      }
+    }
+    var json = JSON.stringify(body);
+    try {
+      if (navigator.sendBeacon) {
+        var blob = new Blob([json], { type: 'text/plain' });
+        if (navigator.sendBeacon(CONFIG.endpoint, blob)) return;
+      }
+    } catch (e) {
+    }
+    try {
+      fetch(CONFIG.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: json,
+        keepalive: true,
+        credentials: 'omit',
+        mode: 'cors',
+      }).catch(function () {});
+    } catch (e) {
+    }
+  }
+
+  function dayStamp() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function sendLandingView() {
+    var dedup = 'lv:' + USERID + ':' + dayStamp();
+    var flagKey = 'airat_sent_' + dedup;
+    if (ssGet(flagKey)) return;
+    ssSet(flagKey, '1');
+    send('landing_view', { dedup_key: dedup, id_source: ID_SOURCE });
+  }
+
+  function isBotHost(host) {
+    for (var i = 0; i < CONFIG.botHosts.length; i++) {
+      var h = CONFIG.botHosts[i];
+      if (host === h) return true;
+      if (host.length > h.length && host.slice(-(h.length + 1)) === '.' + h) return true;
+    }
+    return false;
+  }
+
+  function isBotLink(a) {
+    if (!a || !a.href) return false;
+    try {
+      return isBotHost(new URL(a.href, window.location.href).host);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function hasUtm() {
+    for (var i = 0; i < CONFIG.utmParams.length; i++) {
+      if (UTM[CONFIG.utmParams[i]]) return true;
+    }
+    return false;
+  }
+
+  function decorate(a) {
+    try {
+      var u = new URL(a.href, window.location.href);
+      if (!isBotHost(u.host)) return;
+
+      u.searchParams.set(CONFIG.useridParam, USERID);
+
+      if (hasUtm()) {
+        for (var i = 0; i < CONFIG.utmParams.length; i++) {
+          var k = CONFIG.utmParams[i];
+          if (UTM[k]) u.searchParams.set(k, UTM[k]);
+          else u.searchParams['delete'](k);
+        }
+      }
+      a.href = u.toString();
+    } catch (e) {
+    }
+  }
+
+  function decorateAll() {
+    var anchors = document.getElementsByTagName('a');
+    for (var i = 0; i < anchors.length; i++) {
+      if (isBotLink(anchors[i])) decorate(anchors[i]);
+    }
+  }
+
+  function detectPlatform(a) {
+    if (!a) return null;
+    var p = (a.getAttribute('data-platform') || '').toLowerCase();
+    if (p === 'tg' || p === 'vk' || p === 'max') return p;
+
+    try {
+      var u = new URL(a.href, window.location.href);
+      var ch = (u.searchParams.get('ch') || '').toLowerCase();
+      if (ch === 'max') return 'max';
+      if (ch === 'vk') return 'vk';
+      if (ch === 'tg') return 'tg';
+    } catch (e) {}
+
+    var text = ((a.textContent || '') + ' ' + (a.className || '')).toLowerCase();
+    if (/max|макс/.test(text)) return 'max';
+    if (/telegram|телегра|tg/.test(text)) return 'tg';
+    if (/vk|вконтакте|вк/.test(text)) return 'vk';
+
+    try {
+      var u2 = new URL(a.href, window.location.href);
+      if (isBotHost(u2.host)) return 'tg';
+    } catch (e) {}
+
+    return null;
+  }
+
+  function onClick(ev) {
+    var el = ev.target;
+    while (el && el.tagName !== 'A') el = el.parentElement;
+    if (!el || !isBotLink(el)) return;
+
+    decorate(el);
+
+    if (!CONFIG.trackBotClick) return;
+    var platform = detectPlatform(el);
+    var dedup = 'blc:' + USERID + ':' + (platform || 'na') + ':' + dayStamp();
+    send('bot_link_click', { dedup_key: dedup, platform: platform, link: el.href });
+  }
+
+  function init() {
+    decorateAll();
+    sendLandingView();
+    document.addEventListener('click', onClick, true);
+
+    // на этой странице кнопки в бот рисуются до запуска трекера, а при клике ссылка всё равно дописывается — наблюдатель за DOM не нужен (страница тяжёлая)
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  window.AiratTracker = {
+    userid: USERID,
+    idSource: ID_SOURCE,
+    utm: UTM,
+    send: send,
+    decorateAll: decorateAll,
+  };
 })();
 </script>
 </body>
