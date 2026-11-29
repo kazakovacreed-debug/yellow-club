@@ -744,8 +744,8 @@ const pick = [...accs]; // только участники с Instagram — бе
 for (let i = pick.length - 1, seed = 7; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; const j = Math.floor((seed / 233280) * (i + 1)); [pick[i], pick[j]] = [pick[j], pick[i]]; }
 // Айрат и Евгений — по разные стороны шара, чтобы один из них всегда был спереди
 pick.splice(Math.floor(pick.length * 0.3), 0, LEADERS[0]);
-// Артём Южбаш (@pricep_rb) — крупно, напротив Айрата
-{ const ai = pick.findIndex((o) => o.kind === 'acc' && o.a.handle === 'pricep_rb'); if (ai >= 0) { const [ar] = pick.splice(ai, 1); ar.big = true; pick.splice(Math.floor(pick.length * 0.72), 0, ar); } }
+// Артём Южбаш (@pricep_rb) — обычный размер, напротив Айрата; шар стартует с него
+{ const ai = pick.findIndex((o) => o.kind === 'acc' && o.a.handle === 'pricep_rb'); if (ai >= 0) { const [ar] = pick.splice(ai, 1); ar.front = true; pick.splice(Math.floor(pick.length * 0.72), 0, ar); } }
 const N = pick.length;
 const GAP = Math.sqrt((4 * Math.PI) / N); // угол между соседними точками — по нему размер, чтобы фото лежали вплотную
 const orbs = pick.map((o, i) => {   // равномерно по сфере (спираль Фибоначчи)
@@ -761,7 +761,7 @@ const orbs = pick.map((o, i) => {   // равномерно по сфере (с�
   return orb;
 });
 let W = 0, H = 0, dpr = 1, R = 300, rotX = -0.2, rotY = 0, vx = 0, vy = 0.0022, drag = null, hover = null, mouse = { x: -1e4, y: -1e4 }, visible = true, hoverK = 0;
-{ const ar = orbs.find((o) => o.big); if (ar) { rotY = Math.atan2(ar.x, ar.z); const z1 = ar.x * Math.sin(rotY) + ar.z * Math.cos(rotY); rotX = Math.atan2(ar.y, z1); } } // при загрузке Артём спереди
+{ const ar = orbs.find((o) => o.front); if (ar) { rotY = Math.atan2(ar.x, ar.z); const z1 = ar.x * Math.sin(rotY) + ar.z * Math.cos(rotY); rotX = Math.atan2(ar.y, z1); } } // при загрузке Артём спереди
 function resize() {
   dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
   cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -775,7 +775,7 @@ function project() {
     const y1 = o.y * cX - z1 * sX, z2 = o.y * sX + z1 * cX;
     const f = 1.5 / (2.5 - z2);                       // перспектива: ближе — крупнее
     o.sx = cx + x1 * R * f; o.sy = cy + y1 * R * f; o.depth = z2;
-    o.r = R * GAP * (o.star ? 1.15 : o.big ? 1.0 : o.kind === 'person' ? 0.6 : 0.5) * f;   // Айрат и Евгений крупнее, капитаны чуть крупнее участников
+    o.r = R * GAP * (o.star ? 1.15 : o.kind === 'person' ? 0.6 : 0.5) * f;   // Айрат и Евгений крупнее, капитаны чуть крупнее участников
   }
   orbs.sort((a, b) => a.depth - b.depth);             // дальние рисуем первыми
 }
@@ -810,8 +810,8 @@ function draw(t) {
     ctx.fillStyle = gl; ctx.fillRect(o.sx - r, o.sy - r, r * 2, r * 2);
     if (back > 0.05) { ctx.fillStyle = `rgba(80,10,44,${(back * 0.7).toFixed(3)})`; ctx.fillRect(o.sx - r, o.sy - r, r * 2, r * 2); }
     ctx.restore();
-    ctx.lineWidth = isH ? 3.5 : o.star || o.big ? 4 : o.kind === 'person' ? 2.5 : 1.5;
-    ctx.strokeStyle = isH || o.star || o.big ? '#FFD21F' : o.kind === 'person' ? 'rgba(255,230,128,.9)' : 'rgba(255,255,255,.55)';
+    ctx.lineWidth = isH ? 3.5 : o.star ? 4 : o.kind === 'person' ? 2.5 : 1.5;
+    ctx.strokeStyle = isH || o.star ? '#FFD21F' : o.kind === 'person' ? 'rgba(255,230,128,.9)' : 'rgba(255,255,255,.55)';
     if (isH) { ctx.shadowColor = 'rgba(255,210,31,.8)'; ctx.shadowBlur = 18; }
     ctx.beginPath(); ctx.arc(o.sx, o.sy, r, 0, 7); ctx.stroke(); ctx.shadowBlur = 0;
   }
