@@ -56,10 +56,10 @@ tr.det td{background:#fffdf6;padding:14px 16px;white-space:normal}
 <p class="sub" id="sub"></p>
 <div class="kpis" id="kpis"></div>
 <div class="legend">
-<b>Как считаем</b> (по людям, которые сейчас в клубе):
-<i style="background:var(--ok)"></i>общаются — писали в чат за последние 7 дней
-<i style="background:var(--mid)"></i>затихли — не пишут 7–30 дней
-<i style="background:var(--bad)"></i>молчат весь ноябрь — ни одного сообщения за 30 дней
+<b>Как считаем</b> — по сообщениям в самих чатах за ноябрь, только люди, которые сейчас в клубе:
+<i style="background:var(--ok)"></i>общаются — писали за последние 7 дней
+<i style="background:var(--mid)"></i>затихли — писали в ноябре, но не последние 7 дней
+<i style="background:var(--bad)"></i>молчат весь ноябрь — ни одного сообщения с 1 ноября
 <i style="background:var(--grey)"></i>не в чате — не зашли или вышли из чата
 </div>
 <div class="ctrl">
@@ -78,6 +78,7 @@ tr.det td{background:#fffdf6;padding:14px 16px;white-space:normal}
 <th data-k="bad">Молчат весь ноябрь</th>
 <th data-k="out">Не в чате</th>
 <th data-k="left" class="hide-m">Слились в ноябре</th>
+<th data-k="msgs" class="hide-m">Сообщений за ноябрь</th>
 <th data-k="pq">Молчунов, %</th>
 <th class="hide-m">Картина</th>
 </tr></thead>
@@ -88,42 +89,47 @@ tr.det td{background:#fffdf6;padding:14px 16px;white-space:normal}
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const D=JSON.parse(document.getElementById('data').textContent);
-const NOV0='2026-11-01',NOV1='2026-12-01';
+const NOV0='2026-11-01',NOV1='2026-12-01',NOW=D.now,W7=NOW-7*86400;
 const fmt=n=>n.toLocaleString('ru-RU');
 const dm=s=>s?new Date(s).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'';
-function cat(p){if(p.st!=='active')return null;if(p.o)return'out';if(p.q30)return'bad';if(p.q7)return'mid';return'ok'}
-const rows=D.chats.map(c=>{const r={n:c.n,cap:c.cap,net:c.net,link:c.link,ppl:c.ppl,ok:0,mid:0,bad:0,out:0,act:0,left:0};
-c.ppl.forEach(p=>{const k=cat(p);if(k){r[k]++;r.act++}else if(p.st==='finished'&&p.e>=NOV0&&p.e<NOV1)r.left++});
-r.sus=r.act>=15&&r.ok===0;r.pq=r.sus?-1:r.act?Math.round((r.mid+r.bad+r.out)/r.act*100):0;return r}).filter(r=>r.act>0||r.left>0);
-const R=rows.filter(r=>!r.sus);const T=R.reduce((a,r)=>{['act','ok','mid','bad','out','left'].forEach(k=>a[k]+=r[k]);return a},{act:0,ok:0,mid:0,bad:0,out:0,left:0});
-document.getElementById('sub').textContent=`${rows.length} чатов команд · данные админки на ${D.checked}. Цифры наверху — по ${R.length} чатам, где бот видит сообщения. Нажми на строку — откроется список людей.`;
+const dt=ts=>ts?new Date(ts*1000).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'';
+const word=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m===1?a:m>1&&m<5?b:c};
+function cat(p,has){if(p.st!=='active')return null;if(!has)return p.o?'out':'na';if(p.c>0)return p.l>=W7?'ok':'mid';return p.o?'out':'bad'}
+const rows=D.chats.map(c=>{const has=!!c.has;const r={n:c.n,cap:c.cap,net:c.net,link:c.link,ppl:c.ppl,has,capN:c.capN,capL:c.capL,msgs:c.total||0,ok:0,mid:0,bad:0,out:0,na:0,act:0,left:0};
+c.ppl.forEach(p=>{const k=cat(p,has);if(k){r[k]++;r.act++}else if(p.st==='finished'&&p.e>=NOV0&&p.e<NOV1)r.left++});
+r.pq=has&&r.act?Math.round((r.mid+r.bad+r.out)/r.act*100):-1;return r}).filter(r=>r.act>0||r.left>0);
+const R=rows.filter(r=>r.has);const T=R.reduce((a,r)=>{['act','ok','mid','bad','out','left','msgs'].forEach(k=>a[k]+=r[k]);return a},{act:0,ok:0,mid:0,bad:0,out:0,left:0,msgs:0});
+const NA=rows.filter(r=>!r.has);
+document.getElementById('sub').textContent=`${rows.length} чатов команд · сообщения с 1 по ${D.checked} · цифры наверху — по ${R.length} чатам, где прочитана история. Нажми на строку — откроется список людей.`;
 const pc=k=>T.act?Math.round(T[k]/T.act*100)+'%':'';
 document.getElementById('kpis').innerHTML=[
-['',fmt(T.act),'в клубе сейчас'],['ok',fmt(T.ok),'общаются · '+pc('ok')],['mid',fmt(T.mid),'затихли 7+ дней · '+pc('mid')],
-['bad',fmt(T.bad),'молчат весь ноябрь · '+pc('bad')],['grey',fmt(T.out),'не в чате · '+pc('out')],['',fmt(T.left),'слились в ноябре']
+['',fmt(T.act),'в клубе сейчас'],['ok',fmt(T.ok),'общаются · '+pc('ok')],['mid',fmt(T.mid),'затихли · '+pc('mid')],
+['bad',fmt(T.bad),'молчат весь ноябрь · '+pc('bad')],['grey',fmt(T.out),'не в чате · '+pc('out')],['',fmt(T.msgs),'сообщений за ноябрь']
 ].map(([c,b,s])=>`<div class="kpi ${c}"><b>${b}</b><span>${s}</span></div>`).join('');
-const sus=rows.filter(r=>r.sus).length;
-document.getElementById('note').textContent='Активность в чате админка считает по сообщениям, которые видит бот.'+(sus?` В ${sus} чатах бот не увидел ни одного сообщения за неделю — там молчунов по админке не определить, они помечены «нет данных» и не входят в цифры наверху.`:'')+' Слились в ноябре — у кого срок в клубе закончился в ноябре и не продолжился.';
+document.getElementById('note').textContent=(NA.length?`Без прочитанной истории: ${NA.map(r=>r.n).join(', ')} — по ним видно только, кто не в чате. `:'')+'Слились в ноябре — у кого срок в клубе закончился в ноябре и не продолжился. «Не в чате» — по данным админки.';
 let sortK='pq',sortD=-1,filt='all',q='',open=new Set();
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function person(p){const tg=p.tg?`<a href="https://t.me/${esc(p.tg)}" target="_blank">@${esc(p.tg)}</a>`:'';
-const vk=p.vk?`<a href="${esc(p.vk.startsWith('http')?p.vk:'https://vk.com/'+p.vk)}" target="_blank">VK</a>`:'';
+const vk=p.vk?`<a href="${esc(String(p.vk).startsWith('http')?p.vk:'https://vk.com/'+p.vk)}" target="_blank">VK</a>`:'';
 const ig=p.ig?`<a href="${esc(p.ig.startsWith('http')?p.ig:'https://instagram.com/'+p.ig.replace('@',''))}" target="_blank">IG</a>`:'';
 const img=p.ph?`<img loading="lazy" src="${esc(p.ph)}" onerror="this.style.visibility='hidden'">`:'<img alt="">';
-const d=p.e?`<span class="d">в клубе до ${dm(p.e)}</span>`:'';
-return `<span class="p">${img}${esc(p.n)} ${tg} ${vk} ${ig} ${d}</span>`}
-function detail(r){const g={ok:[],mid:[],bad:[],out:[],left:[]};g.inchat=[];r.ppl.forEach(p=>{const k=cat(p);if(k){g[k].push(p);if(k!=='out')g.inchat.push(p)}else if(p.st==='finished'&&p.e>=NOV0&&p.e<NOV1)g.left.push(p)});
-const L=r.sus?[['out','Не в чате','var(--grey)'],['inchat','В чате (активность не видна)','#555'],['left','Слились в ноябре','#555']]:[['bad','Молчат весь ноябрь','var(--bad)'],['mid','Затихли 7+ дней','var(--mid)'],['out','Не в чате','var(--grey)'],['ok','Общаются','var(--ok)'],['left','Слились в ноябре','#555']];
-return L.filter(([k])=>g[k].length).map(([k,t,c])=>`<div class="grp"><h4 style="color:${c}">${t} · ${g[k].length}</h4><div class="ppl">${g[k].map(person).join('')}</div></div>`).join('')+(r.link?`<a href="${esc(r.link)}" target="_blank">Открыть чат →</a>`:'')}
+const m=p.c>0?`<span class="d">${p.c} ${word(p.c,'сообщ.','сообщ.','сообщ.')} · посл. ${dt(p.l)}</span>`:(p.e?`<span class="d">в клубе до ${dm(p.e)}</span>`:'');
+return `<span class="p">${img}${esc(p.n)} ${tg} ${vk} ${ig} ${m}</span>`}
+function detail(r){const g={ok:[],mid:[],bad:[],out:[],na:[],left:[]};r.ppl.forEach(p=>{const k=cat(p,r.has);if(k)g[k].push(p);else if(p.st==='finished'&&p.e>=NOV0&&p.e<NOV1)g.left.push(p)});
+g.ok.sort((a,b)=>b.c-a.c);g.mid.sort((a,b)=>b.l-a.l);
+const L=[['bad','Молчат весь ноябрь','var(--bad)'],['mid','Затихли','var(--mid)'],['out','Не в чате','var(--grey)'],['na','В чате (история не прочитана)','#555'],['ok','Общаются','var(--ok)'],['left','Слились в ноябре','#555']];
+const capl=r.has&&r.capN!=null?`<p style="margin:0 0 10px"><b>Капитан ${esc(r.cap)}:</b> ${r.capN} сообщ. за ноябрь${r.capL?' · последнее '+dt(r.capL):''}</p>`:'';
+return capl+L.filter(([k])=>g[k].length).map(([k,t,c])=>`<div class="grp"><h4 style="color:${c}">${t} · ${g[k].length}</h4><div class="ppl">${g[k].map(person).join('')}</div></div>`).join('')+(r.link?`<a href="${esc(r.link)}" target="_blank">Открыть чат →</a>`:'')}
 function render(){let rs=rows.filter(r=>filt==='all'||(filt==='hot'?r.pq>=50:r.net===filt));
-if(q){const Q=q.toLowerCase();rs=rs.filter(r=>(r.n+' '+r.cap).toLowerCase().includes(Q)||r.ppl.some(p=>(p.n+' '+p.tg).toLowerCase().includes(Q.replace('@',''))))}
+if(q){const Q=q.toLowerCase().replace('@','');rs=rs.filter(r=>(r.n+' '+r.cap).toLowerCase().includes(Q)||r.ppl.some(p=>(p.n+' '+p.tg).toLowerCase().includes(Q)))}
 rs.sort((a,b)=>{const x=a[sortK],y=b[sortK];return(typeof x==='string'?x.localeCompare(y):x-y)*sortD});
 document.getElementById('tb').innerHTML=rs.map(r=>{const id=esc(r.n);const w=k=>r.act?(r[k]/r.act*100):0;
-return `<tr class="row" data-id="${id}"><td><div class="t">${esc(r.n)}<span class="net ${r.net==='vk'?'vk':''}">${r.net==='vk'?'VK':'TG'}</span></div><div class="c">${esc(r.cap||'без капитана')}${r.sus?' <span class="warn">· бот не видит сообщений</span>':''}</div></td>
-<td>${r.act}</td>${r.sus?'<td colspan="3" style="text-align:center;color:var(--mut)">нет данных бота о сообщениях</td>':`<td style="color:var(--ok)">${r.ok}</td><td style="color:var(--mid)">${r.mid}</td><td style="color:var(--bad)">${r.bad}</td>`}<td style="color:var(--grey)">${r.out}</td><td class="hide-m">${r.left||''}</td>
-<td class="pct" style="color:${r.sus?'var(--mut)':r.pq>=60?'var(--bad)':r.pq>=40?'var(--mid)':'var(--ok)'}">${r.sus?'—':r.pq+'%'}</td>
+const capInfo=r.has&&r.capN!=null?` · капитан: ${r.capN} сообщ.`:'';
+return `<tr class="row" data-id="${id}"><td><div class="t">${esc(r.n)}<span class="net ${r.net==='vk'?'vk':''}">${r.net==='vk'?'VK':'TG'}</span></div><div class="c">${esc(r.cap||'без капитана')}${capInfo}</div></td>
+<td>${r.act}</td>${!r.has?'<td colspan="3" style="text-align:center;color:var(--mut)">история не прочитана</td>':`<td style="color:var(--ok)">${r.ok}</td><td style="color:var(--mid)">${r.mid}</td><td style="color:var(--bad)">${r.bad}</td>`}<td style="color:var(--grey)">${r.out}</td><td class="hide-m">${r.left||''}</td><td class="hide-m">${r.has?fmt(r.msgs):''}</td>
+<td class="pct" style="color:${r.pq<0?'var(--mut)':r.pq>=60?'var(--bad)':r.pq>=40?'var(--mid)':'var(--ok)'}">${r.pq<0?'—':r.pq+'%'}</td>
 <td class="hide-m"><div class="bar"><i style="width:${w('ok')}%;background:var(--ok)"></i><i style="width:${w('mid')}%;background:var(--mid)"></i><i style="width:${w('bad')}%;background:var(--bad)"></i><i style="width:${w('out')}%;background:var(--grey)"></i></div></td></tr>`+
-(open.has(r.n)?`<tr class="det"><td colspan="9">${detail(r)}</td></tr>`:'')}).join('')}
+(open.has(r.n)?`<tr class="det"><td colspan="10">${detail(r)}</td></tr>`:'')}).join('')}
 document.getElementById('tb').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr.row');if(!tr)return;const n=rows.find(r=>esc(r.n)===tr.dataset.id).n;open.has(n)?open.delete(n):open.add(n);render()});
 document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:(k==='n'?1:-1);sortK=k;render()});
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');filt=b.dataset.f;render()});
