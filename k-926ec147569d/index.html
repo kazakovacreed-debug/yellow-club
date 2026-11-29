@@ -761,6 +761,7 @@ const orbs = pick.map((o, i) => {   // равномерно по сфере (с�
   return orb;
 });
 let W = 0, H = 0, dpr = 1, R = 300, rotX = -0.2, rotY = 0, vx = 0, vy = 0.0022, drag = null, hover = null, mouse = { x: -1e4, y: -1e4 }, visible = true, hoverK = 0;
+{ const ar = orbs.find((o) => o.big); if (ar) { rotY = Math.atan2(ar.x, ar.z); const z1 = ar.x * Math.sin(rotY) + ar.z * Math.cos(rotY); rotX = Math.atan2(ar.y, z1); } } // при загрузке Артём спереди
 function resize() {
   dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
   cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1034,6 +1035,7 @@ function render(reset) {
   const by = { t1: [], t2: [], t3: [] };
   accCur.forEach((a, i) => { const n = a.fi?.n; const t = TIERS.find(([, , lo, hi]) => n != null && n >= lo && n < hi); if (t) by[t[0]].push(i); else rest++; });
   Object.values(by).forEach((l) => l.sort((x, y) => accCur[y].fi.n - accCur[x].fi.n || (accCur[y].fi.src === 'ig') - (accCur[x].fi.src === 'ig')));
+  Object.values(by).forEach((l) => { const ai = l.findIndex((i) => accCur[i].handle === 'pricep_rb'); if (ai > 0) l.unshift(...l.splice(ai, 1)); }); // Артём Южбаш — первым в своей графе
   $('#tiers').innerHTML = TIERS.map(([k, title]) => `<div class="tier ${k}"><div class="tier-h"><b>${title}</b><span>${fmt(by[k].length)}</span></div>
     ${by[k].slice(0, shown[k]).map((i, r) => acard(accCur[i], i, r + 1)).join('') || '<p class="note" style="padding:0 8px">Пока пусто</p>'}
     ${by[k].length > shown[k] ? `<div class="more"><button class="btn" data-more="${k}">Открыть ещё ${Math.min(stepOf(k), by[k].length - shown[k])}</button></div>` : ''}</div>`).join('');
