@@ -288,6 +288,52 @@ h3.sub i{font:900 15px "Unb";font-style:normal;color:#fff;background:var(--grad)
 .toast{max-width:calc(100% - 40px);text-align:center;font-size:14px}
 ul.plus.no li::before{content:"–"}
 @media(max-width:640px){.names .nrow{grid-template-columns:1fr}.scr{padding:15px}.scr .txt{font-size:15px;padding:13px}}
+
+/* ===== единый стиль Жёлтого (как сайт кейсов, 29.11) ===== */
+:root{--bg:#F8EFEA;--y:#FFD21F;--y3:#FFF6D6;--plum:linear-gradient(120deg,#3A0F3A 0%,#6A1648 38%,#A82457 72%,#D0436F 100%)}
+body{background:var(--bg)}
+.hero{margin:0 calc(50% - 50vw);padding:0 max(20px,calc(50vw - 440px));color:#FFF7F0;position:relative;overflow:hidden;
+ background:radial-gradient(60% 70% at 85% 20%,rgba(255,210,31,.22),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(240,123,170,.35),transparent 70%),var(--plum)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+ background-image:radial-gradient(circle,#FFD21F 1.2px,transparent 1.6px),radial-gradient(circle,#FFE680 .8px,transparent 1.2px);background-size:46px 46px,29px 29px;background-position:0 0,13px 21px;
+ -webkit-mask-image:radial-gradient(70% 80% at 90% 10%,#000,transparent 75%);mask-image:radial-gradient(70% 80% at 90% 10%,#000,transparent 75%)}
+.hero-in{position:relative;z-index:1;padding:64px 0 48px;max-width:720px}
+.eyebrow{font:700 12px/1 "Int";letter-spacing:.28em;text-transform:uppercase;color:var(--purple)}
+.hero .eyebrow{color:var(--y)}
+#v-home header.hero h1{font:900 clamp(42px,8vw,84px)/.92 "Unb";text-transform:lowercase;letter-spacing:-.03em;margin:18px 0 18px;color:#fff;text-shadow:0 4px 30px rgba(70,8,38,.55)}
+.hero h1 span{display:block;color:var(--y);text-shadow:0 0 40px rgba(255,210,31,.35)}
+.hero p{color:rgba(255,247,240,.85);font-size:clamp(16px,2vw,19px);margin:0;max-width:560px}
+#v-home header.hero{padding-top:0}
+.ticker{margin:0 calc(50% - 50vw) 22px;background:var(--y);overflow:hidden;white-space:nowrap;padding:12px 0}
+.ticker div{display:inline-block;font:900 18px/1 "Unb";text-transform:uppercase;color:var(--ink);animation:tk 28s linear infinite;padding-left:14px}
+.ticker i{font-style:normal;margin:0 14px;font-size:14px;vertical-align:2px}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+/* разделы: подпись-брови вместо пилюли, заголовки чернилами */
+section.view>.pill{background:none;padding:0;border-radius:0;font:700 12px/1 "Int";letter-spacing:.28em;color:var(--purple)}
+section>h2{font-size:clamp(32px,6vw,56px);letter-spacing:-.02em;line-height:.95}
+section>h2 .gt{background:none;color:var(--ink)}
+.today .pill{background:var(--y);color:var(--ink)}
+.today .todayh h2{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* тёмные акценты — сливовые с жёлтым */
+.dark,.start,.linksbtn,.tiles a.hi{background:var(--plum)}
+.dark h3,.tiles a.hi b{color:var(--y)}
+.tiles a.hi small{color:rgba(255,247,240,.8)}
+/* кнопки — жёлтые, как на сайте кейсов */
+.btn,.nextbtn,.cp{background:var(--y);color:var(--ink);font-weight:800;box-shadow:0 10px 26px -12px rgba(255,170,0,.9)}
+.btn.yb,.yb{background:var(--y)!important}
+.cp.done{background:#1f9d55;color:#fff}
+.back{background:var(--ink)}
+/* карточки и заметки */
+.card,.tiles a,.scr,ol.steps li,.day,.si{border-radius:24px}
+.note{background:var(--y3);border-left:4px solid var(--y);border-radius:6px 18px 18px 6px}
+pre,.scr .txt{background:var(--y3)}
+.line{border-image:var(--grad) 1}
+@media(max-width:640px){.hero-in{padding:48px 0 36px}.ticker div{font-size:15px}}
+.view.on{background:none;color:inherit}
+.note a{color:var(--red);font-weight:700}
+ul.plus a{color:var(--red);font-weight:700}
+section>h2{margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -295,11 +341,14 @@ ul.plus.no li::before{content:"–"}
 
 <!-- ========== ГЛАВНАЯ ========== -->
 <div class="view" id="v-home">
-<header>
-  <span class="pill">💛 ДЛЯ ЛИДЕРОВ 2.0</span>
-  <h1><span class="gt">шпаргалка лидера 2.0</span></h1>
-  <p><b>Всё, что нужно на 3 месяца с группой.</b> Начни с плана на день, остальное — в разделах ниже.</p>
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">Жёлтый клуб · для лидеров 2.0</div>
+    <h1>шпаргалка <span>лидера 2.0</span></h1>
+    <p>Всё, что нужно на 3 месяца с группой. Начни с плана на день, остальное — в разделах ниже.</p>
+  </div>
 </header>
+<div class="ticker" aria-hidden="true"><div>план дня <i>✦</i> наставник <i>✦</i> группа <i>✦</i> молчуны <i>✦</i> zoom <i>✦</i> аттестация <i>✦</i> план дня <i>✦</i> наставник <i>✦</i> группа <i>✦</i> молчуны <i>✦</i> zoom <i>✦</i> аттестация <i>✦</i></div></div>
 
 <div class="today card check" data-key="d">
   <div class="todayh"><span class="pill sm">КАЖДЫЙ ДЕНЬ</span><h2 class="g2">план одного дня в группе</h2></div>
@@ -332,10 +381,10 @@ ul.plus.no li::before{content:"–"}
   <h2><span class="gt">как работать с наставником</span></h2>
   <p class="lead">Наставник — опытный капитан, который ведёт тебя все 3 месяца. Все вопросы — сначала к нему, в чат наставника.</p>
   <div class="cols">
-    <div class="card"><h3 class="g2">🗓 Раз в неделю</h3><p style="margin:0">Созвон с наставником. Приходи с цифрами и вопросами — так созвон будет полезным.</p></div>
+    <div class="card"><h3 class="g2">🗓 Созвоны</h3><p style="margin:0">Дату назначает наставник — по согласованию с тобой, не обязательно раз в неделю. Приходи обязательно, с цифрами и вопросами.</p></div>
     <div class="card"><h3 class="g2">💬 Каждый день</h3><p style="margin:0">Чат наставника — главный источник новостей и ответов. Читай его, там всё важное для тебя.</p></div>
   </div>
-  <div class="card" style="margin-top:14px"><h3 class="g2">Отчёт к созвону — скопируй и заполни</h3>
+  <div class="card" style="margin-top:14px"><h3 class="g2">Отчёт наставнику — скопируй и заполни</h3>
 <pre id="m1">Мой отчёт за неделю 💛
 📈 Мой блог: подписчиков было [ ] → стало [ ], лучший ролик: [ ]
 👥 Группа: всего [ ], писали в чат на этой неделе [ ]
@@ -365,7 +414,7 @@ ul.plus.no li::before{content:"–"}
   <h2><span class="gt">как вести группу</span></h2>
   <p class="lead">Люди остаются там, где пишет в чат большая часть группы и каждый день есть кружки. Главное — живой чат и твой пример.</p>
   <div class="card check" data-key="w"><h3 class="g2">Каждую неделю</h3>
-    <label><input type="checkbox"><span><b>🧭 Созвон с наставником</b>С <a href="#mentor">отчётом</a> за неделю</span></label>
+    <label><input type="checkbox"><span><b>🧭 Отчёт наставнику</b><a href="#mentor">Скопируй шаблон</a> и отправь в чат наставника. На созвон — когда он назначит</span></label>
     <label><input type="checkbox"><span><b>🎬 Норма видео</b>3 ролика за 7 дней у каждого. Ролики — в топик обратной связи</span></label>
     <label><input type="checkbox"><span><b>🎯 Эфир Айрата</b>Вс 10:00 МСК — позови группу, после собери инсайты в чат</span></label>
     <label><input type="checkbox"><span><b>💬 Итоги недели</b>Что получилось, что было сложно, с чем нужна помощь</span></label>
@@ -462,15 +511,15 @@ ul.plus.no li::before{content:"–"}
 🔗 Ссылка: [ссылка комнаты]
 Ставьте «+», кто будет 💛</pre>
     <button class="btn" data-copy="z1">Скопировать анонс</button></div>
-  <div class="note"><b>Зум не выдаётся срочно.</b> Нужно прямо сейчас — посмотри в таблице свободную комнату. Всё занято — перенеси созвон на другое время и предупреди группу.</div>
-  <div class="note"><b>Только корпоративный Zoom клуба.</b> Телемост, личный Zoom и другие сервисы для созвонов группы не используем.</div>
+  <div class="note"><b>Только рабочий Zoom клуба — и заранее.</b> Так у тебя будет доступ, созвон не вылетит и всем будет комфортно. Телемост, личный Zoom и другие сервисы для созвонов группы не используем.</div>
+  <div class="note"><b>Не успел забронировать?</b> Напиши Татьяне — <a href="https://t.me/Tatteanna" target="_blank" rel="noopener">@Tatteanna</a>.</div>
 </section>
 
 <!-- ========== АТТЕСТАЦИЯ ========== -->
 <section class="view" id="v-exam">
   <span class="pill">АТТЕСТАЦИЯ</span>
   <h2><span class="gt">что нужно, чтобы пройти</span></h2>
-  <p class="lead">Две встречи с наставником: <b>оценка прогресса через 1,5 месяца</b> после старта группы и <b>итоговая через 3 месяца</b>. Твои даты скажет наставник. Решение — по результатам и рекомендации наставника.</p>
+  <p class="lead">Две встречи с наставником: <b>оценка прогресса через 1,5 месяца</b> после старта группы и <b>итоговая через 3 месяца</b>. Дату каждой встречи назначает наставник по согласованию с тобой. Твоя задача — обязательно приходить на эти созвоны и быть с наставником в близком контакте. Решение — по результатам и рекомендации наставника.</p>
   <div class="cols">
     <div class="card"><h3 class="g2">📈 Твой рост</h3><p style="margin:0">+3–10 тыс. подписчиков или +35% к аудитории. Ты сам — кейс.</p></div>
     <div class="card"><h3 class="g2">🏆 Кейсы учеников</h3><p style="margin:0">Сколько людей в группе получили измеримый результат.</p></div>
@@ -500,7 +549,7 @@ ul.plus.no li::before{content:"–"}
   <div class="card"><span class="path">Прошёл(ла) ✨</span>
     <ul class="plus"><li>Ты становишься капитаном и ведёшь постоянную команду 30–50 человек</li><li>Тебя добавят в общий чат капитанов — там новости клуба и обучение</li><li>Твоя новая шпаргалка — <a href="kapitan.html">шпаргалка капитана</a></li></ul></div>
   <div class="card"><span class="path">Пока не получилось 💛</span>
-    <ul class="plus"><li>Наставник письменно оценит твою работу с аргументами, а о решении тебе скажут Настя и Татьяна</li><li>Ты остаёшься в клубе участником своей команды. Группу передадут капитанам, людей не бросят</li><li>Это не конец. Подтяни то, что посоветовал наставник, и через 2 месяца снова иди к наставнику</li></ul></div>
+    <ul class="plus"><li>Наставник письменно оценит твою работу с аргументами, а о решении тебе скажут Настя и Татьяна</li><li>Ты остаёшься в клубе участником — в своей команде или в любой другой, какую выберешь</li><li>Группу передадут капитанам, людей не бросят</li><li>Это не конец. Через какое-то время можно снова взять группу: пойти к другому наставнику и заново пройти 3 месяца. Главный упор — на твой рост за это время</li></ul></div>
 </section>
 
 </div>
