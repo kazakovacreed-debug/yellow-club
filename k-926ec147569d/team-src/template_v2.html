@@ -124,6 +124,10 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:13px;text-align:center}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p.lead{margin:0 auto 26px}.stats{grid-template-columns:repeat(2,1fr)}.lane{grid-template-columns:150px 1fr 40px;gap:10px}.lane .who{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
+/* v5 */
+.mini-h{margin:16px 0 0;font:800 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+.kpis.k3{grid-template-columns:repeat(3,1fr)}
+.more{display:block;margin:26px auto 0;border:0;cursor:pointer;padding:14px 26px;border-radius:999px;background:var(--ink);color:var(--y);font:800 14px var(--display)}
 /* v4: рабочее поле */
 .work{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:22px}
 .wcard{background:#fff;border-radius:24px;padding:20px;box-shadow:var(--sh);border-top:5px solid var(--y)}
@@ -221,31 +225,27 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:13px;text-align:center}
   <h2 class="rv">на что обратить <em>внимание</em></h2>
   <p class="note rv" id="workDate"></p>
   <div class="work" id="work"></div>
-  <h3 class="sub-h rv">Команды, которые ты ведёшь как наставник</h3>
-  <div class="work mentees-brief" id="menteeBrief"></div>
 </div></section>
 
-<section id="race-s"><div class="wrap">
-  <div class="eyebrow rv" style="color:var(--purple)">Ноябрь</div>
-  <h2 class="rv">кто сколько <em>снял</em></h2>
-  <div class="race" id="race"></div>
-  <p class="note rv" id="raceNote"></p>
-</div></section>
+
+
+
 
 
 
 <section id="mentor-s" style="padding-top:30px"><div class="wrap">
   <div class="eyebrow rv" style="color:var(--purple)">Наставничество</div>
-  <h2 class="rv">капитаны, которых <em>ведёт Алёна</em></h2>
+  <h2 class="rv">команды, которые <em>ведёт Алёна</em></h2>
   <p class="note rv" id="mentorNote"></p>
   <div class="grid" id="mentees"></div>
 </div></section>
 
 <section id="people-s" style="padding-top:30px"><div class="wrap">
   <div class="eyebrow rv" style="color:var(--purple)">Команда</div>
-  <h2 class="rv">люди <em>команды</em></h2>
+  <h2 class="rv">люди <em>команды Алёны</em></h2>
   <div class="chips rv" id="chips"></div>
   <div class="grid" id="grid"></div>
+  <button class="more" id="more" hidden></button>
 </div></section>
 
 <footer>Жёлтый клуб · миллион счастливых людей с жёлтым<br><span id="srcNote"></span></footer>
@@ -261,7 +261,8 @@ const dfmt = (d, y) => d ? new Date(d).toLocaleDateString('ru-RU', y ? { day: 'n
 const AV = (m) => m.photo || '';
 const fallback = (name) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#7B2A9E"/><text x="40" y="50" font-family="Arial" font-weight="700" font-size="30" fill="#FFD21F" text-anchor="middle">${(name || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()}</text></svg>`);
 const img = (m, cls = '') => `<img class="${cls}" src="${esc(AV(m))}" data-fb="${esc(fallback(m.name))}" onerror="this.onerror=null;this.src=this.dataset.fb" onload="if(this.naturalWidth<40&&this.src!==this.dataset.fb)this.src=this.dataset.fb" alt="" loading="lazy">`;
-const M = T.members, active = M.filter((m) => !m.done), done = M.filter((m) => m.done);
+const capTg = new Set((T.mentees || []).map((m) => (m.tg || '').toLowerCase()).filter(Boolean));
+const M = T.members.filter((m) => !capTg.has((m.tg || '').toLowerCase())), active = M.filter((m) => !m.done), done = M.filter((m) => m.done);
 const today = new Date(T.checked);
 
 // hero
@@ -285,11 +286,6 @@ const chatOn = active.filter((m) => m.chat === 'on').length;
 const S = [[active.length, 'сейчас в клубе'], [chatOn, 'активны в чате (из ' + active.length + ')'], [withIg.length, 'с Instagram в анкете'], [withStats.reduce((s, m) => s + (m.ig.nov || 0), 0), 'рилсов за ноябрь (проверено ' + withStats.length + ')'], [withStats.reduce((s, m) => s + (m.ig.views || 0), 0), 'просмотров этих рилсов']];
 $('#stats').innerHTML = S.map(([n, l]) => `<div class="stat rv"><div class="n" data-to="${n}">0</div><div class="l">${l}</div></div>`).join('');
 
-// гонка рилсов
-const byNov = withStats.filter((m) => m.ig.nov > 0).sort((a, b) => b.ig.nov - a.ig.nov); const maxN = byNov[0]?.ig.nov || 1;
-$('#race').innerHTML = byNov.map((m) => `<div class="lane rv"><a class="who" href="#m-${esc(m.tg)}" style="text-decoration:none">${img(m)}<span>${esc(m.name)}</span></a><div class="bar"><i data-w="${(m.ig.nov / maxN * 100).toFixed(1)}"></i></div><b>${m.ig.nov}</b></div>`).join('');
-$('#raceNote').textContent = `Рилсы в ленте за 1–${today.getDate()} ноября по МСК — с вкладки «Рилсы» в Instagram (проверено ${withStats.length} из ${withIg.length} аккаунтов, ${dfmt(T.checked)}). Пробные рилсы и сторис Instagram публично не показывает.`;
-
 // рабочее поле
 const B = T.brief || {}, dd = (d) => Math.ceil((new Date(d) - today) / 864e5);
 $('#workDate').textContent = `Сводка на ${dfmt(T.checked, 1)}. «Могут слиться» — подписка кончается и ещё не продлена (продлившиеся из списка уходят сами).`;
@@ -304,36 +300,33 @@ $('#work').innerHTML = `
   <div class="wcard orange rv"><h4>📅 План продлений на декабрь</h4><div class="big">${dec.length}</div><p>У стольких людей подписка кончается в декабре${nov.length ? ` (и ещё ${nov.length} — до конца ноября)` : ''}.</p><ul class="plist">${[...nov, ...dec].map((m) => pli(m, whenTag(m))).join('')}</ul></div>
   <div class="wcard purple rv"><h4>🤫 Молчат в чате 7+ дней</h4><div class="big">${quiet.length}</div><p>${outc.length ? `Ещё ${outc.length} ${pl(outc.length, 'человек', 'человека', 'человек')} с активной подпиской вообще не в чате команды.` : ''} Позови в чат, спроси, как дела с роликами.</p><ul class="plist">${quiet.map((m) => pli(m, m.ends ? `<span class="when mid">до ${dfmt(m.ends)}</span>` : '')).join('')}</ul></div>
   ${B.zhenya ? `<div class="wcard green rv"><h4>💬 Чат команды за сутки</h4><p>${esc(B.zhenya)}</p><p style="color:var(--mute);font-size:12px">${esc(B.zhenyaSrc || '')}</p></div>` : ''}`;
-const MB = B.mentees || [];
-$('#menteeBrief').innerHTML = MB.map((t) => `<div class="wcard rv ${t.risk3.length ? 'red' : t.dec ? 'orange' : 'green'}">
-  <div class="mb-head">${img({ photo: t.photo, name: t.captain })}<div><h4>${esc(t.captain)}</h4><p style="margin:0">«${esc(t.chat)}»</p></div></div>
-  <div class="mb-kpi"><div><b>${t.active}</b><span>в клубе</span></div><div class="${t.risk3.length ? 'r' : ''}"><b>${t.risk3.length}</b><span>слив за 3 дня</span></div><div><b>${t.dec}</b><span>кончается в декабре</span></div><div><b>${t.quiet}</b><span>молчат 7+ дн.</span></div></div>
-  ${t.risk3.length ? `<ul class="plist">${t.risk3.map((m) => pli(m, whenTag(m))).join('')}</ul>` : ''}
-  ${t.zhenya ? `<div class="zh">${esc(t.zhenya)}</div>` : ''}
-</div>`).join('');
-if (!MB.length) $('.sub-h').remove();
+
 
 // наставничество
 const MT = T.mentees || [];
 $('#mentorNote').textContent = MT.length ? `Алёна — наставник клуба: ведёт ${MT.length} ${pl(MT.length, 'молодого капитана', 'молодых капитанов', 'молодых капитанов')} первые месяцы. У каждого своя команда.` : '';
-$('#mentees').innerHTML = MT.map((m) => `<article class="m rv capcard">
-  <span class="rank"><span class="badge">капитан</span></span>
+$('#mentees').innerHTML = MT.map((m) => { const t = m.team || {}; return `<article class="m rv capcard">
+  <span class="rank"><span class="badge">${esc(m.chat)}</span></span>
   <div class="m-head"><span class="ava">${img(m)}</span><div><h3>${esc(m.name)}</h3>
     <div class="links">${m.tg ? `<a class="tg" href="https://t.me/${esc(m.tg)}" target="_blank" rel="noopener">TG @${esc(m.tg)}</a>` : ''}${m.igh ? `<a href="https://www.instagram.com/${esc(m.igh)}/" target="_blank" rel="noopener">IG @${esc(m.igh)}</a>` : ''}</div></div></div>
-  <div class="meta"><span>команда «${esc(m.chat)}»</span>${m.members ? `<span>${m.members} ${pl(m.members, 'участник', 'участника', 'участников')}</span>` : ''}</div>
-  <div class="kpis">
+  <p class="mini-h">Блог капитана</p>
+  <div class="kpis k3">
     <div class="kpi ${m.ig ? '' : 'na'}"><b>${m.ig ? kfmt(m.ig.fol) : '—'}</b><span>подписчиков в Instagram</span></div>
     <div class="kpi ${m.ig ? '' : 'na'}"><b>${m.ig ? m.ig.nov : '—'}</b><span>рилсов в ленте за ноябрь</span></div>
     <div class="kpi ${m.ig ? '' : 'na'}"><b>${m.ig ? kfmt(m.ig.views) : '—'}</b><span>просмотров за ноябрь</span></div>
   </div>
   ${m.ig?.top?.length ? `<div class="top">${m.ig.top.map(([c, v]) => `<a href="https://www.instagram.com/reel/${esc(c)}/" target="_blank" rel="noopener">${kfmt(v)}</a>`).join('')}</div>` : ''}
-  ${m.res?.length ? `<ul class="tl">${m.res.map((r) => `<li><time>${dfmt(r.d)}</time>${esc(r.t)}${r.b ? `<span class="bd">${esc(r.b)}</span>` : ''}</li>`).join('')}</ul>` : ''}
-  ${!m.igh ? '<p class="empty-ig">Instagram капитана пока не найден</p>' : ''}
-</article>`).join('');
+  ${!m.igh ? '<p class="empty-ig">Instagram капитана в анкете не указан</p>' : ''}
+  <p class="mini-h">Команда ${esc(m.chat)}</p>
+  <div class="mb-kpi"><div><b>${t.active ?? '—'}</b><span>в клубе</span></div><div class="${t.risk3?.length ? 'r' : ''}"><b>${t.risk3?.length ?? '—'}</b><span>слив за 3 дня</span></div><div><b>${t.dec ?? '—'}</b><span>кончается в декабре</span></div><div><b>${t.quiet ?? '—'}</b><span>молчат 7+ дн.</span></div></div>
+  ${t.risk3?.length ? `<ul class="plist">${t.risk3.map((x) => pli(x, whenTag(x))).join('')}</ul>` : ''}
+  ${t.zhenya ? `<div class="zh">${esc(t.zhenya)}</div>` : ''}
+  ${m.res?.length ? `<ul class="tl">${m.res.map((r) => `<li>${r.d ? `<time>${dfmt(r.d)}</time>` : ''}${esc(r.t)}${r.b ? `<span class="bd">${esc(r.b)}</span>` : ''}</li>`).join('')}</ul>` : ''}
+</article>`; }).join('');
 if (!MT.length) $('#mentor-s').remove();
 
 // карточки
-let mode = 'all', q = '';
+let mode = 'on', q = '', limit = 12;
 $('#chips').innerHTML = [['all', `Все · ${M.length}`], ['on', `В клубе · ${active.length}`], ['off', `Завершили · ${done.length}`], ['ig', `С цифрами Instagram · ${withStats.length}`], ['quiet', `Молчат в чате · ${M.filter((m) => !m.done && m.chat !== 'on').length}`], ['soon', `Подписка кончается до 31.12 · ${active.filter((m) => m.ends && m.ends <= '2026-12-31').length}`]].map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${k === mode}">${l}</button>`).join('') + '<input class="search" id="q" placeholder="Поиск: имя, ник, город, ниша">';
 const subOf = (m) => { if (m.done) return { cls: 'end', t: 'Подписка закончилась', s: (m.ends ? dfmt(m.ends, 1) : '') + (m.joined ? ' · была в клубе с ' + dfmt(m.joined, 1) : '') }; if (!m.ends) return { cls: '', t: 'Подписка действует', s: 'срок в админке не указан' }; const d = Math.ceil((new Date(m.ends) - today) / 864e5); return { cls: d <= 14 ? 'soon' : d <= 45 ? 'mid' : 'ok', t: `Подписка до ${dfmt(m.ends, 1)}`, s: `осталось ${d} ${pl(d, 'день', 'дня', 'дней')}` + (m.joined ? ` · в клубе с ${dfmt(m.joined, 1)}` : '') }; };
 const chatOf = (m) => m.chat === 'out' ? ['out', 'не в чате'] : m.chat === 'quiet' ? ['quiet', 'молчит в чате 7+ дней'] : ['on', 'активен в чате'];
@@ -364,11 +357,13 @@ const order = (a, b) => (a.done - b.done) || ((b.ig?.views || 0) - (a.ig?.views 
 const render = () => {
   const L = M.filter((m) => mode === 'all' || (mode === 'on' && !m.done) || (mode === 'off' && m.done) || (mode === 'ig' && m.ig) || (mode === 'quiet' && !m.done && m.chat !== 'on') || (mode === 'soon' && !m.done && m.ends && m.ends <= '2026-12-31'))
     .filter((m) => !q || [m.name, m.tg, m.igh, m.city, m.niche].join(' ').toLowerCase().includes(q)).sort(order);
-  $('#grid').innerHTML = L.map(card).join('');
+  $('#grid').innerHTML = L.slice(0, limit).map(card).join('');
+  const mb = $('#more'); mb.hidden = L.length <= limit; mb.textContent = `Показать ещё ${Math.min(12, L.length - limit)} из ${L.length - limit}`;
   $('#grid').querySelectorAll('.rv').forEach((el) => io.observe(el));
 };
-$('#chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; mode = b.dataset.k; $('#chips').querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c === b)); render(); });
-$('#chips').addEventListener('input', (e) => { if (e.target.id === 'q') { q = e.target.value.trim().toLowerCase(); render(); } });
+$('#more').addEventListener('click', () => { limit += 12; render(); });
+$('#chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; mode = b.dataset.k; limit = 12; $('#chips').querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c === b)); render(); });
+$('#chips').addEventListener('input', (e) => { if (e.target.id === 'q') { q = e.target.value.trim().toLowerCase(); limit = 12; render(); } });
 $('#srcNote').textContent = `Состав, подписки, активность в чате и анкеты — админка клуба на ${dfmt(T.admChecked, 1)}; Instagram — ${dfmt(T.checked, 1)}.`;
 
 // анимации
