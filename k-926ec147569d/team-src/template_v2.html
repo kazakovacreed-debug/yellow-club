@@ -53,11 +53,18 @@ h2{font-size:clamp(28px,5vw,52px)} h2 em{font-style:normal;background:var(--grad
 .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(255,255,255,.22);animation:spin 70s linear infinite}
 .ring.r2{inset:17%;animation-duration:48s;animation-direction:reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.sat{position:absolute;width:13%;aspect-ratio:1;margin:-6.5% 0 0 -6.5%;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.35);background:#333;cursor:pointer;transition:transform .3s,border-color .3s}
+.sat{position:absolute;width:13%;aspect-ratio:1;margin:-6.5% 0 0 -6.5%;cursor:pointer;text-decoration:none;z-index:1}
+.sat .rot{position:absolute;inset:0;animation:spin 70s linear infinite reverse}
+.ring.r2 .sat .rot{animation:spin 48s linear infinite}
+.sat .ph{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.35);background:#333;transition:transform .3s,border-color .3s}
+.sat .lb{position:absolute;left:50%;top:100%;transform:translate(-50%,4px);white-space:nowrap;font:800 10px/1.15 var(--display);color:#fff;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.sat .lb b{display:block;color:var(--y);font-size:11px}
+.sat:hover .ph{transform:scale(1.2);border-color:var(--y)}
+.sat:hover{z-index:5}
 .ring.r2 .sat{width:15.6%;margin:-7.8% 0 0 -7.8%}
-.sat img{width:100%;height:100%;object-fit:cover;animation:spin 70s linear infinite reverse}
-.ring.r2 .sat img{animation:spin 48s linear infinite}
-.sat:hover{transform:scale(1.25);border-color:var(--y);z-index:4}
+.sat img{width:100%;height:100%;object-fit:cover}
+
+
 .core{position:absolute;inset:33%;border-radius:50%;padding:6px;background:conic-gradient(var(--y),var(--amber),var(--red),var(--purple),var(--y));animation:spin 8s linear infinite;box-shadow:0 0 80px rgba(255,210,31,.45)}
 .core img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid #2a0a3a;animation:spin 8s linear infinite reverse}
 .core-label{position:absolute;left:50%;top:70%;transform:translateX(-50%);background:var(--y);color:var(--ink);font:900 12px var(--display);letter-spacing:.12em;padding:7px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.3)}
@@ -65,7 +72,7 @@ h2{font-size:clamp(28px,5vw,52px)} h2 em{font-style:normal;background:var(--grad
 @keyframes bob{50%{transform:translate(-50%,6px)}}
 
 /* ---------- цифры ---------- */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-56px;position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:-56px;position:relative;z-index:2}
 .stat{background:var(--card);border-radius:24px;padding:24px 20px;box-shadow:var(--sh)}
 .stat .n{font:900 clamp(30px,4vw,46px)/1 var(--display);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat .l{margin-top:10px;color:var(--mute);font-size:14px}
@@ -117,6 +124,17 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:13px;text-align:center}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p.lead{margin:0 auto 26px}.stats{grid-template-columns:repeat(2,1fr)}.lane{grid-template-columns:150px 1fr 40px;gap:10px}.lane .who{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
+/* v3: подписка и чат */
+.subbox{margin:12px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(46,157,91,.09)}
+.subbox b{display:block;font:800 14px var(--display);color:#1f7a45}
+.subbox span{display:block;margin-top:3px;font-size:12.5px;color:var(--ink2)}
+.subbox.mid{background:rgba(247,147,30,.1)}.subbox.mid b{color:#b8650c}
+.subbox.soon{background:rgba(229,72,90,.1)}.subbox.soon b{color:var(--red)}
+.subbox.end{background:rgba(20,10,51,.05)}.subbox.end b{color:var(--mute)}
+.meta .chat{font-weight:700}
+.meta .chat.on{background:rgba(46,157,91,.12);color:#1f7a45}
+.meta .chat.quiet{background:rgba(247,147,30,.14);color:#b8650c}
+.meta .chat.out{background:rgba(20,10,51,.07);color:var(--mute)}
 /* v2: фильтры, лента сроков, карточки из админки */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
 .chip{border:0;cursor:pointer;padding:10px 16px;border-radius:999px;background:#fff;box-shadow:var(--sh);font:700 14px var(--text);color:var(--ink);transition:transform .2s,background .2s}
@@ -162,7 +180,7 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:13px;text-align:center}
     <div>
       <div class="eyebrow">Команда клуба · ноябрь 2026</div>
       <h1>мышление<br><span>и действие</span></h1>
-      <p class="lead">Капитан и её люди: кто когда пришёл, кто сколько снял за ноябрь, как растут блоги. <span id="teamSize"></span></p>
+      <p class="lead">Капитан и её люди: подписки, активность в чате, рилсы за ноябрь и рост блогов. <span id="teamSize"></span></p>
       <a class="cap-chip" id="capChip" target="_blank" rel="noopener"></a>
     </div>
     <div class="orbit">
@@ -184,12 +202,7 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:13px;text-align:center}
   <p class="note rv" id="raceNote"></p>
 </div></section>
 
-<section id="time-s" style="padding-top:10px"><div class="wrap">
-  <div class="eyebrow rv" style="color:var(--purple)">Путь в клубе</div>
-  <h2 class="rv">кто когда <em>пришёл</em></h2>
-  <div class="gantt rv" id="gantt"></div>
-  <div class="legend rv"><span><i></i>в клубе — до конца доступа</span><span><i class="d"></i>завершили</span><span><i class="n"></i>сегодня</span></div>
-</div></section>
+
 
 <section id="people-s" style="padding-top:30px"><div class="wrap">
   <div class="eyebrow rv" style="color:var(--purple)">Команда</div>
@@ -220,18 +233,19 @@ $('#coreImg').src = T.captainPhotoHd || T.captainPhoto;
 $('#capChip').href = 'https://www.instagram.com/' + T.captainIg + '/';
 $('#capChip').innerHTML = `<img src="${esc(T.captainPhotoHd || T.captainPhoto)}" alt=""><span><b>${esc(T.captain)}</b><small>капитан · @${esc(T.captainTg)}</small></span>`;
 $('#teamSize').textContent = `В команде ${M.length} ${pl(M.length, 'человек', 'человека', 'человек')}: ${active.length} сейчас в клубе, ${done.length} уже ${pl(done.length, 'завершил', 'завершили', 'завершили')}.`;
-const orbitPeople = [...active].sort((a, b) => (b.ig?.fol || 0) - (a.ig?.fol || 0)).slice(0, 22);
+const orbitPeople = [...active].sort((a, b) => (b.ig?.fol ?? b.subs ?? -1) - (a.ig?.fol ?? a.subs ?? -1)).slice(0, 20);
 const place = (ring, list) => list.forEach((m, i) => {
   const a = (i / list.length) * Math.PI * 2 - Math.PI / 2, el = document.createElement('a');
   el.className = 'sat'; el.href = '#m-' + (m.tg || i); el.title = m.name;
   el.style.left = (50 + 50 * Math.cos(a)) + '%'; el.style.top = (50 + 50 * Math.sin(a)) + '%';
-  el.innerHTML = img(m); ring.appendChild(el);
+  const f = m.ig?.fol ?? m.subs ?? null; el.innerHTML = `<span class="rot"><span class="ph">${img(m)}</span><span class="lb">${esc((m.name || '').split(/\s+/)[0].slice(0, 12))}<b>${f != null ? kfmt(f) : '—'}</b></span></span>`; ring.appendChild(el);
 });
 place($('#ring1'), orbitPeople.slice(0, 12)); place($('#ring2'), orbitPeople.slice(12));
 
 // цифры
 const withIg = M.filter((m) => m.igh), withStats = M.filter((m) => m.ig);
-const S = [[active.length, 'сейчас в клубе'], [withIg.length, 'с Instagram в анкете'], [withStats.reduce((s, m) => s + (m.ig.nov || 0), 0), 'рилсов за ноябрь (проверено ' + withStats.length + ')'], [withStats.reduce((s, m) => s + (m.ig.views || 0), 0), 'просмотров этих рилсов']];
+const chatOn = active.filter((m) => m.chat === 'on').length;
+const S = [[active.length, 'сейчас в клубе'], [chatOn, 'активны в чате (из ' + active.length + ')'], [withIg.length, 'с Instagram в анкете'], [withStats.reduce((s, m) => s + (m.ig.nov || 0), 0), 'рилсов за ноябрь (проверено ' + withStats.length + ')'], [withStats.reduce((s, m) => s + (m.ig.views || 0), 0), 'просмотров этих рилсов']];
 $('#stats').innerHTML = S.map(([n, l]) => `<div class="stat rv"><div class="n" data-to="${n}">0</div><div class="l">${l}</div></div>`).join('');
 
 // гонка рилсов
@@ -239,24 +253,20 @@ const byNov = withStats.filter((m) => m.ig.nov > 0).sort((a, b) => b.ig.nov - a.
 $('#race').innerHTML = byNov.map((m) => `<div class="lane rv"><a class="who" href="#m-${esc(m.tg)}" style="text-decoration:none">${img(m)}<span>${esc(m.name)}</span></a><div class="bar"><i data-w="${(m.ig.nov / maxN * 100).toFixed(1)}"></i></div><b>${m.ig.nov}</b></div>`).join('');
 $('#raceNote').textContent = `Рилсы в ленте за 1–${today.getDate()} ноября по МСК — с вкладки «Рилсы» в Instagram (проверено ${withStats.length} из ${withIg.length} аккаунтов, ${dfmt(T.checked)}). Пробные рилсы и сторис Instagram публично не показывает.`;
 
-// лента сроков
-const tl = [...M].filter((m) => m.joined || m.reg).sort((a, b) => (a.done - b.done) || (a.joined || a.reg).localeCompare(b.joined || b.reg));
-const t0 = new Date('2026-01-01'), t1 = new Date('2027-09-30'), span = t1 - t0, X = (d) => Math.max(0, Math.min(100, (new Date(d) - t0) / span * 100));
-const months = []; for (let d = new Date(t0); d <= t1; d.setMonth(d.getMonth() + 3)) months.push(new Date(d));
-$('#gantt').innerHTML = `<div class="g-head"><div></div><div class="scale">${months.map((d) => `<span style="left:${X(d)}%">${d.toLocaleDateString('ru-RU', { month: 'short', year: '2-digit' })}</span>`).join('')}</div></div>` +
-  tl.map((m) => { const s = m.joined || m.reg, e = m.done ? (m.left || m.ends || s) : (m.ends || T.checked); return `<div class="g-row"><a class="who" href="#m-${esc(m.tg)}" style="text-decoration:none">${img(m)}<span>${esc(m.name)}</span></a><div class="track"><i class="now" style="left:${X(T.checked)}%"></i><i class="span ${m.done ? 'done' : ''}" style="left:${X(s)}%;width:${Math.max(0.8, X(e) - X(s))}%" title="${esc(dfmt(s, 1))} → ${esc(dfmt(e, 1))}"></i></div></div>`; }).join('');
-
 // карточки
 let mode = 'all', q = '';
-$('#chips').innerHTML = [['all', `Все · ${M.length}`], ['on', `В клубе · ${active.length}`], ['off', `Завершили · ${done.length}`], ['ig', `С цифрами Instagram · ${withStats.length}`]].map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${k === mode}">${l}</button>`).join('') + '<input class="search" id="q" placeholder="Поиск: имя, ник, город, ниша">';
+$('#chips').innerHTML = [['all', `Все · ${M.length}`], ['on', `В клубе · ${active.length}`], ['off', `Завершили · ${done.length}`], ['ig', `С цифрами Instagram · ${withStats.length}`], ['quiet', `Молчат в чате · ${M.filter((m) => !m.done && m.chat !== 'on').length}`], ['soon', `Подписка кончается до 31.12 · ${active.filter((m) => m.ends && m.ends <= '2026-12-31').length}`]].map(([k, l]) => `<button class="chip" data-k="${k}" aria-pressed="${k === mode}">${l}</button>`).join('') + '<input class="search" id="q" placeholder="Поиск: имя, ник, город, ниша">';
+const subOf = (m) => { if (m.done) return { cls: 'end', t: 'Подписка закончилась', s: (m.ends ? dfmt(m.ends, 1) : '') + (m.joined ? ' · была в клубе с ' + dfmt(m.joined, 1) : '') }; if (!m.ends) return { cls: '', t: 'Подписка действует', s: 'срок в админке не указан' }; const d = Math.ceil((new Date(m.ends) - today) / 864e5); return { cls: d <= 14 ? 'soon' : d <= 45 ? 'mid' : 'ok', t: `Подписка до ${dfmt(m.ends, 1)}`, s: `осталось ${d} ${pl(d, 'день', 'дня', 'дней')}` + (m.joined ? ` · в клубе с ${dfmt(m.joined, 1)}` : '') }; };
+const chatOf = (m) => m.chat === 'out' ? ['out', 'не в чате'] : m.chat === 'quiet' ? ['quiet', 'молчит в чате 7+ дней'] : ['on', 'активен в чате'];
 const card = (m) => {
+  const sub = subOf(m), ch = chatOf(m);
   const isNew = m.joined && (today - new Date(m.joined)) / 864e5 <= 14;
   const g = m.subs0 != null && m.subs != null && m.subs > m.subs0 ? `<small>+${kfmt(m.subs - m.subs0)}</small>` : '';
   return `<article class="m rv ${m.done ? 'off' : ''}" id="m-${esc(m.tg)}">
   <span class="rank">${m.done ? '<span class="badge off">завершил(а)</span>' : isNew ? '<span class="badge new">новенький</span>' : '<span class="badge">в клубе</span>'}</span>
   <div class="m-head"><span class="ava">${img(m)}</span><div><h3>${esc(m.name)}</h3>
     <div class="links">${m.tg ? `<a class="tg" href="https://t.me/${esc(m.tg)}" target="_blank" rel="noopener">TG @${esc(m.tg)}</a>` : ''}${m.igh ? `<a href="https://www.instagram.com/${esc(m.igh)}/" target="_blank" rel="noopener">IG @${esc(m.igh)}</a>` : ''}</div></div></div>
-  <div class="meta">${m.city ? `<span>📍 ${esc(m.city)}</span>` : ''}${m.niche && m.niche !== 'Нет ниши' ? `<span>${esc(m.niche)}</span>` : ''}${m.mar ? `<span>пришёл с потока: ${esc(m.mar.split('|')[0])}</span>` : ''}</div>
+  <div class="meta"><span class="chat ${ch[0]}">${ch[1]}</span>${m.city ? `<span>📍 ${esc(m.city)}</span>` : ''}${m.niche && m.niche !== 'Нет ниши' ? `<span>${esc(m.niche)}</span>` : ''}${m.mar ? `<span>пришёл с потока: ${esc(m.mar.split('|')[0])}</span>` : ''}</div>
   <div class="kpis">
     <div class="kpi"><b>${m.ig ? kfmt(m.ig.fol) : '—'}</b><span>подписчиков в Instagram сейчас</span></div>
     <div class="kpi"><b>${m.ig ? m.ig.nov : '—'}</b><span>рилсов в ленте за ноябрь</span></div>
@@ -265,7 +275,7 @@ const card = (m) => {
     <div class="kpi na"><b>—</b><span>пробных рилсов</span></div>
     <div class="kpi na"><b>—</b><span>сторис за ноябрь</span></div>
   </div>
-  <div class="dates"><span>в клубе с ${m.joined ? dfmt(m.joined, 1) : '—'}</span>${m.done ? `<span class="na">вышел ${dfmt(m.left || m.ends, 1)}</span>` : `<span>доступ до ${m.ends ? dfmt(m.ends, 1) : '—'}</span>`}</div>
+  <div class="subbox ${sub.cls}"><b>${sub.t}</b><span>${sub.s}</span></div>
   ${m.ig?.top?.length ? `<div class="top">${m.ig.top.map(([c, v]) => `<a href="https://www.instagram.com/reel/${esc(c)}/" target="_blank" rel="noopener">${kfmt(v)}</a>`).join('')}</div>` : ''}
   ${m.res?.length ? `<ul class="tl">${m.res.map((r) => `<li><time>${dfmt(r.d)}</time>${esc(r.t)}${r.b ? `<span class="bd">${esc(r.b)}</span>` : ''}</li>`).join('')}</ul>` : ''}
   ${m.quote ? `<blockquote class="q">«${esc(m.quote.length > 260 ? m.quote.slice(0, 257) + '…' : m.quote)}»</blockquote>` : ''}
@@ -273,14 +283,14 @@ const card = (m) => {
 </article>`; };
 const order = (a, b) => (a.done - b.done) || ((b.ig?.views || 0) - (a.ig?.views || 0)) || ((b.igh ? 1 : 0) - (a.igh ? 1 : 0)) || (a.joined || '').localeCompare(b.joined || '');
 const render = () => {
-  const L = M.filter((m) => mode === 'all' || (mode === 'on' && !m.done) || (mode === 'off' && m.done) || (mode === 'ig' && m.ig))
+  const L = M.filter((m) => mode === 'all' || (mode === 'on' && !m.done) || (mode === 'off' && m.done) || (mode === 'ig' && m.ig) || (mode === 'quiet' && !m.done && m.chat !== 'on') || (mode === 'soon' && !m.done && m.ends && m.ends <= '2026-12-31'))
     .filter((m) => !q || [m.name, m.tg, m.igh, m.city, m.niche].join(' ').toLowerCase().includes(q)).sort(order);
   $('#grid').innerHTML = L.map(card).join('');
   $('#grid').querySelectorAll('.rv').forEach((el) => io.observe(el));
 };
 $('#chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; mode = b.dataset.k; $('#chips').querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c === b)); render(); });
 $('#chips').addEventListener('input', (e) => { if (e.target.id === 'q') { q = e.target.value.trim().toLowerCase(); render(); } });
-$('#srcNote').textContent = `Состав, даты и анкеты — админка клуба на ${dfmt(T.admChecked, 1)}; Instagram — ${dfmt(T.checked, 1)}.`;
+$('#srcNote').textContent = `Состав, подписки, активность в чате и анкеты — админка клуба на ${dfmt(T.admChecked, 1)}; Instagram — ${dfmt(T.checked, 1)}.`;
 
 // анимации
 const countUp = (el) => { const to = +el.dataset.to, s0 = performance.now(), dur = 1600; const st = (t) => { const p = Math.min(1, (t - s0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = kfmt(Math.round(to * e)); if (p < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); };
