@@ -737,8 +737,9 @@ const LEADERS = [
   { kind: 'person', star: true, name: 'Евгений', role: 'продюсер Жёлтого клуба', tg: 'evgenius_business' },
 ];
 const capts = D.people.filter((p) => p.photo).map((p) => ({ kind: 'person', ...p }));
+const MOBILE = matchMedia('(max-width:699px)').matches || matchMedia('(pointer:coarse)').matches;
 const accs = D.accounts.filter((a) => a.photo && !a.gone).sort((a, b) => (b.followers || 0) - (a.followers || 0))
-  .slice(0, 240).map((a) => ({ kind: 'acc', a }));
+  .slice(0, MOBILE ? 160 : 240).map((a) => ({ kind: 'acc', a }));
 const pick = [...accs]; // только участники с Instagram — без капитанов и служебных карточек
 // перемешать, чтобы капитаны и участники были по всему шару (детерминированно)
 for (let i = pick.length - 1, seed = 7; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; const j = Math.floor((seed / 233280) * (i + 1)); [pick[i], pick[j]] = [pick[j], pick[i]]; }
@@ -748,6 +749,29 @@ pick.splice(Math.floor(pick.length * 0.3), 0, LEADERS[0]);
 { const ai = pick.findIndex((o) => o.kind === 'acc' && o.a.handle === 'pricep_rb'); if (ai >= 0) { const [ar] = pick.splice(ai, 1); ar.front = true; pick.splice(Math.floor(pick.length * 0.72), 0, ar); } }
 const N = pick.length;
 const GAP = Math.sqrt((4 * Math.PI) / N); // угол между соседними точками — по нему размер, чтобы фото лежали вплотную
+// Каждую аватарку один раз заранее рисуем в круг вместе с бликом — на кадре остаётся одна drawImage (быстро на телефоне)
+function makeSprite(o) {
+  const S = o.star ? 256 : 128, c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d'), r = S / 2;
+  g.beginPath(); g.arc(r, r, r, 0, 7); g.clip();
+  if (o.img && o.img.naturalWidth >= 50) {
+    const iw = o.img.naturalWidth, ih = o.img.naturalHeight, s = Math.min(iw, ih);
+    g.drawImage(o.img, (iw - s) / 2, (ih - s) / 2, s, s, 0, 0, S, S);
+  } else {
+    const gr = g.createRadialGradient(r * 0.65, r * 0.6, r * 0.08, r, r, r);
+    gr.addColorStop(0, '#FFF6C8'); gr.addColorStop(0.35, '#FFD21F'); gr.addColorStop(0.75, '#FFB000'); gr.addColorStop(1, '#9A5A00');
+    g.fillStyle = gr; g.fillRect(0, 0, S, S);
+    const label = initials(o.name);
+    g.fillStyle = '#1a1200'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `900 ${Math.min(r * 0.5, r * 2.1 / Math.max(3, label.length))}px Unbounded, sans-serif`;
+    g.fillText(label, r, r + 1);
+  }
+  const gl = g.createRadialGradient(r * 0.6, r * 0.5, r * 0.05, r, r, r * 1.05);
+  gl.addColorStop(0, 'rgba(255,255,255,.22)'); gl.addColorStop(0.45, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(0,0,0,.35)');
+  g.fillStyle = gl; g.fillRect(0, 0, S, S);
+  return c;
+}
+const DARK = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.fillStyle = 'rgb(80,10,44)'; g.beginPath(); g.arc(32, 32, 32, 0, 7); g.fill(); return c; })();
 const orbs = pick.map((o, i) => {   // равномерно по сфере (спираль Фибоначчи)
   const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = Math.PI * (3 - Math.sqrt(5)) * i;
   const orb = { ...o, x: Math.cos(th) * r, y, z: Math.sin(th) * r, img: new Image() };
@@ -756,14 +780,14 @@ const orbs = pick.map((o, i) => {   // равномерно по сфере (с�
   let k = 0;
   const next = () => { if (k < sources.length) orb.img.src = sources[k++]; else orb.fail = true; };
   // аватарка Telegram без фото приходит крошечной заглушкой — такие пропускаем
-  orb.img.onload = () => { if (orb.img.naturalWidth >= 50) orb.ready = true; else next(); };
+  orb.img.onload = () => { if (orb.img.naturalWidth >= 50) { orb.sprite = makeSprite(orb); orb.ready = true; } else next(); };
   orb.img.onerror = next; next();
   return orb;
 });
 let W = 0, H = 0, dpr = 1, R = 300, rotX = -0.2, rotY = 0, vx = 0, vy = 0.0022, drag = null, hover = null, mouse = { x: -1e4, y: -1e4 }, visible = true, hoverK = 0;
 { const ar = orbs.find((o) => o.front); if (ar) { rotY = Math.atan2(ar.x, ar.z); const z1 = ar.x * Math.sin(rotY) + ar.z * Math.cos(rotY); rotX = Math.atan2(ar.y, z1); } } // при загрузке Артём спереди
 function resize() {
-  dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+  dpr = Math.min(window.devicePixelRatio || 1, MOBILE ? 1.5 : 2); W = cv.clientWidth; H = cv.clientHeight;
   cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   R = W < 700 ? W * 0.58 : Math.min(W * 0.3, H * 0.5);
 }
@@ -779,41 +803,23 @@ function project() {
   }
   orbs.sort((a, b) => a.depth - b.depth);             // дальние рисуем первыми
 }
-function drawPhoto(o, r) {
-  const iw = o.img.naturalWidth, ih = o.img.naturalHeight, s = Math.min(iw, ih);
-  ctx.drawImage(o.img, (iw - s) / 2, (ih - s) / 2, s, s, o.sx - r, o.sy - r, r * 2, r * 2);
-}
 function draw(t) {
   ctx.clearRect(0, 0, W, H);
   hoverK += ((hover ? 1 : 0) - hoverK) * 0.2;
   for (const o of orbs) {
+    if (!o.ready && !o.star) continue;               // пока фото не загрузилось — не рисуем
+    if (MOBILE && o.depth < -0.8) continue;           // самые задние на телефоне не видны — не тратим кадр
+    if (!o.sprite) o.sprite = makeSprite(o);          // Айрат/Евгений до загрузки фото — жёлтый шар с инициалами
     const isH = o === hover;
     const r = o.r * (isH ? 1 + 0.18 * hoverK : 1);
     const back = (1 - (o.depth + 1) / 2);               // 0 спереди … 1 сзади
-    if (!o.ready && !o.star) continue;               // пока фото не загрузилось — не рисуем
-    ctx.save(); ctx.beginPath(); ctx.arc(o.sx, o.sy, r, 0, 7); ctx.clip();
-    if (o.ready) drawPhoto(o, r);
-    else {
-      const g = ctx.createRadialGradient(o.sx - r * 0.35, o.sy - r * 0.4, r * 0.08, o.sx, o.sy, r);
-      g.addColorStop(0, '#FFF6C8'); g.addColorStop(0.35, '#FFD21F'); g.addColorStop(0.75, '#FFB000'); g.addColorStop(1, '#9A5A00');
-      ctx.fillStyle = g; ctx.fillRect(o.sx - r, o.sy - r, r * 2, r * 2);
-      if (r > 11) {
-        const label = initials(o.name);
-        ctx.fillStyle = '#1a1200'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.font = `900 ${Math.max(7, Math.min(r * 0.5, r * 2.1 / Math.max(3, label.length)))}px Unbounded, sans-serif`;
-        ctx.fillText(label, o.sx, o.sy + 1);
-      }
-    }
-    // объём: блик сверху и затемнение тех, что сзади
-    const gl = ctx.createRadialGradient(o.sx - r * 0.4, o.sy - r * 0.5, r * 0.05, o.sx, o.sy, r * 1.05);
-    gl.addColorStop(0, 'rgba(255,255,255,.22)'); gl.addColorStop(0.45, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(0,0,0,.35)');
-    ctx.fillStyle = gl; ctx.fillRect(o.sx - r, o.sy - r, r * 2, r * 2);
-    if (back > 0.05) { ctx.fillStyle = `rgba(80,10,44,${(back * 0.7).toFixed(3)})`; ctx.fillRect(o.sx - r, o.sy - r, r * 2, r * 2); }
-    ctx.restore();
+    ctx.drawImage(o.sprite, o.sx - r, o.sy - r, r * 2, r * 2);
+    if (back > 0.05) { ctx.globalAlpha = back * 0.7; ctx.drawImage(DARK, o.sx - r, o.sy - r, r * 2, r * 2); ctx.globalAlpha = 1; }
     ctx.lineWidth = isH ? 3.5 : o.star ? 4 : o.kind === 'person' ? 2.5 : 1.5;
     ctx.strokeStyle = isH || o.star ? '#FFD21F' : o.kind === 'person' ? 'rgba(255,230,128,.9)' : 'rgba(255,255,255,.55)';
     if (isH) { ctx.shadowColor = 'rgba(255,210,31,.8)'; ctx.shadowBlur = 18; }
-    ctx.beginPath(); ctx.arc(o.sx, o.sy, r, 0, 7); ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.arc(o.sx, o.sy, r, 0, 7); ctx.stroke();
+    if (isH) ctx.shadowBlur = 0;
   }
 }
 function hitTest() {
@@ -837,13 +843,23 @@ function loop(t) {
   }
   requestAnimationFrame(loop);
 }
-cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; cv.classList.add('drag'); });
+const setMouse = (e) => { const b = cv.getBoundingClientRect(); mouse = { x: e.clientX - b.left, y: e.clientY - b.top }; };
+cv.addEventListener('pointerdown', (e) => {
+  drag = { x: e.clientX, y: e.clientY, moved: 0 }; cv.classList.add('drag'); setMouse(e);
+  if (e.pointerType !== 'mouse') hitTest();          // на телефоне нет наведения — находим фото под пальцем сразу
+  try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+});
 addEventListener('pointerup', (e) => {
   if (drag && drag.moved < 6 && hover) openOrb(hover);
   drag = null; cv.classList.remove('drag');
+  if (e.pointerType !== 'mouse') mouse = { x: -1e4, y: -1e4 };   // палец убран — фото не остаётся «увеличенным»
 });
+// браузер забрал жест под прокрутку страницы — отпускаем шар, иначе автовращение замирает
+const endDrag = () => { drag = null; cv.classList.remove('drag'); mouse = { x: -1e4, y: -1e4 }; };
+cv.addEventListener('pointercancel', endDrag);
+cv.addEventListener('lostpointercapture', () => { if (drag) endDrag(); });
 cv.addEventListener('pointermove', (e) => {
-  const b = cv.getBoundingClientRect(); mouse = { x: e.clientX - b.left, y: e.clientY - b.top };
+  setMouse(e);
   if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy);
     rotY += dx * 0.005; rotX += dy * 0.005; vy = dx * 0.0008; vx = dy * 0.0008; drag.x = e.clientX; drag.y = e.clientY; }
 });
