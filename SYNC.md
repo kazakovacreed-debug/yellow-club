@@ -26,9 +26,13 @@ t = t.replace(/(["'(])(photos\/|fonts\/|logo-yellow-club\.png)/g, (m, q, p) => q
      .replace('<a href="variant-b.html" style="color:var(--purple)">Вариант Б →</a>', '');
 const r = await fetch(`/api/v1/admin/pages/${ID}/files?path=index.html`, {
   method: 'PUT', credentials: 'include',
-  headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Pages-Via': 'upload' }, body: t });
-r.status;
+  headers: { 'Content-Type': 'application/octet-stream', 'X-Pages-Via': 'upload' },
+  body: new TextEncoder().encode(t) });
+r.status; // 200 — выложено
 ```
+
+Важно (с 30.11.2026): API принимает файл только как `application/octet-stream` (байты).
+С `text/html` отвечает 400 «… is not valid JSON».
 
 Правки делаем только здесь, в репозитории: ручные правки index.html на view.airat-reels.ru
 следующая синхронизация затрёт.
