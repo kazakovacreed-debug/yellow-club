@@ -6,16 +6,31 @@
 - адрес для людей: https://view.airat-reels.ru/yellow-stories-2911/
 - id страницы: `f4f4ab6a-546b-48c5-87cc-83b64cb58e4c`
 
-## Как править (с 01.12.2026)
+## Три сайта из одного исходника (с 01.12.2026, версия 2.0)
 
-`k-926ec147569d/index.html` собирается скриптом — руками его не править.
+| Сайт | Файл в `k-926ec147569d/` | Из чего собирается | Где живёт |
+|---|---|---|---|
+| Исходник v1.0 (заморожен) | `index.html` | `src/template.html` | Pages + view.airat-reels.ru/yellow-stories-2911 (сейчас в сторис) |
+| Внешняя, продающая (шапка профиля Айрата) | `external.html` | `src/site.html` + `config/external.json` | view.airat-reels.ru — новая страница (id впишем ниже) |
+| Внутренняя, для клубчан | `club-90ad70d13c.html` | `src/site.html` + `config/internal.json` | только Pages, по секретной ссылке |
 
-- разметка, стили, скрипты → `k-926ec147569d/src/template.html`
+Внешняя: первый экран — сфера лиц + Айрат + миссия + оплата, соцсети вместо «только Instagram»,
+никаких переходов в соцсети (профили — «скрином», ролики — на весь экран внутри сайта),
+в данных нет капитанов, команд, наставников и ссылок на чаты (сборка это проверяет).
+Внутренняя: всё кликабельно, вместо жёлтой бегущей строки — бегущая лента лиц.
+
+## Как править
+
+Собранные `.html` руками не править.
+
+- общий дизайн обеих версий → `k-926ec147569d/src/site.html`;
+  блок только для одной версии: `<!--@if external--> … <!--@endif-->`, в JS: `/*@if internal*/ … /*@endif*/`
+- тексты/метки, отличающиеся у версий → `k-926ec147569d/config/*.json`
 - данные → `k-926ec147569d/data/data.json` (кейсы, аккаунты, ролики, цифры), `rev.json` (отзывы по нику), `wall.json` (полотно сообщений)
-- собрать: `python3 k-926ec147569d/build.py` → обновит `index.html`
+- собрать: `python3 k-926ec147569d/build.py`
 - проверить перед коммитом: `python3 k-926ec147569d/build.py --check`
 
-Коммитим всё вместе: исходники и собранный `index.html` (его читают GitHub Pages и скрипт выкладки ниже).
+Коммитим всё вместе: исходники и собранные файлы (их читают GitHub Pages и скрипт выкладки ниже).
 
 ## Как устроено
 
@@ -30,9 +45,11 @@
 2. Войти в analytics.airat-reels.com, открыть любую страницу админки и выполнить в консоли:
 
 ```js
-const ID = 'f4f4ab6a-546b-48c5-87cc-83b64cb58e4c';
+// yellow-stories-2911 (исходник v1.0): ID = 'f4f4ab6a-546b-48c5-87cc-83b64cb58e4c', FILE = 'index.html'
+// внешняя версия 2.0: ID = '<id новой страницы>', FILE = 'external.html'
+const ID = 'f4f4ab6a-546b-48c5-87cc-83b64cb58e4c', FILE = 'index.html';
 const BASE = 'https://kazakovacreed-debug.github.io/yellow-club/k-926ec147569d/';
-let t = await (await fetch(BASE + 'index.html?x=' + Date.now())).text();
+let t = await (await fetch(BASE + FILE + '?x=' + Date.now())).text();
 t = t.replace(/(["'(])(photos\/|fonts\/|logo-yellow-club\.png)/g, (m, q, p) => q + BASE + p)
      .replace('<a href="variant-b.html" style="color:var(--purple)">Вариант Б →</a>', '');
 const r = await fetch(`/api/v1/admin/pages/${ID}/files?path=index.html`, {
@@ -45,7 +62,7 @@ r.status; // 200 — выложено
 Важно (с 30.11.2026): API принимает файл только как `application/octet-stream` (байты).
 С `text/html` отвечает 400 «… is not valid JSON».
 
-Правки делаем только здесь, в репозитории: ручные правки index.html на view.airat-reels.ru
+Правки делаем только здесь, в репозитории: ручные правки на view.airat-reels.ru
 следующая синхронизация затрёт.
 
 ## Полная автоматика

@@ -1,0 +1,10 @@
+{
+  "variant": "external",
+  "out": "external.html",
+  "title": "Миллион счастливых с Жёлтым",
+  "version": "2.0",
+  "links": false,
+  "publicData": true,
+  "botUtm": "utm_source=ig&utm_medium=profile&utm_campaign=cases_site",
+  "deploy": "view.airat-reels.ru — новая страница в analytics.airat-reels.com (id впишем, когда создадим)"
+}

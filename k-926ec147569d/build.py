@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """Сборка сайта кейсов «Миллион счастливых с Жёлтым».
 
-    python3 build.py            собрать index.html из src/template.html + data/*.json
-    python3 build.py --check    проверить, что index.html совпадает со сборкой (ничего не пишет)
-    python3 build.py --extract  обратная операция: вынуть данные из index.html в data/ и src/
+Три сайта из одних данных:
+  index.html            исходник v1.0 (src/template.html) — заморожен, на нём сейчас yellow-stories-2911
+  external.html         внешняя, продающая (src/site.html + config/external.json) → view.airat-reels.ru
+  club-….html           внутренняя, для клубчан (src/site.html + config/internal.json) → GitHub Pages
+
+    python3 build.py            собрать всё
+    python3 build.py --check    проверить, что собранные файлы совпадают со сборкой (ничего не пишет)
+    python3 build.py --extract  вынуть данные из index.html в data/ и src/template.html
                                 (нужна, только если кто-то поправил index.html руками)
 
-Править: разметку/стили/скрипты — в src/template.html, данные — в data/*.json.
-index.html руками не трогать: его перезапишет следующая сборка.
+Править: общий дизайн обеих версий — src/site.html, данные — data/*.json, различия — config/*.json.
+В site.html блоки только для одной версии:  <!--@if external--> … <!--@endif-->
+                                       в JS:  /*@if internal*/ … /*@endif*/
+Вырезаются при сборке целиком, а не прячутся стилями.
 """
 import json
 import re
@@ -15,7 +22,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-TEMPLATE = ROOT / "src" / "template.html"
+TEMPLATE = ROOT / "src" / "template.html"   # исходник v1.0
+SITE = ROOT / "src" / "site.html"           # общий шаблон версий
 OUT = ROOT / "index.html"
 
 # id тега <script type="application/json"> → файл с данными
@@ -28,21 +36,103 @@ BLOCKS = {
 TAG = '<script id="{id}" type="application/json">'
 MARK = "{{{{json:{id}}}}}"  # {{json:data}}
 
+# Во внешней версии таких строк быть не должно (проверка после сборки)
+FORBIDDEN_EXTERNAL = ['"captain"', '"mentor"', '"team"', '"cp"', '"tm"', '"tree"', "t.me/c/",
+                      "капитан не определён", "капитанский чат", "капитанском чат"]
+
 
 def minify(obj):
     s = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
     return s.replace("</", "<\\/")  # чтобы текст кейса не закрыл тег <script>
 
 
-def build():
-    html = TEMPLATE.read_text(encoding="utf-8")
-    for bid, path in BLOCKS.items():
+def load(bid):
+    return json.loads(BLOCKS[bid].read_text(encoding="utf-8"))
+
+
+# ---------- фильтр данных для внешней версии ----------
+ACC_KEEP = ["handle", "niche", "name", "followers", "igName", "bio", "photo", "sph", "sub", "followersEst", "gone"]
+CASE_KEEP = ["id", "sourceGroup", "instagram", "categories", "badge", "niche", "name"]
+MIL_KEEP = CASE_KEEP + ["text", "reels", "quote", "sphere"]
+
+
+def public_data(d, rev, wall):
+    d = dict(d)
+    d.pop("tree", None)
+    d.pop("people", None)          # капитаны и наставники
+    d.pop("reels", None)           # сырой список роликов: миллионники берутся из cases
+    st = dict(d["stats"])
+    st.pop("unattributed", None)
+    d["stats"] = st
+    cases = []
+    for c in d["cases"]:
+        mil = c.get("sourceGroup") == "Рилсы-миллионники"
+        keep = MIL_KEEP if mil else CASE_KEEP
+        x = {k: c[k] for k in keep if k in c}
+        if mil and "quote" in x:
+            q = dict(x["quote"])
+            q.pop("src", None)
+            x["quote"] = q
+        # кейсы без Instagram и без бейджа на странице не участвуют
+        if not mil and not x.get("instagram") and not (x.get("badge") and x.get("categories")):
+            continue
+        cases.append(x)
+    d["cases"] = cases
+    d["accounts"] = [{k: a[k] for k in ACC_KEEP if k in a} for a in d["accounts"] if a.get("photo")]
+    teams = len({v.get("tm") for v in wall if v.get("ph") and v.get("tm")})
+    d["wallTeams"] = teams
+    wall = [{k: v[k] for k in ("id", "h", "n", "ph", "t", "dt", "b", "g") if k in v} for v in wall]
+    return d, rev, wall
+
+
+def cut_variants(html, variant):
+    def keep(m):
+        return m.group(2) if m.group(1) == variant else ""
+    html = re.sub(r"<!--@if (\w+)-->(.*?)<!--@endif-->", keep, html, flags=re.S)
+    html = re.sub(r"/\*@if (\w+)\*/(.*?)/\*@endif\*/", keep, html, flags=re.S)
+    left = re.findall(r"@if \w+|@endif", html)
+    if left:
+        sys.exit(f"[{variant}] непарные метки @if/@endif: {left[:5]}")
+    return html
+
+
+def fill(html, datasets):
+    for bid in BLOCKS:
         mark = TAG.format(id=bid) + MARK.format(id=bid) + "</script>"
         if html.count(mark) != 1:
             sys.exit(f"В шаблоне нет ровно одной метки {mark!r}")
-        data = json.loads(path.read_text(encoding="utf-8"))
-        html = html.replace(mark, TAG.format(id=bid) + minify(data) + "</script>")
+        html = html.replace(mark, TAG.format(id=bid) + minify(datasets[bid]) + "</script>")
     return html
+
+
+def build_source():
+    html = TEMPLATE.read_text(encoding="utf-8")
+    return fill(html, {b: load(b) for b in BLOCKS})
+
+
+def build_variant(cfg):
+    html = cut_variants(SITE.read_text(encoding="utf-8"), cfg["variant"])
+    d, rev, wall = load("data"), load("rev-data"), load("wall-data")
+    if cfg.get("publicData"):
+        d, rev, wall = public_data(d, rev, wall)
+    html = html.replace("{{cfg}}", minify({k: cfg[k] for k in ("variant", "links", "version", "botUtm")}))
+    html = html.replace("{{title}}", cfg["title"]).replace("{{version}}", cfg["version"])
+    html = fill(html, {"data": d, "rev-data": rev, "wall-data": wall})
+    if "{{" in re.sub(r'<script id="[\w-]+" type="application/json">.*?</script>', "", html, flags=re.S):
+        sys.exit(f"[{cfg['variant']}] остались незаполненные {{{{…}}}}")
+    if cfg.get("publicData"):
+        bad = [w for w in FORBIDDEN_EXTERNAL if w in html]
+        if bad:
+            sys.exit(f"[{cfg['variant']}] во внешней версии нашлись запрещённые строки: {bad}")
+    return html
+
+
+def targets():
+    out = [(OUT, build_source)]
+    for p in sorted((ROOT / "config").glob("*.json")):
+        cfg = json.loads(p.read_text(encoding="utf-8"))
+        out.append((ROOT / cfg["out"], lambda cfg=cfg: build_variant(cfg)))
+    return out
 
 
 def extract():
@@ -66,15 +156,19 @@ def main():
     if arg == "--extract":
         extract()
         arg = "--check"
-    html = build()
+    bad = []
+    for path, make in targets():
+        html = make()
+        if arg == "--check":
+            if not path.exists() or path.read_text(encoding="utf-8") != html:
+                bad.append(path.name)
+            continue
+        path.write_text(html, encoding="utf-8")
+        print(f"Собрано: {path.name} ({len(html.encode('utf-8')):,} байт)")
     if arg == "--check":
-        if OUT.read_text(encoding="utf-8") == html:
-            print("OK: index.html совпадает со сборкой")
-        else:
-            sys.exit("ОТЛИЧАЕТСЯ: index.html не совпадает со сборкой — запусти python3 build.py")
-        return
-    OUT.write_text(html, encoding="utf-8")
-    print(f"Собрано: index.html ({len(html.encode('utf-8')):,} байт)")
+        if bad:
+            sys.exit("ОТЛИЧАЕТСЯ: " + ", ".join(bad) + " — запусти python3 build.py")
+        print("OK: все файлы совпадают со сборкой")
 
 
 if __name__ == "__main__":
