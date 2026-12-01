@@ -28,7 +28,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .eyebrow{font:800 12px/1 var(--display);letter-spacing:.28em;text-transform:uppercase;color:var(--y)}
@@ -241,9 +241,9 @@ td small{display:block;color:var(--mute);font-size:11.5px;margin-top:3px}
 @media (max-width:640px){.mails{columns:1}.swap li{grid-template-columns:1fr}}
 /* мобильная версия */
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{overflow-x:hidden}
+html,body{overflow-x:clip}
 img{max-width:100%}
-.mnav{position:sticky;top:0;z-index:20;background:rgba(248,239,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mnav{margin-top:26px;position:sticky;top:0;z-index:20;background:rgba(248,239,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .mnav .in{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:1180px;margin:0 auto;scrollbar-width:none}
 .mnav .in::-webkit-scrollbar{display:none}
 .mnav a{flex:none;padding:9px 14px;border-radius:999px;background:#fff;box-shadow:var(--sh);font:700 13px var(--text);color:var(--ink);text-decoration:none;white-space:nowrap}
@@ -303,9 +303,9 @@ section[id]{scroll-margin-top:64px}
     </div>
   </div>
 </header>
-<nav class="mnav"><div class="in"><a href="#crit-s">Критерии</a><a href="#caps-s">Капитаны</a><a href="#swap-s">Замены</a><a href="#kr-s">Наставник</a></div></nav>
 
 <div class="wrap"><div class="stats" id="stats"></div></div>
+<nav class="mnav"><div class="in"><a href="#crit-s">Критерии</a><a href="#caps-s">Капитаны</a><a href="#swap-s">Замены</a><a href="#kr-s">Наставник</a></div></nav>
 
 <section id="crit-s" style="padding-top:70px"><div class="wrap">
   <div class="eyebrow rv" style="color:var(--purple)">Как оцениваем</div>
@@ -353,7 +353,7 @@ const C=[
  {n:24,name:'Елена Соколова',sh:'Елена',tg:'WowSokolovaElena',ig:'wow.sokolova.elena',niche:'подбор туров',was:1200,wasNote:'«1 200 примерно» (05.11)',now:1380,nowNote:'1 380',kr:16,own:1,vids:116,ans:110,capAns:101,members:44,a7:14,aNov:27,cases:['Оформленных кейсов нет','Сама: «10 публикаций, +8 подписчиков» за неделю'],casesN:0,stay:[4,8],st:'r',verdict:['r','Не дотягивает','Команду ведёт хорошо: отвечает сама на 87% роликов. Но свой блог почти не растёт (+15%), в чат команды своих роликов почти не выкладывает (1 за ноябрь, у Кристины — 16).']},
  {n:25,name:'Майя Березовская',sh:'Майя',tg:'maya_pchyolka',ig:null,niche:'косметика своими руками',was:421,wasNote:'06.11 (сама в чате)',now:1007,nowNote:'1 007 (25.11, со слов)',kr:7,own:12,vids:354,ans:296,capAns:193,members:33,a7:15,aNov:26,cases:['Участница Светлана: рилс «разгоняется»','«Самая трудолюбивая участница» — без цифр'],casesN:1,stay:[9,13],st:'x',verdict:['x','Уходит','25.11: Крым, нет света — выходит из капитанства, остаётся участником. Команда живая, удержание 69% — нужна замена.']},
  {n:26,name:'Анжелика Гайнитдинова',sh:'Анжелика',tg:'merenga_ufaa',ig:'merenga_ufaa',niche:'кондитер',was:20000,wasNote:'20K на 15.11 (сама в чате)',now:23000,nowNote:'23K',kr:0,own:15,vids:299,ans:293,capAns:208,members:39,a7:18,aNov:29,cases:['Наталия Петровская: итоги месяца +289 в Instagram','Григорий: новый аккаунт за 30 дней'],casesN:1,stay:[6,7],st:'o',verdict:['o','Новый капитан','Взяла №26 ~22.11 вместо Киры. Сама отвечает на 70% роликов. Говорит: «команда глухая, 10 неактивных» — просит новичков.']},
- {n:31,name:'Aline Karagodina',sh:'Aline',tg:'AlineRock',ig:null,niche:'—',was:238,wasNote:'06.11 (сама в чате)',now:null,nowNote:'Instagram не найден',kr:1,own:23,vids:167,ans:165,capAns:23,members:44,a7:11,aNov:25,cases:['Елена: рилс 53K просмотров','Евгения: «афигенные результаты» (13.11)','Сама: рилс из пробного принёс как 100 видео до него'],casesN:2,stay:[5,13],st:'r',verdict:['r','Под вопросом','Отзыв Кристины 24.11: структура роликов непоследовательно, тяжело принимает ОС. Сама ответила только на 14% роликов, за неделю писали 25% команды.']}
+ {n:31,name:'Aline Karagodina',sh:'Aline',tg:'AlineRock',ig:'alina_i_esenia',niche:'мама и дочка, лайфстайл',was:238,wasNote:'06.11 (сама в чате)',now:860,nowNote:'860',kr:1,own:23,vids:167,ans:165,capAns:23,members:44,a7:11,aNov:25,cases:['Елена: рилс 53K просмотров','Евгения: «афигенные результаты» (13.11)','Сама: рилс из пробного принёс как 100 видео до него'],casesN:2,stay:[5,13],st:'r',verdict:['r','Под вопросом','Блог растёт: 238 → 860 (+261%). Но отзыв Кристины 24.11: структура роликов непоследовательно, тяжело принимает ОС. Сама ответила только на 14% роликов, за неделю писали 25% команды.']}
 ];
 C.sort((a,b)=>((b.now==null?-1e9:b.now-b.was)-(a.now==null?-1e9:a.now-a.was)));
 const GC={26:[87,'0, 1, 2, 4, 5, 6'],24:[27,'0, 1, 2'],25:[26,'0, 1, 2'],27:[34,'0, 1, 2'],28:[81,'0–5'],30:[28,'0, 2'],31:[22,'0, 1'],33:[19,'0, 1'],34:[59,'5 (остальные начаты)']};
