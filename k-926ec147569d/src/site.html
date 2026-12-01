@@ -636,6 +636,39 @@ h2{line-height:1.02;margin:14px 0 22px}
 .join-box .buy-btn{margin-top:20px}
 @media (max-width:699px){.buy-btn{padding:18px 16px}.buy-btn b{padding:9px 10px}}
 
+/* форма оплаты (как на /marafon) */
+.pick{position:fixed;inset:0;z-index:100;display:grid;place-items:end center}
+.pick[hidden]{display:none}
+.pick__bg{position:absolute;inset:0;background:rgba(20,10,51,.62);backdrop-filter:blur(5px)}
+.pick__box{position:relative;width:min(500px,100%);max-height:94svh;overflow:auto;overscroll-behavior:contain;background:#fff;color:var(--ink);border-radius:28px 28px 0 0;padding:26px 20px calc(22px + env(safe-area-inset-bottom));animation:spin-in .3s cubic-bezier(.2,.7,.2,1)}
+@media (min-width:700px){.pick{place-items:center}.pick__box{border-radius:28px;padding:32px 30px 28px}}
+.pick__x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:30px;line-height:1;color:var(--mute);cursor:pointer}
+.pick__price{display:inline-block;padding:6px 12px;border-radius:99px;background:#FFF6CF;font:700 13px/1.2 var(--text)}
+.pick__price b{font-family:var(--display)}
+.pick__title{margin:12px 0 6px;font:900 clamp(26px,3vw,34px)/1.05 var(--display);text-transform:lowercase}
+.pick__sub{margin:0 0 6px;color:var(--mute);font:600 15px/1.4 var(--text)}
+.reg__field{position:relative;display:block;margin-top:12px}
+.reg__ic{position:absolute;left:15px;top:30px;transform:translateY(-50%);display:grid}
+.reg__ic svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.reg__in{width:100%;height:60px;padding:22px 16px 6px 46px;border:1.5px solid rgba(20,10,51,.14);border-radius:16px;background:#fff;color:var(--ink);font:600 16px/1 var(--text);outline:0;transition:border-color .2s}
+.reg__in:focus{border-color:var(--ink)}
+.reg__lbl{position:absolute;left:46px;top:30px;transform:translateY(-50%);color:var(--mute);font:500 16px/1 var(--text);pointer-events:none;transition:top .15s,font-size .15s}
+.reg__in:focus+.reg__lbl,.reg__in:not(:placeholder-shown)+.reg__lbl{top:17px;font-size:11.5px}
+.reg__err{display:none;margin:5px 0 0 6px;color:#b42318;font:600 12.5px/1.3 var(--text)}
+.is-bad .reg__err{display:block}.is-bad .reg__in{border-color:#b42318}
+.reg__agree{display:grid;gap:10px;margin-top:16px}
+.reg__chk{position:relative;display:flex;gap:10px;align-items:flex-start;font:500 12.5px/1.4 var(--text);color:var(--ink2);cursor:pointer}
+.reg__chk input{position:absolute;opacity:0;width:20px;height:20px;margin:0}
+.reg__box{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(20,10,51,.35);display:grid;place-items:center;background:#fff}
+.reg__chk input:checked+.reg__box{background:var(--ink);border-color:var(--ink)}
+.reg__chk input:checked+.reg__box::after{content:"✓";color:var(--y);font:900 13px/1 var(--text)}
+.reg__chk input:focus-visible+.reg__box{outline:2px solid var(--red);outline-offset:2px}
+.reg__chk a{color:var(--ink)}
+.reg__btn{margin-top:18px}.reg__btn:disabled{opacity:.6;animation:none;cursor:wait}
+.reg.is-shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+html.pick-open{overflow:hidden}
+
 /* «скрин» профиля вместо перехода в соцсеть */
 .igshot{border-radius:18px;border:1px solid #dbdbdb;background:#fff;padding:16px 16px 14px;font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#000;margin-top:4px;user-select:none}
 .igshot .t{display:flex;gap:18px;align-items:center}
@@ -859,6 +892,28 @@ h2{line-height:1.02;margin:14px 0 22px}
 </div></footer>
 
 <dialog id="dlg"><button class="x" aria-label="Закрыть">×</button><div id="dlg-body"></div></dialog>
+<!--@if external-->
+<div class="pick" id="pick" hidden>
+  <div class="pick__bg" data-close></div>
+  <div class="pick__box" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+    <button class="pick__x" type="button" data-close aria-label="Закрыть">×</button>
+    <div class="pick__price">Билет на марафон · <b>990 ₽</b></div>
+    <h2 class="pick__title" id="pickTitle">Почти готово!</h2>
+    <p class="pick__sub">Заполни форму — по&nbsp;этим данным мы&nbsp;открываем доступ к&nbsp;урокам</p>
+    <form class="reg" id="regForm" novalidate>
+      <label class="reg__field"><span class="reg__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><input class="reg__in" name="name" type="text" autocomplete="name" placeholder=" " required><span class="reg__lbl">Как тебя зовут</span><span class="reg__err">Напиши имя</span></label>
+      <label class="reg__field"><span class="reg__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.6 4.4-2.2 1.4a11 11 0 0 0 6.2 6.2l1.4-2.2L21 14.4v3A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.6 3Z"/></svg></span><input class="reg__in" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required><span class="reg__lbl">Телефон</span><span class="reg__err">Номер не&nbsp;полный</span></label>
+      <label class="reg__field"><span class="reg__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><input class="reg__in" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder=" " required><span class="reg__lbl">Почта</span><span class="reg__err">Проверь почту</span></label>
+      <div class="reg__agree">
+        <label class="reg__chk"><input type="checkbox" name="offer" required><span class="reg__box"></span><span>Я согласен(а) с&nbsp;<a href="https://monstersreels.online/pl/fileservice/user/file/download/h/c8b15eedafe09950a832852c689dcc93.pdf" target="_blank" rel="noopener">Публичной офертой на&nbsp;оказание платных образовательных услуг</a>.</span></label>
+        <label class="reg__chk"><input type="checkbox" name="pd" required><span class="reg__box"></span><span>Я ознакомлен(а) с&nbsp;<a href="https://monstersreels.online/pl/fileservice/user/file/download/h/84eb4bff9b59275ef4a85c98b0743ab1.pdf" target="_blank" rel="noopener">Политикой обработки персональных данных</a> и&nbsp;даю <a href="https://monstersreels.online/pl/fileservice/user/file/download/h/09b1bbbdba06481c216d2352fa4380f6.pdf" target="_blank" rel="noopener">согласие на&nbsp;обработку персональных данных</a>.</span></label>
+        <label class="reg__chk"><input type="checkbox" name="ads"><span class="reg__box"></span><span>Я даю <a href="https://monstersreels.online/pl/fileservice/user/file/download/h/397a5acef18411eda6e38fed09723ea4.pdf" target="_blank" rel="noopener">согласие на&nbsp;получение рассылки и&nbsp;рекламных материалов</a>.</span></label>
+      </div>
+      <button class="buy-btn reg__btn" type="submit"><span>Перейти к оплате</span><b>990 ₽ →</b></button>
+    </form>
+  </div>
+</div>
+<!--@endif-->
 
 <script id="data" type="application/json">{{json:data}}</script>
 <script>
@@ -1417,19 +1472,19 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
       <a class="pk-btn pk-max" href="${BOT_LINK}?ch=max&${BOT_UTM}" data-platform="max" data-goal="pay_max"><span class="pk-ic">${IC_MAX}</span><span>${pay ? 'Оплатить в MAX' : 'В MAX'}</span></a>
     </div>`;
   // Внешняя версия: одна продающая кнопка «Купить билет», выбор мессенджера — шагом после нажатия (бот выдаёт доступ в TG или MAX)
-  const buy = (open) => `<button type="button" class="buy-btn" data-buy${open ? ' hidden' : ''}><span>Купить билет на марафон</span><b>990 ₽ →</b></button>
-    <div class="pk-ch"${open ? '' : ' hidden'}>${pk(false).replace('Где вам удобнее?', 'Куда прислать билет?').replace('Выберите мессенджер, чтобы перейти в&nbsp;бот обучения', 'Выбери мессенджер — там бот примет оплату и сразу выдаст доступ').replace('<span>В Telegram</span>', '<span>Telegram</span>').replace('<span>В MAX</span>', '<span>MAX</span>')}</div>`;
+  // Внешняя версия: оплата как на view.airat-reels.ru/marafon — форма (имя, телефон, почта) → заказ GetCourse → оплата pay.airat-reels.com
+  const buy = () => `<button type="button" class="buy-btn" data-buy><span>Купить билет на марафон</span><b>990 ₽ →</b></button>`;
   const PERKS = '<ul class="perks"><li>7 дней уроков с Айратом — от идеи до готового ролика</li><li>Айра — ИИ-помощник: идеи и сценарии под твою нишу</li><li>Капитан и команда разбирают твои ролики каждый день</li><li>Финал — и вход в Жёлтый клуб</li></ul>';
   const STEPS = '<ol class="pay-steps"><li>Покупаешь билет за 990 ₽</li><li>Бот сразу даёт чат потока</li><li>Через 7 дней — ты в Жёлтом клубе</li></ol>';
-  document.querySelectorAll('[data-jf]').forEach((box) => { box.innerHTML = LINKS ? pk(false) : STEPS + buy(box.closest('dialog')); });
+  document.querySelectorAll('[data-jf]').forEach((box) => { box.innerHTML = LINKS ? pk(false) : STEPS + buy(); });
   document.querySelectorAll('[data-pay]').forEach((box) => {
     box.innerHTML = `<div class="pc-h"><div><small>Марафон · старт в воскресенье</small><h3>билет на марафон Жёлтого</h3></div><div class="pc-pr">990 ₽<i>≈ 141 ₽ в день</i></div></div>
-      ${PERKS}${buy(false)}<p class="pc-note">В клубе уже 1 961 история результата — следующая может быть твоей. Оплата и доступ — в боте @Airat_help_bot.</p>`;
+      ${PERKS}${buy(false)}<p class="pc-note">В клубе уже 1 961 история результата — следующая может быть твоей.</p>`;
   });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-buy]'); if (!b) return;
-    goal('buy_click', { where: b.closest('[data-pay],[data-jf]')?.dataset.pay || b.closest('[data-jf]')?.dataset.jf });
-    b.hidden = true; const ch = b.nextElementSibling; ch.hidden = false; ch.querySelector('.pk-btn')?.focus();
+    goal('buy_click', { where: b.closest('[data-pay]')?.dataset.pay || b.closest('[data-jf]')?.dataset.jf });
+    if (window.openPay) window.openPay(b);
   });
   document.querySelectorAll('[data-jf],[data-pay]').forEach((box) => {
     const where = box.dataset.jf || box.dataset.pay;
@@ -1440,6 +1495,7 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
     const a = e.target.closest('[data-join]');
     if (a) {
       goal('join_click', { button: a.dataset.join });
+      if (!LINKS && window.openPay) { e.preventDefault(); if (dlg?.open) dlg.close(); window.openPay(a); return; }
       // попап; если браузер не умеет — ссылка сама прокрутит к форме внизу
       if (dlg && typeof dlg.showModal === 'function') {
         try { e.preventDefault(); dlg.showModal(); goal('join_popup'); setTimeout(() => dlg.querySelector('.pk-btn')?.focus(), 50); } catch (_) { location.hash = 'join-s'; }
@@ -1514,6 +1570,112 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
   addEventListener('keydown', (e) => { if (V.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 })();
 </script>
+<!--@if external-->
+<script>
+/* ===== Оплата как на view.airat-reels.ru/marafon (01.12.2026) =====
+   Скрытый виджет GetCourse (monstersreels.online, виджет 1693528) создаёт заказ по имени/телефону/почте,
+   pay.airat-reels.com по номеру заказа выдаёт ключ — и человек уходит на их страницу оплаты.
+   Если на /marafon поменяют виджет (yc_v / id) — поменять здесь. */
+(function () {
+  const GC_ORIGIN = 'https://monstersreels.online';
+  const GC_WIDGET = GC_ORIGIN + '/pl/lite/widget/widget?id=1693528&yc_v=20261201-key3';
+  const PAY = 'https://pay.airat-reels.com';
+  const pick = document.getElementById('pick'), reg = document.getElementById('regForm');
+  if (!pick || !reg) return;
+  const f = reg.elements, btn = reg.querySelector('button[type=submit]');
+  const ym = (n, p) => { try { if (typeof goal === 'function') goal(n, p); } catch (_) {} };
+
+  // окно с формой
+  let back = null;
+  window.openPay = (from) => {
+    back = from || null; pick.hidden = false; document.documentElement.classList.add('pick-open');
+    ym('pay_form_open', { where: from?.dataset?.join || from?.closest?.('[data-pay]')?.dataset.pay || '' });
+    if (matchMedia('(hover: hover)').matches) f.name.focus({ preventScroll: true });
+  };
+  const close = () => { pick.hidden = true; document.documentElement.classList.remove('pick-open'); if (back) back.focus({ preventScroll: true }); };
+  pick.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', close));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pick.hidden) close(); });
+
+  // поля
+  const fmtPhone = (v) => { let d = v.replace(/\D/g, ''); if (!d) return ''; if (d[0] === '8') d = '7' + d.slice(1); if (d[0] !== '7') d = '7' + d; d = d.slice(0, 11);
+    let o = '+7'; if (d.length > 1) o += ' (' + d.slice(1, 4); if (d.length >= 4) o += ')'; if (d.length > 4) o += ' ' + d.slice(4, 7); if (d.length > 7) o += '-' + d.slice(7, 9); if (d.length > 9) o += '-' + d.slice(9, 11); return o; };
+  const ok = { name: (v) => v.trim().length >= 2, phone: (v) => v.replace(/\D/g, '').length === 11, email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) };
+  const check = (el) => { const g = ok[el.name](el.value); el.closest('.reg__field').classList.toggle('is-bad', !g); el.setAttribute('aria-invalid', String(!g)); return g; };
+  f.phone.addEventListener('focus', () => { if (!f.phone.value) f.phone.value = '+7 ('; });
+  f.phone.addEventListener('blur', () => { if (f.phone.value.replace(/\D/g, '').length <= 1) f.phone.value = ''; });
+  f.phone.addEventListener('input', () => { f.phone.value = fmtPhone(f.phone.value) || ''; });
+  ['name', 'phone', 'email'].forEach((n) => {
+    f[n].addEventListener('blur', () => { if (f[n].value && !/^\+7 \($/.test(f[n].value)) check(f[n]); });
+    f[n].addEventListener('input', () => { if (f[n].closest('.is-bad')) check(f[n]); });
+  });
+  const consentErr = { offer: 'Подтверди согласие с публичной офертой', pd: 'Подтверди согласие на обработку персональных данных' };
+  const checkConsent = (el) => {
+    const label = el.closest('.reg__chk'), bad = !el.checked;
+    label.style.outline = bad ? '2px solid #b42318' : ''; label.style.borderRadius = '8px'; el.setAttribute('aria-invalid', String(bad));
+    let er = label.querySelector('.consent-error');
+    if (!er) { er = document.createElement('span'); er.className = 'consent-error'; er.id = 'error-' + el.name; er.style.cssText = 'display:block;color:#b42318;font-weight:600;margin-top:6px'; label.lastElementChild.append(er); el.setAttribute('aria-describedby', er.id); }
+    er.textContent = bad ? consentErr[el.name] : ''; return !bad;
+  };
+  ['offer', 'pd'].forEach((n) => f[n].addEventListener('change', () => checkConsent(f[n])));
+
+  // виджет GetCourse — заранее, скрыто, с UTM из ссылки
+  const status = document.createElement('p'); status.setAttribute('role', 'status'); status.style.cssText = 'font-size:14px;line-height:1.4;margin:12px 0 0;text-align:center'; reg.after(status);
+  const frame = document.createElement('iframe');
+  frame.id = 'ycGcCheckout'; frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms'); frame.title = 'Оформление и оплата заказа в GetCourse';
+  frame.allow = 'payment *'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true'); frame.style.cssText = 'position:absolute;left:-10000px;width:400px;height:1100px;border:0';
+  const u = new URL(GC_WIDGET);
+  new URLSearchParams(location.search).forEach((v, k) => { if (/^utm_(source|medium|campaign|content|term)$/.test(k)) u.searchParams.set(k, v); });
+  u.searchParams.set('loc', location.href); u.searchParams.set('ref', document.referrer);
+  frame.src = u.href; document.body.appendChild(frame);
+
+  let ready = false, pending = null, waitT = null, pendingCheckout = null;
+  const unlock = (msg) => { reg.dataset.submitting = '0'; btn.disabled = false; if (msg != null) status.textContent = msg; };
+  const sendPending = () => { if (!ready || !pending) return; clearTimeout(waitT); const fields = pending; pending = null; status.textContent = 'Создаём заказ…'; frame.contentWindow.postMessage({ type: 'yc-gc-submit', fields }, GC_ORIGIN); };
+  const ping = setInterval(() => frame.contentWindow && frame.contentWindow.postMessage({ type: 'yc-gc-ping' }, GC_ORIGIN), 500);
+  setTimeout(() => clearInterval(ping), 30000);
+  addEventListener('message', (e) => {
+    if (e.origin !== GC_ORIGIN || e.source !== frame.contentWindow || !e.data) return;
+    const t = e.data.type;
+    if (t === 'yc-gc-ready') { ready = true; clearInterval(ping); if (pending) sendPending(); else if (reg.dataset.submitting !== '1') status.textContent = ''; }
+    if (t === 'yc-gc-error') { clearTimeout(waitT); pending = null; unlock(e.data.detail); }
+    if (t === 'yc-gc-submitting') status.textContent = 'Создаём заказ…';
+    if (t === 'yc-gc-checkout') {
+      let cu; try { cu = new URL(e.data.detail, GC_ORIGIN); } catch (_) { return; }
+      if (cu.origin !== GC_ORIGIN) return;
+      const m = cu.pathname.match(/^\/sales\/shop\/dealPay\/id\/(\d+)\/hash\/([^/]+)\/?$/); if (!m) return;
+      const ctx = new URL(PAY + '/api/marathon/gc/context'); ctx.searchParams.set('deal_id', m[1]); ctx.searchParams.set('hash', decodeURIComponent(m[2]));
+      status.textContent = 'Открываем оплату…';
+      fetch(ctx.href, { signal: AbortSignal.timeout(15000) }).then(async (r) => {
+        if (!r.ok) throw new Error('context');
+        const d = await r.json(); if (!d.ok || !d.track || !d.soft_yellow || !d.key) throw new Error('context');
+        const co = new URL(PAY + '/marathon/gc/soft-yellow');
+        co.searchParams.set('deal_id', m[1]); co.searchParams.set('hash', decodeURIComponent(m[2])); co.searchParams.set('key', d.key);
+        co.searchParams.set('email', f.email.value.trim()); co.searchParams.set('name', f.name.value.trim()); co.searchParams.set('phone', f.phone.value);
+        ym('pay_redirect'); location.assign(co.href);
+      }).catch(() => { pendingCheckout = e.data.detail; unlock('Заказ создан, но оплату открыть не удалось. Нажми кнопку ещё раз.'); });
+    }
+  });
+
+  reg.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = ['name', 'phone', 'email'].map((n) => f[n]).filter((el) => !check(el));
+    ['offer', 'pd'].forEach((n) => { if (!checkConsent(f[n])) bad.push(f[n]); });
+    if (bad.length) {
+      bad[0].closest('label').scrollIntoView({ block: 'center', behavior: 'smooth' }); bad[0].focus({ preventScroll: true });
+      status.textContent = bad.some((el) => el.type === 'checkbox') ? 'Отметь обязательные согласия выше. Согласие на рассылку — по желанию.' : 'Проверь выделенные поля.';
+      reg.classList.remove('is-shake'); void reg.offsetWidth; reg.classList.add('is-shake'); return;
+    }
+    if (reg.dataset.submitting === '1') return;
+    reg.dataset.submitting = '1'; btn.disabled = true; ym('reg_submit');
+    if (pendingCheckout) { dispatchEvent(new MessageEvent('message', { origin: GC_ORIGIN, source: frame.contentWindow, data: { type: 'yc-gc-checkout', detail: pendingCheckout } })); return; }
+    pending = { name: f.name.value.trim(), phone: f.phone.value, email: f.email.value.trim(), offer: f.offer.checked, pd: f.pd.checked, ads: f.ads.checked };
+    status.textContent = 'Подключаем оплату…';
+    waitT = setTimeout(() => { if (!pending) return; pending = null; unlock('Не удалось загрузить форму оплаты. Данные сохранены — попробуй ещё раз.'); }, 25000);
+    sendPending();
+  });
+})();
+</script>
+<!--@endif-->
 <script>
 /* Трекер с view.airat-reels.ru/marafon (без изменений): userid + UTM в ссылки на бот, события landing_view / bot_link_click в analytics.airat-reels.com */
 (function () {
