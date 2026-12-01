@@ -309,6 +309,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 @media (max-width:600px){.wall{columns:1}}
 
 /* Полоса пути к миллиону историй */
+.goal-src{margin:14px 0 0;font-size:13px;line-height:1.45;opacity:.8;max-width:760px}
 .goal-band{background:var(--tg);color:#FFF7F0;padding-block:30px 44px;border-top:1px solid rgba(255,247,240,.14)}
 @media (min-width:700px){.goal-band .wrap{margin:0;max-width:none;padding-left:max(28px,6vw);padding-right:max(28px,6vw)}}
 .goal{width:100%}
@@ -414,6 +415,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .mr-st i{display:block;width:72px;height:72px;border-radius:50%;padding:3px;background:conic-gradient(#FFD60A,#FF8A00,#E8457C,#9B3FD0,#FFD60A)}
 .mr-st img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;background:#fff}
 .mr-st span{font-size:12px;color:var(--ink);max-width:78px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-ba{display:block;margin:8px 0;font-size:13px;color:var(--ink);background:linear-gradient(90deg,#F6F1F4,#FFF6CF);border-radius:12px;padding:8px 10px}.mr-ba b{color:var(--red)}
 .mr-st.seen i{background:#d9d2e0}.mr-st.on i{transform:scale(1.08)}.mr-st.on span{font-weight:800}
 .mr-card{display:flex;gap:16px;align-items:flex-start;background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:20px;animation:spin-in .3s}
 .mr-card img{flex:0 0 56px;width:56px;height:56px;border-radius:50%;object-fit:cover}
@@ -819,18 +821,19 @@ html.pick-open{overflow:hidden}
     <h1>они уже <span>смогли</span></h1>
     <p class="lead">Капитаны и участники, у которых есть результат.</p>
     <div class="hero-row">
-      <div class="big-count"><span data-count="1961">0</span><small>историй из 1 000 000</small></div>
+      <div class="big-count"><span data-count="5300">0</span><small>историй из 1 000 000</small></div>
       <div class="hint">Нажми на фото — откроется история</div>
     </div>
   </div>
 </header>
 <!--@endif-->
 <section class="goal-band" aria-label="Путь к миллиону счастливых историй"><div class="wrap">
-    <div class="goal" id="goal" data-n="1961">
+    <div class="goal" id="goal" data-n="5300">
       <div class="goal-bar"><div class="goal-fill" id="goal-fill"></div><div class="goal-dot" id="goal-dot" style="left:0"></div></div>
       <div class="goal-ticks"><span style="left:0">0</span><span style="left:25%">250 000</span><span style="left:50%">500 000</span><span style="left:75%">750 000</span><span style="left:100%">1 000 000</span></div>
-      <div class="goal-cap"><span>Мы прошли <b id="goal-pct">0,2%</b> пути — и это уже достижение</span><span>Цель — <b>1 000 000</b> счастливых историй</span></div>
+      <div class="goal-cap"><span>Мы прошли <b id="goal-pct">0,53%</b> пути — и это уже достижение</span><span>Цель — <b>1 000 000</b> счастливых историй</span></div>
     </div>
+    <p class="goal-src">5 300 историй без повторов: архив чатов Айрата с 2021 года — 1 980 учеников с кейсами, база кейсов — 1 297, анкеты с Instagram-аккаунтами учеников — 2 340. Подсчёт на 01.12.2026.</p>
 
   <div class="join-cta rv dark"><p>Стань следующей счастливой историей на пути к миллиону</p><a class="btn btn-join" href="#join-s" data-join="4-путь-к-миллиону">Стать историей</a></div>
 </div></section>
@@ -1533,7 +1536,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
 (function(){
   var n=+document.getElementById('goal').getAttribute('data-n')||0, G=1000000;
   var pct=n/G*100, fill=document.getElementById('goal-fill'), dot=document.getElementById('goal-dot');
-  var s=pct<1?pct.toFixed(pct<0.1?2:1):Math.round(pct)+''; document.getElementById('goal-pct').textContent=s.replace('.',',')+'%';
+  var s=pct<1?pct.toFixed(2):Math.round(pct)+''; document.getElementById('goal-pct').textContent=s.replace('.',',')+'%';
   var go=function(){fill.style.width=pct+'%';dot.style.left='max(10px,'+pct+'%)';};
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();io.disconnect();}});io.observe(document.getElementById('goal'));}else go();
 })();
@@ -1572,7 +1575,7 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
   document.querySelectorAll('[data-jf]').forEach((box) => { box.innerHTML = LINKS ? pk(false) : STEPS + buy(); });
   document.querySelectorAll('[data-pay]').forEach((box) => {
     box.innerHTML = `<div class="pc-h"><div><small>Марафон · старт в воскресенье</small><h3>билет на марафон Жёлтого</h3></div><div class="pc-pr">990 ₽<i>≈ 141 ₽ в день</i></div></div>
-      ${PERKS}${buy(false)}<p class="pc-note">В клубе уже 1 961 история результата — следующая может быть твоей.</p>`;
+      ${PERKS}${buy(false)}<p class="pc-note">В клубе уже 5 300 историй результата — следующая может быть твоей.</p>`;
   });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-buy]'); if (!b) return;
@@ -1605,13 +1608,16 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
 (function () {
   const D = JSON.parse(document.getElementById('data').textContent), R = D.marathonReviews || [];
   const box = document.getElementById('mr-stories'), card = document.getElementById('mr-card');
+  const nf = (v) => v >= 10000 ? (Math.round(v / 100) / 10).toString().replace('.', ',').replace(/,0$/, '') + ' тыс.' : Number(v).toLocaleString('ru-RU');
+  const dd = (x) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(x || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; };
+  const baLine = (b) => !b || !b.now ? '' : `<span class="mr-ba">${b.before ? `было <b>${e(nf(b.before))}</b>${b.said ? ' (со слов' + (b.start ? ', ' + dd(b.start) : '') + ')' : b.start ? ' (' + dd(b.start) + ')' : ''} → ` : ''}сейчас <b>${e(nf(b.now))}</b> подписчиков · ${e(dd(b.nowDate))}</span>`;
   if (!box || !R.length) return;
   const e = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   box.innerHTML = R.map((r, i) => `<button class="mr-st" role="tab" data-i="${i}"><i><img src="${e(r.photo)}" alt="" loading="lazy"></i><span>${e(r.name || '@' + r.h)}</span></button>`).join('');
   const show = (i) => {
     const r = R[i];
     box.querySelectorAll('.mr-st').forEach((b, j) => { b.classList.toggle('on', j === i); if (j === i) b.classList.add('seen'); });
-    card.innerHTML = `<img src="${e(r.photo)}" alt=""><div><b>${e(r.title)}</b><p>${e(r.t)}</p><small>${e(r.name)}${r.niche ? ' · ' + e(r.niche) : ''} · ${LINKS ? `<a href="https://www.instagram.com/${e(r.h)}/" target="_blank" rel="noopener">@${e(r.h)}</a>` : '@' + e(r.h)} · отзыв после марафона</small></div>`;
+    card.innerHTML = `<img src="${e(r.photo)}" alt=""><div><b>${e(r.title)}</b><p>${e(r.t)}</p>${baLine(r.ba)}<small>${e(r.name)}${r.niche ? ' · ' + e(r.niche) : ''} · ${LINKS ? `<a href="https://www.instagram.com/${e(r.h)}/" target="_blank" rel="noopener">@${e(r.h)}</a>` : '@' + e(r.h)} · отзыв после марафона${LINKS && r.post ? ` · <a href="https://www.instagram.com/p/${e(r.post)}/" target="_blank" rel="noopener">ролик в @marafon_zholty</a>` : ''}</small></div>`;
   };
   box.onclick = (ev) => { const b = ev.target.closest('.mr-st'); if (b) { show(+b.dataset.i); b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } };
   show(0);
