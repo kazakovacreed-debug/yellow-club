@@ -689,6 +689,17 @@ html.pick-open{overflow:hidden}
 .pp-nums small{display:block;margin-top:4px;font-size:11px;color:var(--mute)}
 .pp-arr{font:900 22px/1 var(--display);color:var(--purple)}
 .pp-mid{font-size:12px;color:var(--mute)}
+.pp-shots{display:grid;grid-template-columns:1fr;gap:8px}.pp-shots.two{grid-template-columns:1fr 1fr}
+.pp-shots>span{position:relative;display:block;border-radius:14px;overflow:hidden;background:#F2EEF1;aspect-ratio:16/9}
+.pp-shots img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.pp-shots>span+span img{object-fit:contain;background:#fff}
+.pp-shots i{position:absolute;left:8px;top:8px;font:800 10.5px/1 var(--text);font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.62);color:#fff;border-radius:99px;padding:5px 8px}
+.pp-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.pp-fig{margin:0}.pp-fig img{width:100%;border-radius:14px;display:block;border:1px solid #eee}
+.pp-fig figcaption{font-size:13px;margin-top:6px;color:var(--mute)}.pp-fig figcaption b{color:var(--ink)}
+.pp-fig-n{display:grid;place-content:center;text-align:center;aspect-ratio:1;border-radius:14px;background:linear-gradient(135deg,#F6F1F4,#FFF6CF);font:900 clamp(26px,6vw,40px)/1 var(--display);color:var(--red)}
+.pp-fig-n small{display:block;margin-top:6px;font:600 12px/1 var(--text);color:var(--mute)}
+@media(max-width:520px){.pp-pair{grid-template-columns:1fr}.pp-fig-n{aspect-ratio:2.4/1}}
 #passport-s .pp-sort .v-chip[aria-pressed="true"],#passport-s .pp-niche .v-chip[aria-pressed="true"]{background:var(--ink);color:var(--y)}
 
 /* «скрин» профиля вместо перехода в соцсеть */
@@ -1417,13 +1428,23 @@ const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
   $('#pp-niche').innerHTML = `<button class="v-chip" data-sph="" aria-pressed="true">Все ниши · ${L.length}</button>` + sphs.map(([k, n]) => `<button class="v-chip" data-sph="${esc(k)}" aria-pressed="false">${esc(lbl[k] || k)} · ${n}</button>`).join('');
   const nGrown = L.filter((r) => r.before < 1000 && r.cur >= 10000).length;
   $('#pp-lead').textContent = `${L.length} ${plural(L.length, 'участник', 'участника', 'участников')} клуба: сколько подписчиков было на старте и сколько сейчас. ${nGrown} из них начинали меньше чем с 1 000 — сейчас у каждого больше 10 000.`;
-  $('#pp-note').textContent = `«Было» — из анкет кейсов, которые капитаны собирали в чатах клуба; дата — начало обучения или день кейса. «Сейчас» — подписчики в соцсети на ${dRu(L.find((r) => r.nowDate)?.nowDate) || 'конец ноября 2026'}. Источник: архив чатов Айрата 2021–2026.`;
+  const nShots = L.filter((r) => r.beforeImg).length;
+  $('#pp-note').textContent = `«Было» — из анкет кейсов, которые капитаны собирали в чатах клуба, дата — начало обучения или день кейса${nShots ? `; у ${nShots} ${plural(nShots, 'участника', 'участников', 'участников')} «было» — скрин профиля из чата, его можно открыть` : ''}. «Сейчас» — подписчики в Instagram на конец ноября — 1 декабря 2026. Источник: архив чатов Айрата 2021–2026.`;
   const card = (r) => `<button class="pp" data-h="${esc(r.handle)}">
       <span class="pp-top"><span class="orb">${r.photo ? `<img src="${esc(r.photo)}" alt="" loading="lazy">` : esc((r.handle[0] || '?').toUpperCase())}</span>
         <span class="pp-who"><b>@${esc(r.handle)}</b><small>${esc((r.niche || lbl[r.sph] || '').split(/[,.;]/)[0].slice(0, 40))}</small></span><span class="pp-x">${esc(xFmt(r))}</span></span>
       <span class="pp-nums"><span class="pp-a"><i>было</i><b>${esc(fmt(r.before))}</b>${r.start ? `<small>${esc(dRu(r.start))}</small>` : ''}</span><span class="pp-arr">→</span><span class="pp-b"><i>${r.now ? 'сейчас' : 'стало'}</i><b>${esc(kfmt(r.cur))}</b><small>${esc(dRu(r.curDate))}</small></span></span>
       ${r.now && r.after && r.after !== r.now ? `<span class="pp-mid">в кейсе ${esc(dRu(r.afterDate))}: ${esc(fmt(r.after))}</span>` : ''}
+      ${r.beforeImg ? `<span class="pp-shots${r.afterImg ? ' two' : ''}"><span><img src="${esc(r.beforeImg)}" alt="Скрин профиля до, ${esc(dRu(r.start))}" loading="lazy"><i>до</i></span>${r.afterImg ? `<span><img src="${esc(r.afterImg)}" alt="Профиль сейчас" loading="lazy"><i>сейчас</i></span>` : ''}</span>` : ''}
     </button>`;
+  const openShots = (r) => {
+    const col = (src, t, n, d, k) => `<figure class="pp-fig">${src ? `<img src="${esc(src)}" alt="">` : `<div class="pp-fig-n">${esc(kfmt(n))}<small>подписчиков</small></div>`}<figcaption><b>${t}: ${esc(k ? kfmt(n) : fmt(n))}</b> · ${esc(dRu(d))}</figcaption></figure>`;
+    $('#dlg-body').innerHTML = `<h3 style="margin:0 0 4px">@${esc(r.handle)}</h3><p class="note" style="margin:0 0 14px">${esc((r.niche || '').split(/[,.;]/)[0])}</p>
+      <div class="pp-pair">${col(r.beforeImg, 'было', r.before, r.start)}${col(r.afterImg, 'сейчас', r.cur, r.curDate, 1)}</div>
+      <p class="note">«Было» — скрин профиля, который участник присылал в чат клуба${r.beforeSrc ? ` (${esc(r.beforeSrc)})` : ''}. «Сейчас» — страница профиля в Instagram на ${esc(dRu(r.curDate))}.</p>` +
+      (LINKS ? `<p><a class="btn" style="display:inline-block;text-decoration:none" href="https://www.instagram.com/${esc(r.handle)}/" target="_blank" rel="noopener">Открыть Instagram</a></p>` : '');
+    $('#dlg').showModal();
+  };
   const ppRender = () => {
     const list = L.filter((r) => !ppS.sph || r.sph === ppS.sph).sort((a, b) => ppS.sort === 'x' ? (b.x - a.x) || (b.cur - a.cur) : b.cur - a.cur);
     $('#pp-grid').innerHTML = list.slice(0, ppS.shown).map(card).join('');
@@ -1433,7 +1454,7 @@ const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
     const s = e.target.closest('[data-sort]'), n = e.target.closest('[data-sph]'), c = e.target.closest('.pp');
     if (s) { ppS.sort = s.dataset.sort; ppS.shown = 12; s.parentNode.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === s)); ppRender(); }
     if (n) { ppS.sph = n.dataset.sph; ppS.shown = 12; n.parentNode.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === n)); ppRender(); }
-    if (c) { const a = ACC.find((x) => x.handle.toLowerCase() === c.dataset.h); if (a) openAcc(a); }
+    if (c) { const r = L.find((x) => x.handle === c.dataset.h); if (r && r.beforeImg) return openShots(r); const a = ACC.find((x) => x.handle.toLowerCase() === c.dataset.h); if (a) openAcc(a); }
   });
   $('#pp-more').onclick = () => { ppS.shown += 12; ppRender(); };
   if (!L.length) $('#passport-s').hidden = true; else ppRender();
