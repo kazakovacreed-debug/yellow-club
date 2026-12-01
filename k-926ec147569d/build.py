@@ -97,7 +97,7 @@ def cut_variants(html, variant):
 
 
 def fill(html, datasets):
-    for bid in BLOCKS:
+    for bid in datasets:
         mark = TAG.format(id=bid) + MARK.format(id=bid) + "</script>"
         if html.count(mark) != 1:
             sys.exit(f"В шаблоне нет ровно одной метки {mark!r}")
@@ -110,6 +110,17 @@ def build_source():
     return fill(html, {b: load(b) for b in BLOCKS})
 
 
+PASSPORT = ROOT / "data" / "passport.json"   # паспорт кейсов «до → после» (tools/passport_from_base.py)
+
+
+def passport(public):
+    p = json.loads(PASSPORT.read_text(encoding="utf-8")) if PASSPORT.exists() else {"meta": {}, "items": []}
+    items = p["items"]
+    if public:  # внешняя: только публичные аккаунты, которые есть на сайте; без служебных полей
+        items = [{k: v for k, v in it.items() if k not in ("kind", "result")} for it in items if it.get("public")]
+    return {"meta": p["meta"], "items": items}
+
+
 def build_variant(cfg):
     html = cut_variants(SITE.read_text(encoding="utf-8"), cfg["variant"])
     d, rev, wall = load("data"), load("rev-data"), load("wall-data")
@@ -117,7 +128,7 @@ def build_variant(cfg):
         d, rev, wall = public_data(d, rev, wall)
     html = html.replace("{{cfg}}", minify({k: cfg[k] for k in ("variant", "links", "version", "botUtm")}))
     html = html.replace("{{title}}", cfg["title"]).replace("{{version}}", cfg["version"])
-    html = fill(html, {"data": d, "rev-data": rev, "wall-data": wall})
+    html = fill(html, {"data": d, "rev-data": rev, "wall-data": wall, "passport-data": passport(cfg.get("publicData"))})
     if "{{" in re.sub(r'<script id="[\w-]+" type="application/json">.*?</script>', "", html, flags=re.S):
         sys.exit(f"[{cfg['variant']}] остались незаполненные {{{{…}}}}")
     if cfg.get("publicData"):

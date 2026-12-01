@@ -669,6 +669,28 @@ h2{line-height:1.02;margin:14px 0 22px}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 html.pick-open{overflow:hidden}
 
+/* паспорт кейсов: было → стало */
+.pp-bar{display:grid;gap:10px;margin:22px 0 18px}
+.pp-sort,.pp-niche{display:flex;gap:8px;flex-wrap:wrap}
+.pp-niche{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}.pp-niche::-webkit-scrollbar{display:none}
+.pp-niche .v-chip{flex:none;font-size:12.5px;padding:8px 13px}
+.pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.pp{display:grid;gap:12px;text-align:left;padding:16px;border-radius:22px;background:var(--card);box-shadow:var(--sh);border:1px solid transparent;cursor:pointer;font:inherit;color:var(--ink);transition:transform .25s,border-color .25s;animation:vIn .5s cubic-bezier(.2,.7,.2,1) both}
+.pp:hover{transform:translateY(-3px);border-color:var(--y)}
+.pp-top{display:flex;align-items:center;gap:10px;min-width:0}
+.pp .orb{width:46px;height:46px;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--y)}
+.pp-who{flex:1;min-width:0}.pp-who b{display:block;font:800 14px/1.2 var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-who small{display:block;font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-x{flex:none;font:900 15px/1 var(--display);color:#fff;background:var(--grad);border-radius:99px;padding:7px 10px}
+.pp-nums{display:grid;grid-template-columns:1fr auto 1.25fr;align-items:center;gap:8px;background:linear-gradient(90deg,#F6F1F4,#FFF6CF);border-radius:16px;padding:12px 14px}
+.pp-nums i{display:block;font:700 10.5px/1 var(--text);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pp-nums b{display:block;margin-top:5px;font:900 clamp(20px,2.2vw,26px)/1 var(--display);font-variant-numeric:tabular-nums}
+.pp-a b{color:var(--mute)}.pp-b b{color:var(--red)}
+.pp-nums small{display:block;margin-top:4px;font-size:11px;color:var(--mute)}
+.pp-arr{font:900 22px/1 var(--display);color:var(--purple)}
+.pp-mid{font-size:12px;color:var(--mute)}
+#passport-s .pp-sort .v-chip[aria-pressed="true"],#passport-s .pp-niche .v-chip[aria-pressed="true"]{background:var(--ink);color:var(--y)}
+
 /* «скрин» профиля вместо перехода в соцсеть */
 .igshot{border-radius:18px;border:1px solid #dbdbdb;background:#fff;padding:16px 16px 14px;font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#000;margin-top:4px;user-select:none}
 .igshot .t{display:flex;gap:18px;align-items:center}
@@ -760,6 +782,20 @@ html.pick-open{overflow:hidden}
   <ol class="mil" id="mil"></ol>
   <div class="more"><button class="btn" id="more-mil">Показать всех</button></div>
   <div class="join-cta rv"><p>Каждый из них начинал с первого ролика. Хочешь свой миллионник?</p><a class="btn btn-join" href="#join-s" data-join="3-миллионники">Хочу свой миллионник</a></div>
+</div></section>
+
+<section id="passport-s" class="sec-next"><div class="wrap">
+  <div class="eyebrow rv">Паспорт кейсов · до → после</div>
+  <h2 class="rv">было → <em>стало</em></h2>
+  <p class="lead rv" id="pp-lead"></p>
+  <div class="pp-bar">
+    <div class="pp-sort" role="group" aria-label="Сортировка"><button class="v-chip" data-sort="now" aria-pressed="true">Больше всего подписчиков</button><button class="v-chip" data-sort="x" aria-pressed="false">Самый большой рост</button></div>
+    <div class="pp-niche" id="pp-niche"></div>
+  </div>
+  <div class="pp-grid" id="pp-grid"></div>
+  <div class="more"><button class="btn" id="pp-more">Показать ещё</button></div>
+  <p class="note" id="pp-note"></p>
+  <div class="join-cta rv"><p>Каждый из них начинал с первого ролика. Твой паспорт — следующий</p><a class="btn btn-join" href="#join-s" data-join="8-паспорт">Хочу так же</a></div>
 </div></section>
 
 <!--@if internal-->
@@ -864,7 +900,7 @@ html.pick-open{overflow:hidden}
 </div></section>
 
 <nav class="m-nav" id="m-nav" aria-label="Разделы">
-  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#how-s">Отзывы</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a><a class="buy" href="#join-s" data-join="меню">990 ₽</a>
+  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><a href="#how-s">Отзывы</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a><a class="buy" href="#join-s" data-join="меню">990 ₽</a>
 </nav>
 <div class="m-bar" id="m-bar"><span>Марафон Жёлтого · <b>990 ₽</b></span><a class="btn btn-join" href="#join-s" data-join="липкая-кнопка">Хочу →</a></div>
 <div class="rv-view" id="rv-view" hidden><div class="rv-top"><img id="rv-ava" alt=""><b id="rv-name"></b><button type="button" id="rv-x" aria-label="Закрыть">×</button></div><div class="rv-dots" id="rv-dots"></div><div class="rv-strip" id="rv-strip"></div><button type="button" class="rv-nav p" id="rv-p" aria-label="Назад">‹</button><button type="button" class="rv-nav n" id="rv-n" aria-label="Дальше">›</button><!--@if internal--><a class="btn rv-go" id="rv-go" target="_blank" rel="noopener">Смотреть в Instagram</a><!--@endif--></div>
@@ -916,6 +952,7 @@ html.pick-open{overflow:hidden}
 <!--@endif-->
 
 <script id="data" type="application/json">{{json:data}}</script>
+<script id="passport-data" type="application/json">{{json:passport-data}}</script>
 <script>
 document.documentElement.classList.add('js');
 const D = JSON.parse(document.getElementById('data').textContent);
@@ -1365,6 +1402,41 @@ const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
   $('#mil').addEventListener('click', (e) => { const q = e.target.closest('.mq'); if (q) q.classList.toggle('open'); });
   $('#more-mil').onclick = () => { milAll = true; draw(); };
   draw();
+}
+
+/* ---------- Паспорт кейсов: было → стало ---------- */
+{
+  const P = JSON.parse(document.getElementById('passport-data').textContent);
+  const L = P.items.map((r) => ({ ...r, cur: r.now || r.after, curDate: r.now ? r.nowDate : r.afterDate }))
+    .map((r) => ({ ...r, x: r.before > 0 ? r.cur / r.before : Infinity }));
+  const dRu = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; };
+  const xFmt = (r) => r.before === 0 ? 'с нуля' : r.x >= 10 ? '×' + fmt(Math.round(r.x)) : '×' + r.x.toFixed(1).replace('.', ',');
+  const ppS = { sort: 'now', sph: '', shown: 12 };
+  const lbl = Object.fromEntries(S.bySphere.map(([k, l]) => [k, l]));
+  const sphs = [...new Set(L.map((r) => r.sph).filter(Boolean))].map((k) => [k, L.filter((r) => r.sph === k).length]).sort((a, b) => b[1] - a[1]);
+  $('#pp-niche').innerHTML = `<button class="v-chip" data-sph="" aria-pressed="true">Все ниши · ${L.length}</button>` + sphs.map(([k, n]) => `<button class="v-chip" data-sph="${esc(k)}" aria-pressed="false">${esc(lbl[k] || k)} · ${n}</button>`).join('');
+  const nGrown = L.filter((r) => r.before < 1000 && r.cur >= 10000).length;
+  $('#pp-lead').textContent = `${L.length} ${plural(L.length, 'участник', 'участника', 'участников')} клуба: сколько подписчиков было на старте и сколько сейчас. ${nGrown} из них начинали меньше чем с 1 000 — сейчас у каждого больше 10 000.`;
+  $('#pp-note').textContent = `«Было» — из анкет кейсов, которые капитаны собирали в чатах клуба; дата — начало обучения или день кейса. «Сейчас» — подписчики в соцсети на ${dRu(L.find((r) => r.nowDate)?.nowDate) || 'конец ноября 2026'}. Источник: архив чатов Айрата 2021–2026.`;
+  const card = (r) => `<button class="pp" data-h="${esc(r.handle)}">
+      <span class="pp-top"><span class="orb">${r.photo ? `<img src="${esc(r.photo)}" alt="" loading="lazy">` : esc((r.handle[0] || '?').toUpperCase())}</span>
+        <span class="pp-who"><b>@${esc(r.handle)}</b><small>${esc((r.niche || lbl[r.sph] || '').split(/[,.;]/)[0].slice(0, 40))}</small></span><span class="pp-x">${esc(xFmt(r))}</span></span>
+      <span class="pp-nums"><span class="pp-a"><i>было</i><b>${esc(fmt(r.before))}</b>${r.start ? `<small>${esc(dRu(r.start))}</small>` : ''}</span><span class="pp-arr">→</span><span class="pp-b"><i>${r.now ? 'сейчас' : 'стало'}</i><b>${esc(kfmt(r.cur))}</b><small>${esc(dRu(r.curDate))}</small></span></span>
+      ${r.now && r.after && r.after !== r.now ? `<span class="pp-mid">в кейсе ${esc(dRu(r.afterDate))}: ${esc(fmt(r.after))}</span>` : ''}
+    </button>`;
+  const ppRender = () => {
+    const list = L.filter((r) => !ppS.sph || r.sph === ppS.sph).sort((a, b) => ppS.sort === 'x' ? (b.x - a.x) || (b.cur - a.cur) : b.cur - a.cur);
+    $('#pp-grid').innerHTML = list.slice(0, ppS.shown).map(card).join('');
+    $('#pp-more').hidden = list.length <= ppS.shown; $('#pp-more').textContent = `Показать ещё ${Math.min(12, list.length - ppS.shown)}`;
+  };
+  $('#passport-s').addEventListener('click', (e) => {
+    const s = e.target.closest('[data-sort]'), n = e.target.closest('[data-sph]'), c = e.target.closest('.pp');
+    if (s) { ppS.sort = s.dataset.sort; ppS.shown = 12; s.parentNode.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === s)); ppRender(); }
+    if (n) { ppS.sph = n.dataset.sph; ppS.shown = 12; n.parentNode.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === n)); ppRender(); }
+    if (c) { const a = ACC.find((x) => x.handle.toLowerCase() === c.dataset.h); if (a) openAcc(a); }
+  });
+  $('#pp-more').onclick = () => { ppS.shown += 12; ppRender(); };
+  if (!L.length) $('#passport-s').hidden = true; else ppRender();
 }
 
 /* ---------- Бегущая лента лиц (внутренняя версия) ---------- */
