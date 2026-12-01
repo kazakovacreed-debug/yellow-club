@@ -676,6 +676,8 @@ html.pick-open{overflow:hidden}
 .pp-sort,.pp-niche{display:flex;gap:8px;flex-wrap:wrap}
 .pp-niche{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}.pp-niche::-webkit-scrollbar{display:none}
 .pp-niche .v-chip{flex:none;font-size:12.5px;padding:8px 13px}
+.pp-search{display:flex}.pp-search input{flex:1 1 280px}
+.pp-sub{margin-top:-6px}.pp-sub .v-chip{font-size:12px;padding:7px 12px;background:#fff}
 .pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .pp{display:grid;gap:12px;text-align:left;padding:16px;border-radius:22px;background:var(--card);box-shadow:var(--sh);border:1px solid transparent;cursor:pointer;font:inherit;color:var(--ink);transition:transform .25s,border-color .25s;animation:vIn .5s cubic-bezier(.2,.7,.2,1) both}
 .pp:hover{transform:translateY(-3px);border-color:var(--y)}
@@ -802,8 +804,10 @@ html.pick-open{overflow:hidden}
   <h2 class="rv">было → <em>стало</em></h2>
   <p class="lead rv" id="pp-lead"></p>
   <div class="pp-bar">
+    <div class="pp-search"><input type="search" id="pp-q" placeholder="Поиск: ник, ниша, имя" aria-label="Поиск по паспорту кейсов"></div>
     <div class="pp-sort" role="group" aria-label="Сортировка"><button class="v-chip" data-sort="now" aria-pressed="true">Больше всего подписчиков</button><button class="v-chip" data-sort="x" aria-pressed="false">Самый большой рост</button></div>
     <div class="pp-niche" id="pp-niche"></div>
+    <div class="pp-niche pp-sub" id="pp-sub" hidden></div>
   </div>
   <div class="pp-grid" id="pp-grid"></div>
   <div class="more"><button class="btn" id="pp-more">Показать ещё</button></div>
@@ -845,6 +849,7 @@ html.pick-open{overflow:hidden}
   <div class="filters">
     <div class="row"><input type="search" id="q" placeholder="Поиск: ник, ниша, имя" aria-label="Поиск по аккаунтам"></div>
     <div class="row" id="active"></div>
+    <p class="note" id="q-pp" hidden></p>
   </div>
   <div class="tiers" id="tiers"></div>
   <p class="note" id="tiers-note"></p>
@@ -1425,7 +1430,7 @@ const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
     .map((r) => ({ ...r, x: r.before > 0 ? r.cur / r.before : Infinity }));
   const dRu = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; };
   const xFmt = (r) => r.before === 0 ? 'с нуля' : r.x >= 10 ? '×' + fmt(Math.round(r.x)) : '×' + r.x.toFixed(1).replace('.', ',');
-  const ppS = { sort: 'now', sph: '', shown: 12 };
+  const ppS = { sort: 'now', sph: '', sub: '', q: '', shown: 12 };
   const lbl = Object.fromEntries(S.bySphere.map(([k, l]) => [k, l]));
   const sphs = [...new Set(L.map((r) => r.sph).filter(Boolean))].map((k) => [k, L.filter((r) => r.sph === k).length]).sort((a, b) => b[1] - a[1]);
   $('#pp-niche').innerHTML = `<button class="v-chip" data-sph="" aria-pressed="true">Все ниши · ${L.length}</button>` + sphs.map(([k, n]) => `<button class="v-chip" data-sph="${esc(k)}" aria-pressed="false">${esc(lbl[k] || k)} · ${n}</button>`).join('');
@@ -1448,18 +1453,35 @@ const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
       (LINKS ? `<p><a class="btn" style="display:inline-block;text-decoration:none" href="https://www.instagram.com/${esc(r.handle)}/" target="_blank" rel="noopener">Открыть Instagram</a></p>` : '');
     $('#dlg').showModal();
   };
+  L.forEach((r) => { r.hay = [r.handle, r.name, r.niche, r.sub, lbl[r.sph]].filter(Boolean).join(' ').toLowerCase(); });
+  const subChips = () => {
+    const box = $('#pp-sub'); if (!ppS.sph) { box.hidden = true; box.innerHTML = ''; return; }
+    const subs = [...new Set(L.filter((r) => r.sph === ppS.sph).map((r) => r.sub).filter(Boolean))].map((k) => [k, L.filter((r) => r.sph === ppS.sph && r.sub === k).length]).sort((a, b) => b[1] - a[1]);
+    box.hidden = subs.length < 2;
+    box.innerHTML = `<button class="v-chip" data-psub="" aria-pressed="${!ppS.sub}">Все · ${L.filter((r) => r.sph === ppS.sph).length}</button>` + subs.map(([k, n]) => `<button class="v-chip" data-psub="${esc(k)}" aria-pressed="${ppS.sub === k}">${esc(k)} · ${n}</button>`).join('');
+  };
   const ppRender = () => {
-    const list = L.filter((r) => !ppS.sph || r.sph === ppS.sph).sort((a, b) => ppS.sort === 'x' ? (b.x - a.x) || (b.cur - a.cur) : b.cur - a.cur);
-    $('#pp-grid').innerHTML = list.slice(0, ppS.shown).map(card).join('');
+    const q = ppS.q;
+    const list = L.filter((r) => (!ppS.sph || r.sph === ppS.sph) && (!ppS.sub || r.sub === ppS.sub) && (!q || r.hay.includes(q))).sort((a, b) => ppS.sort === 'x' ? (b.x - a.x) || (b.cur - a.cur) : b.cur - a.cur);
+    $('#pp-grid').innerHTML = list.slice(0, ppS.shown).map(card).join('') || `<p class="note">Ничего не нашлось${q ? ` по запросу «${esc(q)}»` : ''}</p>`;
     $('#pp-more').hidden = list.length <= ppS.shown; $('#pp-more').textContent = `Показать ещё ${Math.min(12, list.length - ppS.shown)}`;
   };
   $('#passport-s').addEventListener('click', (e) => {
     const s = e.target.closest('[data-sort]'), n = e.target.closest('[data-sph]'), c = e.target.closest('.pp');
     if (s) { ppS.sort = s.dataset.sort; ppS.shown = 12; s.parentNode.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === s)); ppRender(); }
-    if (n) { ppS.sph = n.dataset.sph; ppS.shown = 12; n.parentNode.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === n)); ppRender(); }
+    const ps = e.target.closest('[data-psub]');
+    if (n) { ppS.sph = n.dataset.sph; ppS.sub = ''; ppS.shown = 12; n.parentNode.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === n)); subChips(); ppRender(); }
+    if (ps) { ppS.sub = ps.dataset.psub; ppS.shown = 12; subChips(); ppRender(); }
     if (c) { const r = L.find((x) => x.handle === c.dataset.h); if (r && r.beforeImg) return openShots(r); const a = ACC.find((x) => x.handle.toLowerCase() === c.dataset.h); if (a) openAcc(a); }
   });
   $('#pp-more').onclick = () => { ppS.shown += 12; ppRender(); };
+  const setQ = (v) => { ppS.q = v.trim().toLowerCase(); ppS.shown = 12; ppRender(); };
+  $('#pp-q').addEventListener('input', (e) => setQ(e.target.value));
+  $('#q').addEventListener('input', (e) => { // общий поиск сайта ищет и по паспорту «до → после»
+    $('#pp-q').value = e.target.value; setQ(e.target.value);
+    const n = ppS.q ? L.filter((r) => r.hay.includes(ppS.q)).length : 0, h = $('#q-pp');
+    h.hidden = !ppS.q; h.innerHTML = ppS.q ? (n ? `В «До → после» найдено ${n} ${plural(n, 'кейс', 'кейса', 'кейсов')} — <a href="#passport-s">показать</a>` : 'В «До → после» по этому запросу ничего нет') : '';
+  });
   if (!L.length) $('#passport-s').hidden = true; else ppRender();
 }
 
