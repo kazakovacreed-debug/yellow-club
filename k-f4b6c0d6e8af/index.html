@@ -294,6 +294,7 @@ section[id]{scroll-margin-top:64px}
  .ring.r1 .sat{width:12%;margin:-6% 0 0 -6%}
  .ring.r2 .sat{width:11.5%;margin:-5.75% 0 0 -5.75%}
  .sat .lb{font-size:8px}.sat .lb b{display:none}
+ .ring.r2 .sat .lb{display:none}
 }
 </style>
 </head>
@@ -383,8 +384,8 @@ C.sort((a,b)=>{const g=c=>c.now!=null&&c.was!=null?c.now-c.was:-1e9;const d=g(b)
 const GC={};
 const OUT=[
  {name:'Алёна',sh:'Алёна',n:2,note:'передала'},
- {name:'Полина (бывшая №6)',sh:'№6',n:6,note:'→ №32'},
- {name:'без капитана',sh:'№21',n:21,note:'нет кап.'}
+ {name:'Полина (бывшая №6)',sh:'Полина',n:6,note:'→ №32'},
+ {name:'без капитана',sh:'пусто',n:21,note:'нет кап.'}
 ];
 const SW=[
  ['09.11','Группа перешла от Насти Медниковой к Ольге'],
