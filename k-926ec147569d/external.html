@@ -617,6 +617,25 @@ h2{line-height:1.02;margin:14px 0 22px}
 .paycard .pc-note{margin:10px 2px 0;font-size:12px;line-height:1.4;color:var(--mute)}
 @media (max-width:699px){.paycard{max-width:none;padding:20px 16px 16px}.paycard .pk-btn{font-size:15px;min-height:58px}.paycard .pc-h small{letter-spacing:.1em}}
 
+/* одна продающая кнопка */
+.buy-btn{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:20px 22px;border:0;border-radius:18px;cursor:pointer;
+  background:linear-gradient(100deg,#FFE680,#FFD21F 40%,#FFB000);color:var(--ink);font:900 clamp(16px,1.7vw,19px)/1.15 var(--display);text-transform:uppercase;letter-spacing:-.01em;text-align:left;
+  box-shadow:0 14px 34px -12px rgba(255,170,0,.95),inset 0 -3px 0 rgba(150,80,0,.25);animation:buyPulse 2.2s ease-in-out infinite}
+.buy-btn b{flex:none;font:900 clamp(18px,2vw,22px)/1 var(--display);background:var(--ink);color:var(--y);border-radius:12px;padding:10px 12px;white-space:nowrap}
+.buy-btn::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:buyShine 3.2s ease-in-out infinite}
+.buy-btn:hover{transform:translateY(-2px)}
+.buy-btn[hidden],.pk-ch[hidden]{display:none}
+@keyframes buyPulse{50%{box-shadow:0 18px 44px -10px rgba(255,170,0,1),inset 0 -3px 0 rgba(150,80,0,.25)}}
+@keyframes buyShine{0%,60%{left:-40%}100%{left:130%}}
+.pk-ch .pk{margin-top:14px}
+.pk-ch .pk-title{display:block;font-size:20px;margin-bottom:4px}
+.perks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+.perks li{position:relative;padding-left:28px;font:600 14px/1.35 var(--text);color:var(--ink)}
+.perks li::before{content:"✓";position:absolute;left:0;top:-1px;width:20px;height:20px;border-radius:50%;background:var(--y);display:grid;place-items:center;font:900 12px/1 var(--text)}
+.paycard .pc-pr i{display:block;margin-top:4px;font:700 12px/1 var(--text);font-style:normal;color:var(--mute);text-align:right}
+.join-box .buy-btn{margin-top:20px}
+@media (max-width:699px){.buy-btn{padding:18px 16px}.buy-btn b{padding:9px 10px}}
+
 /* «скрин» профиля вместо перехода в соцсеть */
 .igshot{border-radius:18px;border:1px solid #dbdbdb;background:#fff;padding:16px 16px 14px;font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#000;margin-top:4px;user-select:none}
 .igshot .t{display:flex;gap:18px;align-items:center}
@@ -1361,11 +1380,20 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
       <a class="pk-btn pk-tg" href="${BOT_LINK}?ch=tg&${BOT_UTM}" data-platform="tg" data-goal="pay_tg"><span class="pk-ic">${IC_TG}</span><span>${pay ? 'Оплатить в Telegram' : 'В Telegram'}</span></a>
       <a class="pk-btn pk-max" href="${BOT_LINK}?ch=max&${BOT_UTM}" data-platform="max" data-goal="pay_max"><span class="pk-ic">${IC_MAX}</span><span>${pay ? 'Оплатить в MAX' : 'В MAX'}</span></a>
     </div>`;
-  const STEPS = '<ol class="pay-steps"><li>Оплати марафон за 990 ₽</li><li>Бот сразу даст чат потока</li><li>7 дней — и ты в Жёлтом клубе</li></ol>';
-  document.querySelectorAll('[data-jf]').forEach((box) => { box.innerHTML = (LINKS ? '' : STEPS) + pk(!LINKS); });
+  // Внешняя версия: одна продающая кнопка «Купить билет», выбор мессенджера — шагом после нажатия (бот выдаёт доступ в TG или MAX)
+  const buy = (open) => `<button type="button" class="buy-btn" data-buy${open ? ' hidden' : ''}><span>Купить билет на марафон</span><b>990 ₽ →</b></button>
+    <div class="pk-ch"${open ? '' : ' hidden'}>${pk(false).replace('Где вам удобнее?', 'Куда прислать билет?').replace('Выберите мессенджер, чтобы перейти в&nbsp;бот обучения', 'Выбери мессенджер — там бот примет оплату и сразу выдаст доступ').replace('<span>В Telegram</span>', '<span>Telegram</span>').replace('<span>В MAX</span>', '<span>MAX</span>')}</div>`;
+  const PERKS = '<ul class="perks"><li>7 дней уроков с Айратом — от идеи до готового ролика</li><li>Айра — ИИ-помощник: идеи и сценарии под твою нишу</li><li>Капитан и команда разбирают твои ролики каждый день</li><li>Финал — и вход в Жёлтый клуб</li></ul>';
+  const STEPS = '<ol class="pay-steps"><li>Покупаешь билет за 990 ₽</li><li>Бот сразу даёт чат потока</li><li>Через 7 дней — ты в Жёлтом клубе</li></ol>';
+  document.querySelectorAll('[data-jf]').forEach((box) => { box.innerHTML = LINKS ? pk(false) : STEPS + buy(box.closest('dialog')); });
   document.querySelectorAll('[data-pay]').forEach((box) => {
-    box.innerHTML = `<div class="pc-h"><div><small>Марафон · старт в воскресенье</small><h3>начни свой блог с&nbsp;Жёлтым</h3></div><div class="pc-pr">990 ₽</div></div>
-      ${STEPS}${pk(true)}<p class="pc-note">Оплата проходит в боте @Airat_help_bot — после оплаты он сразу выдаёт чат потока. Уроки, Айра, капитан и команда.</p>`;
+    box.innerHTML = `<div class="pc-h"><div><small>Марафон · старт в воскресенье</small><h3>билет на марафон Жёлтого</h3></div><div class="pc-pr">990 ₽<i>≈ 141 ₽ в день</i></div></div>
+      ${PERKS}${buy(false)}<p class="pc-note">В клубе уже 1 961 история результата — следующая может быть твоей. Оплата и доступ — в боте @Airat_help_bot.</p>`;
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-buy]'); if (!b) return;
+    goal('buy_click', { where: b.closest('[data-pay],[data-jf]')?.dataset.pay || b.closest('[data-jf]')?.dataset.jf });
+    b.hidden = true; const ch = b.nextElementSibling; ch.hidden = false; ch.querySelector('.pk-btn')?.focus();
   });
   document.querySelectorAll('[data-jf],[data-pay]').forEach((box) => {
     const where = box.dataset.jf || box.dataset.pay;
