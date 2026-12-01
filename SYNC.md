@@ -10,8 +10,8 @@
 
 | Сайт | Файл в `k-926ec147569d/` | Из чего собирается | Где живёт |
 |---|---|---|---|
-| Исходник v1.0 (заморожен) | `index.html` | `src/template.html` | Pages + view.airat-reels.ru/yellow-stories-2911 (сейчас в сторис) |
-| Внешняя, продающая (шапка профиля Айрата) | `external.html` | `src/site.html` + `config/external.json` | view.airat-reels.ru — новая страница (id впишем ниже) |
+| Исходник v1.0 (заморожен) | `index.html` | `src/template.html` | только Pages (на view заменён внешней 01.12.2026) |
+| Внешняя, продающая (шапка профиля Айрата, сторис) | `external.html` | `src/site.html` + `config/external.json` | **view.airat-reels.ru/yellow-stories-2911** (с 01.12.2026) + запасная копия на Pages |
 | Внутренняя, для клубчан | `club-90ad70d13c.html` | `src/site.html` + `config/internal.json` | только Pages, по секретной ссылке |
 
 Внешняя: первый экран — сфера лиц + Айрат + миссия + оплата, соцсети вместо «только Instagram»,
@@ -42,12 +42,11 @@
 ## Как обновить (1 минута)
 
 1. Закоммитить и запушить изменения сюда, дождаться публикации GitHub Pages (~1 мин).
-2. Войти в analytics.airat-reels.com, открыть любую страницу админки и выполнить в консоли:
+2. Войти в analytics.airat-reels.com (в том же браузере, где выполняется скрипт), открыть любую страницу админки и выполнить в консоли:
 
 ```js
-// yellow-stories-2911 (исходник v1.0): ID = 'f4f4ab6a-546b-48c5-87cc-83b64cb58e4c', FILE = 'index.html'
-// внешняя версия 2.0: ID = '<id новой страницы>', FILE = 'external.html'
-const ID = 'f4f4ab6a-546b-48c5-87cc-83b64cb58e4c', FILE = 'index.html';
+// yellow-stories-2911 = внешняя версия (с 01.12.2026). Откатить на v1.0: FILE = 'index.html'
+const ID = 'f4f4ab6a-546b-48c5-87cc-83b64cb58e4c', FILE = 'external.html';
 const BASE = 'https://kazakovacreed-debug.github.io/yellow-club/k-926ec147569d/';
 let t = await (await fetch(BASE + FILE + '?x=' + Date.now())).text();
 t = t.replace(/(["'(])(photos\/|fonts\/|logo-yellow-club\.png)/g, (m, q, p) => q + BASE + p)
