@@ -272,9 +272,12 @@ section[id]{scroll-margin-top:64px}
  .crit{grid-template-columns:1fr 1fr;gap:8px}.crit div{padding:12px;border-radius:16px}.crit b{font-size:12.5px}.crit span{font-size:12px}
  .hero{min-height:auto}.hero .wrap{padding-top:40px;padding-bottom:70px;gap:26px}
  .hero h1{font-size:44px}.hero p.lead{font-size:16px}
- .orbit{width:min(290px,74vw)}
+ .orbit{width:min(290px,80vw)}
  .sat{width:17%;margin:-8.5% 0 0 -8.5%}
  .sat .lb{font-size:9.5px}.sat .lb b{font-size:10.5px}
+ /* на телефоне орбита неподвижна: при вращении подписи внутреннего кольца наезжали на капитанов */
+ .ring,.ring.r2,.sat .rot,.ring.r2 .sat .rot{animation:none}
+ .ring.r2 .sat{width:12.5%;margin:-6.25% 0 0 -6.25%}
  .core-label{font-size:10px;padding:5px 10px}
  .stats{grid-template-columns:1fr 1fr;gap:10px;margin-top:-40px}.stat{padding:16px 14px;border-radius:18px}.stat .l{font-size:12.5px}
  h2{font-size:28px}
@@ -389,9 +392,11 @@ const crit=c=>{
  return {grow,gp,g1,g2,ansP,capP,g3,a7,g4,sp,g5,gc,g6};
 };
 // орбита
-const ring=(el,list)=>list.forEach((c,i)=>{const a=i/list.length*Math.PI*2-Math.PI/2,s=document.createElement('a'); s.className='sat'+(c.out?' out':''); s.href=c.out?'#swaps':'#c'+c.n; s.style.left=(50+50*Math.cos(a))+'%'; s.style.top=(50+50*Math.sin(a))+'%';
+// внутреннее кольцо ставим в промежутки внешнего, слева и справа чуть выше центра (на телефоне орбита не вращается)
+const gapA=n=>{const st=Math.PI*2/n;let b=0;for(let k=0;k<n;k++){const m=-Math.PI/2+st*k+st/2;if(Math.sin(m)<0&&(Math.sin(b)>=0||Math.abs(Math.sin(m))<Math.abs(Math.sin(b))))b=m;}return Math.cos(b)<0?Math.PI-b:b;};
+const ring=(el,list,ang)=>list.forEach((c,i)=>{const a=ang?ang(i):i/list.length*Math.PI*2-Math.PI/2,s=document.createElement('a'); s.className='sat'+(c.out?' out':''); s.href=c.out?'#swaps':'#c'+c.n; s.style.left=(50+50*Math.cos(a))+'%'; s.style.top=(50+50*Math.sin(a))+'%';
  s.innerHTML=`<span class="rot"><span class="dot ${c.out?'x':c.st}"></span><span class="ph">${av(c,1)}</span><span class="lb">№${c.n} ${c.sh}<b>${c.out?c.note:c.now!=null?k(c.now):'—'}</b></span></span>`; el.appendChild(s);});
-ring($('#ring1'),C); ring($('#ring2'),OUT.map(o=>({...o,out:1})));
+ring($('#ring1'),C); {const g=gapA(C.length),o=OUT.map(o=>({...o,out:1}));ring($('#ring2'),o,o.length===2?(i=>i?Math.PI-g:g):null);}
 // цифры
 const pass=C.filter(c=>c.verdict[0]==='g').length;
 const nov=C.reduce((a,c)=>[a[0]+c.stay[0],a[1]+c.stay[1]],[0,0]);
