@@ -202,7 +202,7 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:13px;text-align:center}
 .core .av{font-size:clamp(28px,5vw,48px);border-radius:50%;border:5px solid #2a0a3a;animation:spin 8s linear infinite reverse}
 .sat.out .ph{opacity:.45;border-style:dashed}
 .sat .dot{position:absolute;right:-2px;top:-2px;width:22%;height:22%;border-radius:50%;border:2px solid #fff;z-index:2}
-.g{background:#2e9d5b}.o{background:var(--amber)}.r{background:var(--red)}.x{background:#9a93a3}
+.g{background:#2e9d5b}.o{background:var(--amber)}.r{background:#9b6bc4}.x{background:#9a93a3}
 .crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:22px}
 .crit div{background:#fff;border-radius:20px;padding:16px;box-shadow:var(--sh)}
 .crit b{display:block;font:800 14px var(--display);margin-bottom:6px}
@@ -227,6 +227,7 @@ td small{display:block;color:var(--mute);font-size:11.5px;margin-top:3px}
 .v-o{background:rgba(247,147,30,.12)}.v-o b{color:#b8650c}
 .v-r{background:rgba(229,72,90,.1)}.v-r b{color:var(--red)}
 .v-x{background:rgba(20,10,51,.05)}.v-x b{color:var(--mute)}
+.v-f{background:rgba(123,42,158,.07)}.v-f b{color:#7B2A9E}
 .bar{height:8px;border-radius:9px;background:#f1e9e4;overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;width:0;background:var(--grad);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .swap{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
@@ -262,7 +263,7 @@ section[id]{scroll-margin-top:64px}
 .chips6{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
 .chips6 span{border-radius:12px;padding:8px 6px;font-size:11.5px;line-height:1.25;color:#fff;text-align:center}
 .chips6 span b{display:block;font:800 14px var(--display);color:#fff}
-.chips6 .g{background:#2e9d5b}.chips6 .o{background:#e08a1a}.chips6 .r{background:#d9415a}.chips6 .x{background:#a59bb0}
+.chips6 .g{background:#2e9d5b}.chips6 .o{background:#e08a1a}.chips6 .r{background:#9b6bc4}.chips6 .x{background:#a59bb0}
 .mrow .vd{margin-top:10px;font:800 13px var(--display)}
 .legend6{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
 .legend6 i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
@@ -314,14 +315,14 @@ section[id]{scroll-margin-top:64px}
   <div class="eyebrow rv" style="color:var(--purple)">Как оцениваем</div>
   <h2 class="rv">6 понятных <em>критериев</em></h2>
   <div class="crit rv">
-    <div><b>1. Рост блога</b><span>Подписчики «до команды» → сейчас. Зачёт: +3 000 или +35%.</span></div>
-    <div><b>2. Свой контент</b><span>Свои ролики капитана в чате команды за ноябрь. Зачёт: от 30 (≈1 в день).</span></div>
+    <div><b>1. Рост блога</b><span>Подписчики «до команды» → сейчас. Ориентир: +3 000 или +35%.</span></div>
+    <div><b>2. Свой контент</b><span>Свои ролики капитана в чате команды за ноябрь. Ориентир: от 30 (≈1 в день).</span></div>
     <div><b>3. Обратная связь</b><span>Сколько роликов участников получили ответ и сколько ответила сама капитан.</span></div>
     <div><b>4. Живой чат</b><span>Сколько людей писали в чат за последние 7 дней. Хорошо: от 40% команды.</span></div>
     <div><b>5. Кейсы и удержание</b><span>От 2 кейсов участников + сколько не слились в ноябре (цель 51%).</span></div>
-    <div><b>6. Материалы клуба</b><span>Пройдено уроков в модулях 0–7 GetCourse (всего 99). Зачёт: от 50%.</span></div>
+    <div><b>6. Материалы клуба</b><span>Пройдено уроков в модулях 0–7 GetCourse (всего 99). Ориентир: от 50%.</span></div>
   </div>
-  <p class="note rv">Зелёный — критерий выполнен, оранжевый — близко, красный — не выполнен, серый — нет данных. Уроки GetCourse — по админке на 01.12.</p>
+  <p class="note rv">Зелёный — критерий выполнен, оранжевый — близко, фиолетовый — точка роста, серый — нет данных. Уроки GetCourse — по админке на 01.12.</p>
   <div class="tw rv"><table id="tbl"></table></div>
   <div class="mob" id="mob"></div>
 </div></section>
@@ -348,28 +349,28 @@ section[id]{scroll-margin-top:64px}
 
 <script>
 const C=[
- {n:28,name:'Гульнара Галиуллина',sh:'Гульнара',tg:'gulnara_volosi',ig:'gulnara_volosi',niche:'парикмахер-колорист',was:9792,wasNote:'06.10 (сама в чате)',now:17000,nowNote:'17K',kr:57,own:49,vids:279,ans:275,capAns:202,members:34,a7:13,aNov:22,cases:['Мария (брейдер): $600 с одного рилса — оформлен по шаблону','Участница: YouTube с нуля до 50','Свой клип ВК — 1 млн просмотров'],casesN:2,stay:[1,6],st:'g',verdict:['g','Проходит','Лучший личный рост (+74%). Слабое место — удержание: в ноябре остался 1 из 6.']},
- {n:34,name:'Марина Галицкая',sh:'Марина',tg:'galitskayamarina',ig:'mvg199_art',niche:'флористика и декор',was:3700,wasNote:'середина октября (сама в чате)',now:9434,nowNote:'9 434',kr:67,own:81,vids:488,ans:456,capAns:338,members:35,a7:23,aNov:29,cases:['Анна (SMM): доход 30 → 90–100 тыс ₽','Оксана Астахова (цветы): 380 → 496 подписчиков, 2 продажи','Еженедельные «итоги недели» в команде'],casesN:2,stay:[3,8],st:'g',verdict:['g','Проходит','+5,7K (+155%), больше всех своих роликов и самый живой чат (66% писали за неделю).']},
- {n:30,name:'Наталья Мурашова',sh:'Наталья',tg:'murashova_ns',ig:'murashova_ns',niche:'как снимать себя / контент',was:12000,wasNote:'~12 тыс (сама в чате)',now:15000,nowNote:'15K',kr:35,own:55,vids:195,ans:185,capAns:172,members:47,a7:12,aNov:22,cases:['Дмитрий Гуреев: «2 блога полетели с одного ролика»','Участник: 171 → 2 100 подписчиков за день'],casesN:2,stay:[3,4],st:'g',verdict:['g','Проходит','+3K. Команду взяла 28.10 вместо Дмитрия. Сама отвечает на 88% роликов. Кристина рекомендует её сразу на следующий уровень.']},
- {n:27,name:'Светлана Усович',sh:'Светлана',tg:'SvetlanaUsovich',ig:'svetlanausovich_soap',niche:'мыловар',was:12000,wasNote:'~12K (кейс клуба)',now:31000,nowNote:'31K',kr:10,own:67,vids:412,ans:394,capAns:345,members:38,a7:16,aNov:21,cases:['Лариса Киса: 156 → 289 (+85%), рилс 14,6K','Вадим Уколов: рилс 45,8K','Елена Днепровская: новый блог 0 → 124'],casesN:3,stay:[3,6],st:'g',verdict:['g','Проходит','Сильнейший рост блога и лучший отчёт по команде (1 085 роликов). Ответила на 84% роликов сама. Мало выкладывает на ОС к Кристине (10).']},
- {n:33,name:'Люси (Людмила Шугай)',sh:'Люси',tg:'Lyudmila_Shugai',ig:'lucy.shugai',niche:'спокойствие и энергия',was:14,wasNote:'11.10 (сама в чате)',now:726,nowNote:'726',kr:22,own:44,vids:600,ans:513,capAns:84,members:60,a7:25,aNov:35,cases:['Оформленных кейсов нет','Участница: идея «мама футболиста» для SMM'],casesN:0,stay:[9,26],st:'o',verdict:['o','Есть вопросы','Блог ×50 (с 14 до 726), чат большой и живой, но сама отвечает только на 14% роликов — отвечают участники. Кейсов нет, удержание 35%.']},
- {n:24,name:'Елена Соколова',sh:'Елена',tg:'WowSokolovaElena',ig:'wow.sokolova.elena',niche:'подбор туров',was:1200,wasNote:'«1 200 примерно» (05.11)',now:1380,nowNote:'1 380',kr:16,own:1,vids:116,ans:110,capAns:101,members:44,a7:14,aNov:27,cases:['Оформленных кейсов нет','Сама: «10 публикаций, +8 подписчиков» за неделю'],casesN:0,stay:[4,8],st:'r',verdict:['r','Не дотягивает','Команду ведёт хорошо: отвечает сама на 87% роликов. Но свой блог почти не растёт (+15%), в чат команды своих роликов почти не выкладывает (1 за ноябрь, у Кристины — 16).']},
- {n:25,name:'Майя Березовская',sh:'Майя',tg:'maya_pchyolka',ig:null,niche:'косметика своими руками',was:421,wasNote:'06.11 (сама в чате)',now:1007,nowNote:'1 007 (25.11, со слов)',kr:7,own:12,vids:354,ans:296,capAns:193,members:33,a7:15,aNov:26,cases:['Участница Светлана: рилс «разгоняется»','«Самая трудолюбивая участница» — без цифр'],casesN:1,stay:[9,13],st:'x',verdict:['x','Уходит','25.11: Крым, нет света — выходит из капитанства, остаётся участником. Команда живая, удержание 69% — нужна замена.']},
- {n:26,name:'Анжелика Гайнитдинова',sh:'Анжелика',tg:'merenga_ufaa',ig:'merenga_ufaa',niche:'кондитер',was:20000,wasNote:'20K на 15.11 (сама в чате)',now:23000,nowNote:'23K',kr:0,own:15,vids:299,ans:293,capAns:208,members:39,a7:18,aNov:29,cases:['Наталия Петровская: итоги месяца +289 в Instagram','Григорий: новый аккаунт за 30 дней'],casesN:1,stay:[6,7],st:'o',verdict:['o','Новый капитан','Взяла №26 ~22.11 вместо Киры. Сама отвечает на 70% роликов. Говорит: «команда глухая, 10 неактивных» — просит новичков.']},
- {n:31,name:'Aline Karagodina',sh:'Aline',tg:'AlineRock',ig:'alina_i_esenia',niche:'мама и дочка, лайфстайл',was:238,wasNote:'06.11 (сама в чате)',now:860,nowNote:'860',kr:1,own:23,vids:167,ans:165,capAns:23,members:44,a7:11,aNov:25,cases:['Елена: рилс 53K просмотров','Евгения: «афигенные результаты» (13.11)','Сама: рилс из пробного принёс как 100 видео до него'],casesN:2,stay:[5,13],st:'r',verdict:['r','Под вопросом','Блог растёт: 238 → 860 (+261%). Но отзыв Кристины 24.11: структура роликов непоследовательно, тяжело принимает ОС. Сама ответила только на 14% роликов, за неделю писали 25% команды.']}
+ {n:28,name:'Гульнара Галиуллина',sh:'Гульнара',tg:'gulnara_volosi',ig:'gulnara_volosi',niche:'парикмахер-колорист',was:9792,wasNote:'06.10 (сама в чате)',now:17000,nowNote:'17K',kr:57,own:49,vids:279,ans:275,capAns:202,members:34,a7:13,aNov:22,cases:['Мария (брейдер): $600 с одного рилса — оформлен по шаблону','Участница: YouTube с нуля до 50','Свой клип ВК — 1 млн просмотров'],casesN:2,stay:[1,6],st:'g',good:'Лучший личный рост: 9,8K → 17K (+74%). 49 своих роликов, на 99% роликов команды есть ответ, 81 урок из 99.',focus:'Удержание команды (в ноябре остались 1 из 6) и живость чата (38%, ориентир 40%).',fs:'удержание и живой чат'},
+ {n:34,name:'Марина Галицкая',sh:'Марина',tg:'galitskayamarina',ig:'mvg199_art',niche:'флористика и декор',was:3700,wasNote:'середина октября (сама в чате)',now:9434,nowNote:'9 434',kr:67,own:81,vids:488,ans:456,capAns:338,members:35,a7:23,aNov:29,cases:['Анна (SMM): доход 30 → 90–100 тыс ₽','Оксана Астахова (цветы): 380 → 496 подписчиков, 2 продажи','Еженедельные «итоги недели» в команде'],casesN:2,stay:[3,8],st:'g',good:'+5,7K (+155%), больше всех своих роликов (81) и самый живой чат — 66% команды писали за неделю.',focus:'Удержание (38%, ориентир 51%) и новые кейсы участников.',fs:'удержание и кейсы'},
+ {n:30,name:'Наталья Мурашова',sh:'Наталья',tg:'murashova_ns',ig:'murashova_ns',niche:'как снимать себя / контент',was:12000,wasNote:'~12 тыс (сама в чате)',now:15000,nowNote:'15K',kr:35,own:55,vids:195,ans:185,capAns:172,members:47,a7:12,aNov:22,cases:['Дмитрий Гуреев: «2 блога полетели с одного ролика»','Участник: 171 → 2 100 подписчиков за день'],casesN:2,stay:[3,4],st:'g',good:'+3K. Команду взяла 28.10 вместо Дмитрия и уже сама отвечает на 88% роликов, удержание 75%. Кристина рекомендует её сразу на следующий уровень.',focus:'Оживить чат (писали 26%, ориентир 40%) и пройти уроки клуба (28 из 99).',fs:'живой чат и уроки'},
+ {n:27,name:'Светлана Усович',sh:'Светлана',tg:'SvetlanaUsovich',ig:'svetlanausovich_soap',niche:'мыловар',was:12000,wasNote:'~12K (кейс клуба)',now:31000,nowNote:'31K',kr:10,own:67,vids:412,ans:394,capAns:345,members:38,a7:16,aNov:21,cases:['Лариса Киса: 156 → 289 (+85%), рилс 14,6K','Вадим Уколов: рилс 45,8K','Елена Днепровская: новый блог 0 → 124'],casesN:3,stay:[3,6],st:'g',good:'Сильнейший рост блога (+158%) и лучший отчёт по команде — 1 085 роликов. Сама ответила на 84% роликов, 67 своих роликов в чате.',focus:'Удержание (сейчас 50%, ориентир 51%) и уроки клуба (34 из 99). Чаще приносить свои ролики на ОС к Кристине.',fs:'удержание и уроки клуба'},
+ {n:33,name:'Люси (Людмила Шугай)',sh:'Люси',tg:'Lyudmila_Shugai',ig:'lucy.shugai',niche:'спокойствие и энергия',was:14,wasNote:'11.10 (сама в чате)',now:726,nowNote:'726',kr:22,own:44,vids:600,ans:513,capAns:84,members:60,a7:25,aNov:35,cases:['Оформленных кейсов нет','Участница: идея «мама футболиста» для SMM'],casesN:0,stay:[9,26],st:'o',good:'Блог вырос с 14 до 726 подписчиков, 44 своих ролика, чат большой и живой (42%).',focus:'Самой отвечать на ролики участников (сейчас 14%), собрать первые кейсы и пройти уроки клуба (19 из 99).',fs:'свои ответы на ролики и кейсы'},
+ {n:24,name:'Елена Соколова',sh:'Елена',tg:'WowSokolovaElena',ig:'wow.sokolova.elena',niche:'подбор туров',was:1200,wasNote:'«1 200 примерно» (05.11)',now:1380,nowNote:'1 380',kr:16,own:1,vids:116,ans:110,capAns:101,members:44,a7:14,aNov:27,cases:['Оформленных кейсов нет','Сама: «10 публикаций, +8 подписчиков» за неделю'],casesN:0,stay:[4,8],st:'r',good:'Команду ведёт внимательно: сама отвечает на 87% роликов, на 95% роликов команды есть ответ.',focus:'Свой блог (+15%, ориентир +35%) и свои ролики в чате команды — хотя бы по одному в день. Собрать первые кейсы.',fs:'свой блог и свои ролики'},
+ {n:25,name:'Майя Березовская',sh:'Майя',tg:'maya_pchyolka',ig:null,niche:'косметика своими руками',was:421,wasNote:'06.11 (сама в чате)',now:1007,nowNote:'1 007 (25.11, со слов)',kr:7,own:12,vids:354,ans:296,capAns:193,members:33,a7:15,aNov:26,cases:['Участница Светлана: рилс «разгоняется»','«Самая трудолюбивая участница» — без цифр'],casesN:1,stay:[9,13],st:'x',good:'Блог вырос на 139%, команда живая: удержание 69%, за неделю писали 45%.',focus:'По личным обстоятельствам передаёт капитанство и остаётся участником. Найти команде нового капитана.',fs:'передача команды'},
+ {n:26,name:'Анжелика Гайнитдинова',sh:'Анжелика',tg:'merenga_ufaa',ig:'merenga_ufaa',niche:'кондитер',was:20000,wasNote:'20K на 15.11 (сама в чате)',now:23000,nowNote:'23K',kr:0,own:15,vids:299,ans:293,capAns:208,members:39,a7:18,aNov:29,cases:['Наталия Петровская: итоги месяца +289 в Instagram','Григорий: новый аккаунт за 30 дней'],casesN:1,stay:[6,7],st:'o',good:'Взяла №26 около 22.11 вместо Киры и быстро включилась: сама отвечает на 70% роликов, чат живой (46%), 87 уроков из 99, удержание 86%.',focus:'Больше своих роликов в чате (15, ориентир 30) и ещё один кейс. Подключить в команду новых участников.',fs:'свои ролики и кейсы'},
+ {n:31,name:'Aline Karagodina',sh:'Aline',tg:'AlineRock',ig:'alina_i_esenia',niche:'мама и дочка, лайфстайл',was:238,wasNote:'06.11 (сама в чате)',now:860,nowNote:'860',kr:1,own:23,vids:167,ans:165,capAns:23,members:44,a7:11,aNov:25,cases:['Елена: рилс 53K просмотров','Евгения: «афигенные результаты» (13.11)','Сама: рилс из пробного принёс как 100 видео до него'],casesN:2,stay:[5,13],st:'r',good:'Блог растёт: 238 → 860 (+261%). 2 кейса участников, ответ есть на 99% роликов.',focus:'Выстроить структуру роликов по рекомендациям Кристины, самой чаще отвечать на ролики (сейчас 14%), оживить чат (25%) и пройти уроки клуба (22 из 99).',fs:'структура роликов и свои ответы'}
 ];
 C.sort((a,b)=>((b.now==null?-1e9:b.now-b.was)-(a.now==null?-1e9:a.now-a.was)));
 const GC={26:[87,'0, 1, 2, 4, 5, 6'],24:[27,'0, 1, 2'],25:[26,'0, 1, 2'],27:[34,'0, 1, 2'],28:[81,'0–5'],30:[28,'0, 2'],31:[22,'0, 1'],33:[19,'0, 1'],34:[59,'5 (остальные начаты)']};
 const OUT=[
- {name:'Анастасия Зверева',sh:'Настя',n:29,note:'снята'},
- {name:'Алёна',sh:'Алёна',n:32,note:'ушла'}
+ {name:'Анастасия Зверева',sh:'Настя',n:29,note:'замена'},
+ {name:'Алёна',sh:'Алёна',n:32,note:'замена'}
 ];
 const SW=[
  ['№26','Кира → Анжелика'],
- ['№29','Анастасия Зверева снята'],
+ ['№29','Анастасия Зверева передала команду'],
  ['№30','Дмитрий → Наталья Мурашова'],
- ['№32','Алёна ушла, команда передана другому наставнику'],
- ['№25','Майя уходит — нужна замена']
+ ['№32','Команда Алёны передана другому наставнику'],
+ ['№25','Майя передаёт команду — ищем нового капитана']
 ];
 
 const $=s=>document.querySelector(s);
@@ -398,12 +399,12 @@ const ring=(el,list,ang)=>list.forEach((c,i)=>{const a=ang?ang(i):i/list.length*
  s.innerHTML=`<span class="rot"><span class="dot ${c.out?'x':c.st}"></span><span class="ph">${av(c,1)}</span><span class="lb">№${c.n} ${c.sh}<b>${c.out?c.note:c.now!=null?k(c.now):'—'}</b></span></span>`; el.appendChild(s);});
 ring($('#ring1'),C); {const g=gapA(C.length),o=OUT.map(o=>({...o,out:1}));ring($('#ring2'),o,o.length===2?(i=>i?Math.PI-g:g):null);}
 // цифры
-const pass=C.filter(c=>c.verdict[0]==='g').length;
+const cases=C.reduce((s,c)=>s+(c.casesN||0),0);
 const nov=C.reduce((a,c)=>[a[0]+c.stay[0],a[1]+c.stay[1]],[0,0]);
-const S=[[C.length,'капитанов сейчас у Кристины'],[pass,'проходят аттестацию уверенно'],[5,'команд с заменой'],[C.reduce((s,c)=>s+(c.vids||0),0),'роликов участников в чатах за ноябрь'],[Math.round(nov[0]/nov[1]*100),'% не слились в ноябре (цель 51%)']];
+const S=[[C.length,'капитанов сейчас у Кристины'],[cases,'кейсов участников в командах'],[5,'команд с заменой'],[C.reduce((s,c)=>s+(c.vids||0),0),'роликов участников в чатах за ноябрь'],[Math.round(nov[0]/nov[1]*100),'% не слились в ноябре (цель 51%)']];
 $('#stats').innerHTML=S.map(([n,l])=>`<div class="stat rv"><div class="n" data-to="${n}">0</div><div class="l">${l}</div></div>`).join('');
 // таблица
-$('#tbl').innerHTML=`<tr><th>Капитан</th><th>1. Рост блога</th><th>2. Свои ролики, ноябрь</th><th>3. Ответы на ролики</th><th>4. Живой чат, 7 дней</th><th>5. Кейсы · удержание</th><th>6. Уроки GetCourse</th><th>Итог</th></tr>`+C.map(c=>{const r=crit(c);return `<tr>
+$('#tbl').innerHTML=`<tr><th>Капитан</th><th>1. Рост блога</th><th>2. Свои ролики, ноябрь</th><th>3. Ответы на ролики</th><th>4. Живой чат, 7 дней</th><th>5. Кейсы · удержание</th><th>6. Уроки GetCourse</th><th>Упор до аттестации</th></tr>`+C.map(c=>{const r=crit(c);return `<tr>
 <td><div class="who2">№${c.n} ${c.name}<small>${c.niche}</small></div></td>
 <td>${pill(r.g1,r.grow==null?'?':(r.grow>0?'+':'')+k(r.grow))}<small>было ${k(c.was)} → сейчас ${c.nowNote}${r.gp!=null?' · '+(r.gp>0?'+':'')+r.gp+'%':''}</small></td>
 <td>${pill(r.g2,c.own??'?')}<small>${c.own==null?'чат команды недоступен; ':''}на ОС у Кристины: ${c.kr}</small></td>
@@ -411,26 +412,26 @@ $('#tbl').innerHTML=`<tr><th>Капитан</th><th>1. Рост блога</th><
 <td>${pill(r.g4,r.a7==null?'?':r.a7+'%')}<small>${c.a7==null?`по её словам 7–8 из ${c.members}`:`${c.a7} из ${c.members}; за ноябрь ${c.aNov}`}</small></td>
 <td>${pill(r.g5,c.casesN+' · '+r.sp+'%')}<small>кейсов ${c.casesN}; остались ${c.stay[0]} из ${c.stay[1]}</small></td>
 <td>${pill(r.g6,r.gc?r.gc[0]+'/99':'?')}<small>${r.gc?'модули пройдены: '+r.gc[1]:'почты Анжелики нет'}</small></td>
-<td><span class="sum" style="color:${{g:'#1f7a45',o:'#b8650c',r:'var(--red)',x:'var(--mute)'}[c.verdict[0]]}">${c.verdict[1]}</span></td></tr>`}).join('');
+<td><span class="sum" style="color:#7B2A9E;font-size:13px">${c.fs}</span></td></tr>`}).join('');
 // мобильная сводка
-const VC={g:'#1f7a45',o:'#b8650c',r:'var(--red)',x:'var(--mute)'};
-$('#mob').innerHTML=`<div class="legend6"><span><i style="background:#2e9d5b"></i>выполнено</span><span><i style="background:#e08a1a"></i>близко</span><span><i style="background:#d9415a"></i>нет</span><span><i style="background:#a59bb0"></i>нет данных</span></div>`+C.map(c=>{const r=crit(c);const ch=[[r.g1,r.gp==null?'—':(r.gp>0?'+':'')+r.gp+'%','рост блога'],[r.g2,c.own??'—','своих роликов'],[r.g3,r.ansP==null?'—':r.ansP+'%','ролики с ответом'],[r.g4,r.a7==null?'—':r.a7+'%','живой чат'],[r.g5,c.casesN+' · '+r.sp+'%','кейсы · остались'],[r.g6,r.gc?r.gc[0]+'/99':'—','уроков']];
+const VC={g:'#1f7a45',o:'#b8650c',r:'#7B2A9E',x:'var(--mute)'};
+$('#mob').innerHTML=`<div class="legend6"><span><i style="background:#2e9d5b"></i>выполнено</span><span><i style="background:#e08a1a"></i>близко</span><span><i style="background:#9b6bc4"></i>точка роста</span><span><i style="background:#a59bb0"></i>нет данных</span></div>`+C.map(c=>{const r=crit(c);const ch=[[r.g1,r.gp==null?'—':(r.gp>0?'+':'')+r.gp+'%','рост блога'],[r.g2,c.own??'—','своих роликов'],[r.g3,r.ansP==null?'—':r.ansP+'%','ролики с ответом'],[r.g4,r.a7==null?'—':r.a7+'%','живой чат'],[r.g5,c.casesN+' · '+r.sp+'%','кейсы · остались'],[r.g6,r.gc?r.gc[0]+'/99':'—','уроков']];
 return `<a class="mrow" href="#c${c.n}"><div class="top"><span class="ph">${av(c)}</span><span><b>№${c.n} ${c.sh}</b><small>${c.niche}</small></span><span class="gr" style="color:${VC[r.g1]}">${r.grow==null?'—':(r.grow>0?'+':'')+k(r.grow)}<small>подписчиков</small></span></div>
 <div class="chips6">${ch.map(([g,v,l])=>`<span class="${g}"><b>${v}</b>${l}</span>`).join('')}</div>
-<div class="vd" style="color:${VC[c.verdict[0]]}">${c.verdict[1]} →</div></a>`}).join('');
+<div class="vd" style="color:#7B2A9E">Упор: ${c.fs} →</div></a>`}).join('');
 // карточки
 $('#cards').innerHTML=C.map(c=>{const r=crit(c);const bar=(v)=>`<div class="bar"><i data-w="${Math.min(100,v||0)}"></i></div>`;return `<article class="mc rv" id="c${c.n}">
 <div class="hd"><span class="ava2">${av(c)}</span><div><h3>№${c.n} · ${c.name}</h3><div class="links"><a class="tg" href="https://t.me/${c.tg}" target="_blank" rel="noopener">TG @${c.tg}</a>${c.ig?`<a href="https://www.instagram.com/${c.ig}/" target="_blank" rel="noopener">IG @${c.ig}</a>`:''}</div></div></div>
-<div class="kpis"><div class="kpi"><b>${k(c.was)}</b><span>подписчиков до команды<br>${c.wasNote}</span></div><div class="kpi ${c.now==null?'na':''}"><b>${c.now==null?'—':k(c.now)}</b><span>сейчас в Instagram (01.12)</span></div><div class="kpi ${r.grow==null?'na':''}"><b style="color:${r.g1==='g'?'#2e9d5b':r.g1==='r'?'var(--red)':'inherit'}">${r.gp==null?'—':(r.gp>0?'+':'')+r.gp+'%'}</b><span>рост блога</span></div></div>
+<div class="kpis"><div class="kpi"><b>${k(c.was)}</b><span>подписчиков до команды<br>${c.wasNote}</span></div><div class="kpi ${c.now==null?'na':''}"><b>${c.now==null?'—':k(c.now)}</b><span>сейчас в Instagram (01.12)</span></div><div class="kpi ${r.grow==null?'na':''}"><b style="color:${r.g1==='g'?'#2e9d5b':r.g1==='r'?'#7B2A9E':'inherit'}">${r.gp==null?'—':(r.gp>0?'+':'')+r.gp+'%'}</b><span>рост блога</span></div></div>
 <div class="kpis"><div class="kpi ${c.own==null?'na':''}"><b>${c.own??'—'}</b><span>своих роликов в команде за ноябрь</span></div><div class="kpi"><b>${c.members}</b><span>в чате команды</span></div><div class="kpi"><b>${c.stay[0]}/${c.stay[1]}</b><span>не слились в ноябре</span></div></div>
-<div class="kpis" style="grid-template-columns:1fr"><div class="kpi ${r.gc?'':'na'}"><b style="color:${{g:'#2e9d5b',o:'#b8650c',r:'var(--red)',x:'#c9c2cf'}[r.g6]}">${r.gc?r.gc[0]+' из 99 уроков':'—'}</b><span>${r.gc?'GetCourse, модули 0–7 · полностью пройдены: '+r.gc[1]:'почта Анжелики не найдена в чате'}</span></div></div>
+<div class="kpis" style="grid-template-columns:1fr"><div class="kpi ${r.gc?'':'na'}"><b style="color:${{g:'#2e9d5b',o:'#b8650c',r:'#7B2A9E',x:'#c9c2cf'}[r.g6]}">${r.gc?r.gc[0]+' из 99 уроков':'—'}</b><span>${r.gc?'GetCourse, модули 0–7 · полностью пройдены: '+r.gc[1]:'почта Анжелики не найдена в чате'}</span></div></div>
 ${c.vids!=null?`<div style="font-size:12.5px;color:var(--ink2);margin-top:10px">Ролики участников с ответом: <b>${r.ansP}%</b>${bar(r.ansP)}</div><div style="font-size:12.5px;color:var(--ink2);margin-top:8px">Из них ответила сама капитан: <b>${r.capP}%</b>${bar(r.capP)}</div><div style="font-size:12.5px;color:var(--ink2);margin-top:8px">Писали в чат за 7 дней: <b>${r.a7}%</b>${bar(r.a7)}</div>`:''}
 <ul class="tl">${c.cases.map(t=>`<li>${t}</li>`).join('')}</ul>
-<div class="verdict v-${c.verdict[0]}"><b>${c.verdict[1]}</b>${c.verdict[2]}</div></article>`}).join('');
+<div class="verdict v-f"><b>Что получается</b>${c.good}<b style="margin-top:10px">На что сделать упор до аттестации</b>${c.focus}</div></article>`}).join('');
 // замены
 $('#swaps').innerHTML=SW.map(([n,w])=>`<li><time>${n}</time><div><b>${w}</b></div></li>`).join('');
 // кристина
-const KR=[['purple','💬 Активность','1 406 сообщений в чате капитанов за 2 месяца: 320 кружков, 251 голосовое. Пишет каждую неделю.'],['green','📅 Ритм','Каждый четверг 16:00 — обязательный созвон. Перед ним — отчёт: люди, активные, молчуны, свои рилсы, прирост, продажи.'],['orange','🧰 Инструменты','Шаблон кейса, ветки «Кейсы», «Участники на разбор», «Почты». Подаёт людей на разборы. 5–6.11 собрала «было» по подписчикам.'],['red','⚖️ Требовательность','Публично отмечает тех, кто пропустил созвон без предупреждения. «Не ведёшь блог — не проходишь аттестацию».']];
+const KR=[['purple','💬 Активность','1 406 сообщений в чате капитанов за 2 месяца: 320 кружков, 251 голосовое. Пишет каждую неделю.'],['green','📅 Ритм','Каждый четверг 16:00 — обязательный созвон. Перед ним — отчёт: люди, активные, кто давно не писал, свои рилсы, прирост, продажи.'],['orange','🧰 Инструменты','Шаблон кейса, ветки «Кейсы», «Участники на разбор», «Почты». Подаёт людей на разборы. 5–6.11 собрала «было» по подписчикам.'],['red','⚖️ Держит планку','Просит предупреждать, если не получается быть на созвоне. Напоминает, что свой блог — основа аттестации.']];
 $('#kr').innerHTML=KR.map(([c,h,t])=>`<div class="wcard ${c} rv"><h4>${h}</h4><p>${t}</p></div>`).join('');
 
 // анимации
