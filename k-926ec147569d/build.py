@@ -175,7 +175,16 @@ def build_variant(cfg):
     for k, v in subs_total().items():
         html = html.replace("{{subs.%s}}" % k, v)
     html = html.replace("{{title}}", cfg["title"]).replace("{{version}}", cfg["version"])
-    html = fill(html, {"data": d, "rev-data": rev, "wall-data": wall, "passport-data": passport(cfg.get("publicData"))})
+    # скорость: отзывы марафона — отдельным тегом ниже основных блоков; разборы и уроки на сайтах не показываются;
+    # стена благодарностей во внешней версии не выводится
+    d = dict(d)
+    mr = d.pop("marathonReviews", [])
+    d.pop("razbory", None)
+    d.pop("gifts", None)
+    if cfg["variant"] == "external":
+        wall = []
+    html = fill(html, {"data": d, "rev-data": rev, "wall-data": wall, "mr-data": mr,
+                       "passport-data": passport(cfg.get("publicData"))})
     if "{{" in re.sub(r'<script id="[\w-]+" type="application/json">.*?</script>', "", html, flags=re.S):
         sys.exit(f"[{cfg['variant']}] остались незаполненные {{{{…}}}}")
     if cfg.get("publicData"):

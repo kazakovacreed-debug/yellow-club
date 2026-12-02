@@ -988,7 +988,6 @@ html.pick-open{overflow:hidden}
 <!--@endif-->
 
 <script id="data" type="application/json">{{json:data}}</script>
-<script id="passport-data" type="application/json">{{json:passport-data}}</script>
 <script>
 document.documentElement.classList.add('js');
 const D = JSON.parse(document.getElementById('data').textContent);
@@ -1489,6 +1488,25 @@ const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
   draw();
 }
 
+/* ---------- Появление, счётчики, курсор ---------- */
+const countUp = (el) => { const to = +el.dataset.count; if (reduce) { el.textContent = fmt(to); return; }
+  const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / 1600); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+document.querySelectorAll('.hero [data-count]').forEach(countUp);
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return;
+  e.target.classList.remove('pre'); e.target.querySelectorAll('[data-count]').forEach(countUp);
+  e.target.querySelectorAll('[data-w]').forEach((i) => (i.style.width = i.dataset.w + '%')); io.unobserve(e.target); }), { threshold: 0.15 });
+document.querySelectorAll('.rv').forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) el.classList.add('pre'); else { el.querySelectorAll('[data-count]').forEach(countUp); el.querySelectorAll('[data-w]').forEach((i) => (i.style.width = i.dataset.w + '%')); } io.observe(el); });
+if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
+  const c1 = $('.cur'), c2 = $('.cur2'); let x = 0, y = 0, x2 = 0, y2 = 0;
+  addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; c1.style.transform = `translate(${x - 4}px,${y - 4}px)`; });
+  (function f() { x2 += (x - x2) * 0.18; y2 += (y - y2) * 0.18; c2.style.transform = `translate(${x2 - c2.offsetWidth / 2}px,${y2 - c2.offsetHeight / 2}px)`; requestAnimationFrame(f); })();
+  document.addEventListener('pointerover', (e) => c2.classList.toggle('big', !!e.target.closest('button,a,.case')));
+}
+</script>
+
+<!-- «до → после» грузится после основных блоков, чтобы миссия, миллионники и кейсы появлялись сразу -->
+<script id="passport-data" type="application/json">{{json:passport-data}}</script>
+<script>
 /* ---------- Паспорт кейсов: было → стало ---------- */
 {
   const P = JSON.parse(document.getElementById('passport-data').textContent);
@@ -1566,21 +1584,6 @@ if ($('#faces-run')) {
 }
 
 $('#updated').textContent = 'обновлено ' + D.generated;
-
-/* ---------- Появление, счётчики, курсор ---------- */
-const countUp = (el) => { const to = +el.dataset.count; if (reduce) { el.textContent = fmt(to); return; }
-  const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / 1600); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
-document.querySelectorAll('.hero [data-count]').forEach(countUp);
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return;
-  e.target.classList.remove('pre'); e.target.querySelectorAll('[data-count]').forEach(countUp);
-  e.target.querySelectorAll('[data-w]').forEach((i) => (i.style.width = i.dataset.w + '%')); io.unobserve(e.target); }), { threshold: 0.15 });
-document.querySelectorAll('.rv').forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) el.classList.add('pre'); else { el.querySelectorAll('[data-count]').forEach(countUp); el.querySelectorAll('[data-w]').forEach((i) => (i.style.width = i.dataset.w + '%')); } io.observe(el); });
-if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
-  const c1 = $('.cur'), c2 = $('.cur2'); let x = 0, y = 0, x2 = 0, y2 = 0;
-  addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; c1.style.transform = `translate(${x - 4}px,${y - 4}px)`; });
-  (function f() { x2 += (x - x2) * 0.18; y2 += (y - y2) * 0.18; c2.style.transform = `translate(${x2 - c2.offsetWidth / 2}px,${y2 - c2.offsetHeight / 2}px)`; requestAnimationFrame(f); })();
-  document.addEventListener('pointerover', (e) => c2.classList.toggle('big', !!e.target.closest('button,a,.case')));
-}
 </script>
 
 <script id="rev-data" type="application/json">{{json:rev-data}}</script>
@@ -1700,10 +1703,11 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
 </script>
 <!--@endif-->
 
+<script id="mr-data" type="application/json">{{json:mr-data}}</script>
 <script>
 /* отзывы с марафона: кружки как сторис */
 (function () {
-  const D = JSON.parse(document.getElementById('data').textContent), R = D.marathonReviews || [];
+  let R = []; try { R = JSON.parse(document.getElementById('mr-data').textContent); } catch (_) {}
   const box = document.getElementById('mr-stories'), card = document.getElementById('mr-card');
   const nf = (v) => v >= 10000 ? (Math.round(v / 100) / 10).toString().replace('.', ',').replace(/,0$/, '') + ' тыс.' : Number(v).toLocaleString('ru-RU');
   const dd = (x) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(x || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; };
