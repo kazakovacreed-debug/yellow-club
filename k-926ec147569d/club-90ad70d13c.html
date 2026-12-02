@@ -208,9 +208,10 @@ input[type=search]{flex:1 1 280px;min-width:0;font:inherit;color:var(--ink);back
 .btn:hover{transform:translateY(-2px);box-shadow:var(--glow)}
 
 /* Три графы по подписчикам */
-.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
-@media (max-width:1200px){.tiers{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:900px){.tiers{grid-template-columns:1fr}}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.tier.t0{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.tier.t0>.tier-h,.tier.t0>.more,.tier.t0>.note{grid-column:1/-1}
+@media (max-width:900px){.tiers,.tier.t0{grid-template-columns:1fr}}
 .tier{background:rgba(255,255,255,.55);border-radius:28px;padding:14px;display:grid;gap:10px;min-width:0}
 .tier-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 8px 4px}
 .tier-h b{font:900 clamp(18px,2vw,24px)/1.1 var(--display);text-transform:lowercase}
@@ -1290,9 +1291,9 @@ function folInfo(a) {
   if (a.followersEst && a.followersEst >= t) return { n: a.followersEst, src: 'est' };
   return t ? { n: t, src: 'text' } : null;
 }
-const TIERS = [['t0', 'до 3 000', 0, 3e3], ['t1', '3 000 – 10 000', 3e3, 1e4], ['t2', '10 000 – 100 000', 1e4, 1e5], ['t3', '100 000 – 1 млн', 1e5, Infinity]];
+const TIERS = [['t1', '3 000 – 10 000', 3e3, 1e4], ['t2', '10 000 – 100 000', 1e4, 1e5], ['t3', '100 000 – 1 млн', 1e5, Infinity], ['t0', 'до 3 000 · растут', 0, 3e3]];
 const MOB = matchMedia('(max-width:699px)').matches;
-const TIER0 = 10; const shown = { t0: TIER0, t1: TIER0, t2: TIER0, t3: TIER0 }; const clicks = { t0: 0, t1: 0, t2: 0, t3: 0 }; const stepOf = (k) => (clicks[k] % 2 ? 5 : 3);
+const TIER0 = 10; const startOf = (k) => (k === 't0' ? 12 : TIER0); const shown = { t0: 12, t1: TIER0, t2: TIER0, t3: TIER0 }; const clicks = { t0: 0, t1: 0, t2: 0, t3: 0 }; const stepOf = (k) => (k === 't0' ? 6 : clicks[k] % 2 ? 5 : 3);
 // на странице только люди с фотографией
 const ACC = D.accounts.filter((a) => a.photo).map((a) => ({ ...a, fi: folInfo(a), cs: casesByIg[a.handle] || [] }));
 function setFilter(f, v) { st[f] = v; render(true); }
@@ -1312,7 +1313,7 @@ function acard(a, i, r) {
 }
 let accCur = [];
 function render(reset) {
-  if (reset) Object.keys(shown).forEach((k) => { shown[k] = TIER0; clicks[k] = 0; });
+  if (reset) Object.keys(shown).forEach((k) => { shown[k] = startOf(k); clicks[k] = 0; });
   accCur = accList();
   const lab = { cat: (v) => CAT[v]?.short, sphere: (v) => SPHERE[v]?.label, sub: (v) => v, cap: (v) => 'капитан ' + v };
   $('#active').innerHTML = ['cat', 'sphere', 'sub', 'cap'].filter((f) => st[f]).map((f) => `<button class="act" data-clear="${f}">${esc(lab[f](st[f]))} ×</button>`).join('');
