@@ -13,7 +13,7 @@
   "offline100": "2026-12-01: +1 из анкет офлайна, «сейчас» обновлено у 38",
   "archiveShots": "2026-12-02: скрин «было» из архива чатов — 4 обновлено, 15 новых",
   "apify": "2026-12-02: Instagram через Apify — 42 профилей, добавлено из анкет бота 0",
-  "afterShots": "2026-12-02: +160 скринов «сейчас» (шапки профилей Instagram, точное число подписчиков со страницы)"
+  "afterShots": "2026-12-02: +189 скринов «сейчас» (шапки профилей Instagram, точное число подписчиков со страницы)"
  },
  "items": [
   {
@@ -5119,8 +5119,8 @@
    "start": "2026-10-16",
    "after": null,
    "afterDate": null,
-   "now": 3436,
-   "nowDate": "2026-12-01",
+   "now": 3461,
+   "nowDate": "2026-12-02",
    "kind": "скрин",
    "niche": "лайф, ugc",
    "result": null,
@@ -5130,7 +5130,7 @@
    "sub": "Маркетинг, SMM, нейросети",
    "public": false,
    "beforeImg": "photos/before/the_yulia_ugc.jpg",
-   "afterImg": null,
+   "afterImg": "photos/after/the_yulia_ugc.jpg",
    "beforeSrc": "чат кейсов клуба",
    "note": "на скрине «до/после» с датами"
   },
@@ -11376,8 +11376,8 @@
    "start": null,
    "after": null,
    "afterDate": null,
-   "now": 36324,
-   "nowDate": "2026-11-27",
+   "now": 37157,
+   "nowDate": "2026-12-02",
    "niche": "автоэлектрик",
    "result": null,
    "name": "АЛЕКСЕЙ | АВТОЭЛЕКТРИК ИЗ ЧЕЛЯБИНСКА",
@@ -11389,15 +11389,16 @@
    "kind": "скрин",
    "beforeImg": "photos/before/korambo174.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "note": "число со скрина поправлено вручную: 111"
+   "note": "число со скрина поправлено вручную: 111",
+   "afterImg": "photos/after/korambo174.jpg"
   },
   {
    "handle": "elena_ovchinnikovaa",
    "start": "2026-02-27",
    "after": null,
    "afterDate": null,
-   "now": 33815,
-   "nowDate": "2026-11-27",
+   "now": 33906,
+   "nowDate": "2026-12-02",
    "niche": "",
    "result": null,
    "name": "Остеопластика лица и тела/ Косметолог/Сургут",
@@ -11409,15 +11410,16 @@
    "kind": "скрин",
    "beforeImg": "photos/before/elena_ovchinnikovaa.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "3751085840_1280"
+   "beforeFile": "3751085840_1280",
+   "afterImg": "photos/after/elena_ovchinnikovaa.jpg"
   },
   {
    "handle": "nikolay_danceballet",
    "start": "2025-12-06",
    "after": null,
    "afterDate": null,
-   "now": 12400,
-   "nowDate": "2026-11-28",
+   "now": 12549,
+   "nowDate": "2026-12-02",
    "niche": "",
    "result": null,
    "name": "Уроки классического танца для детей",
@@ -11429,7 +11431,8 @@
    "kind": "скрин",
    "beforeImg": "photos/before/nikolay_danceballet.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2786126032_7654"
+   "beforeFile": "2786126032_7654",
+   "afterImg": "photos/after/nikolay_danceballet.jpg"
   },
   {
    "handle": "alexander.pavlov.designer",
@@ -11457,8 +11460,8 @@
    "start": "2026-03-02",
    "after": null,
    "afterDate": null,
-   "now": 10379,
-   "nowDate": "2026-11-27",
+   "now": 10574,
+   "nowDate": "2026-12-02",
    "niche": "",
    "result": null,
    "name": "Oksana_Nova | Travel Content Creator",
@@ -11470,15 +11473,16 @@
    "kind": "скрин",
    "beforeImg": "photos/before/oksana_nova14.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "3751085840_1463"
+   "beforeFile": "3751085840_1463",
+   "afterImg": "photos/after/oksana_nova14.jpg"
   },
   {
    "handle": "ilona_pelican_tour",
    "start": "2026-06-27",
    "after": null,
    "afterDate": null,
-   "now": 22829,
-   "nowDate": "2026-11-27",
+   "now": 22981,
+   "nowDate": "2026-12-02",
    "niche": "Турагентство",
    "result": null,
    "name": "Илона Попандопуло | Турагентство \"Pelican tour\"",
@@ -11490,14 +11494,15 @@
    "kind": "скрин",
    "beforeImg": "photos/before/ilona_pelican_tour.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "3751085840_17324"
+   "beforeFile": "3751085840_17324",
+   "afterImg": "photos/after/ilona_pelican_tour.jpg"
   },
   {
    "handle": "alena.min.travel",
    "start": "2026-05-07",
    "after": null,
    "afterDate": null,
-   "now": 16000,
+   "now": 15787,
    "nowDate": "2026-12-02",
    "niche": "путешествия",
    "result": null,
@@ -11510,15 +11515,16 @@
    "kind": "скрин",
    "beforeImg": "photos/before/alena.min.travel.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "3751085840_7698"
+   "beforeFile": "3751085840_7698",
+   "afterImg": "photos/after/alena.min.travel.jpg"
   },
   {
    "handle": "olgakarpakova_gid",
    "start": "2026-04-21",
    "after": null,
    "afterDate": null,
-   "now": 8822,
-   "nowDate": "2026-11-27",
+   "now": 8987,
+   "nowDate": "2026-12-02",
    "niche": "фотограф",
    "result": null,
    "name": "Ольга Карпакова /экскурсовод/ гид СПБ.",
@@ -11530,15 +11536,16 @@
    "kind": "скрин",
    "beforeImg": "photos/before/olgakarpakova_gid.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "3751085840_5269"
+   "beforeFile": "3751085840_5269",
+   "afterImg": "photos/after/olgakarpakova_gid.jpg"
   },
   {
    "handle": "almazbai_dragon",
    "start": "2026-01-31",
    "after": null,
    "afterDate": null,
-   "now": 37000,
-   "nowDate": "2026-12-01",
+   "now": 36902,
+   "nowDate": "2026-12-02",
    "niche": "фитнес-тренер, осанка",
    "result": null,
    "name": "Исправление осанки | Дети и Взрослые",
@@ -11550,15 +11557,16 @@
    "kind": "скрин",
    "beforeImg": "photos/before/almazbai_dragon.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2314010695_766"
+   "beforeFile": "2314010695_766",
+   "afterImg": "photos/after/almazbai_dragon.jpg"
   },
   {
    "handle": "andrulia_food",
    "start": "2026-04-12",
    "after": null,
    "afterDate": null,
-   "now": 226006,
-   "nowDate": "2026-11-27",
+   "now": 227635,
+   "nowDate": "2026-12-02",
    "niche": "фуд блогер",
    "result": null,
    "name": "Юлия Андреева | фуд блог | инфлюенсер | рецепты",
@@ -11570,7 +11578,8 @@
    "kind": "скрин",
    "beforeImg": "photos/before/andrulia_food.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2314010695_1086"
+   "beforeFile": "2314010695_1086",
+   "afterImg": "photos/after/andrulia_food.jpg"
   },
   {
    "handle": "sveta_berger_",
@@ -12259,14 +12268,15 @@
    "kind": "скрин",
    "beforeImg": "photos/before/dr_fadibadvan.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2314010695_761"
+   "beforeFile": "2314010695_761",
+   "afterImg": "photos/after/dr_fadibadvan.jpg"
   },
   {
    "handle": "_doctor_olya_",
    "start": "2025-12-02",
    "after": null,
    "afterDate": null,
-   "now": 29357,
+   "now": 29354,
    "nowDate": "2026-12-02",
    "niche": null,
    "result": null,
@@ -12281,15 +12291,16 @@
    "kind": "скрин",
    "beforeImg": "photos/before/_doctor_olya_.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2044357445_39265"
+   "beforeFile": "2044357445_39265",
+   "afterImg": "photos/after/_doctor_olya_.jpg"
   },
   {
    "handle": "yaro_eremeev",
    "start": "2026-06-11",
    "after": null,
    "afterDate": null,
-   "now": 51173,
-   "nowDate": "2026-11-27",
+   "now": 52111,
+   "nowDate": "2026-12-02",
    "niche": "",
    "result": null,
    "name": "Ярослав Еремеев",
@@ -12301,14 +12312,15 @@
    "kind": "скрин",
    "beforeImg": "photos/before/yaro_eremeev.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "3303761087_115"
+   "beforeFile": "3303761087_115",
+   "afterImg": "photos/after/yaro_eremeev.jpg"
   },
   {
    "handle": "gulya_dar",
    "start": "2025-12-17",
    "after": null,
    "afterDate": null,
-   "now": 65485,
+   "now": 65483,
    "nowDate": "2026-12-02",
    "niche": null,
    "result": null,
@@ -12323,7 +12335,8 @@
    "kind": "скрин",
    "beforeImg": "photos/before/gulya_dar.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2314010695_642"
+   "beforeFile": "2314010695_642",
+   "afterImg": "photos/after/gulya_dar.jpg"
   },
   {
    "handle": "sona_ch_photographer",
@@ -12345,7 +12358,8 @@
    "kind": "скрин",
    "beforeImg": "photos/before/sona_ch_photographer.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "1886252798_2367"
+   "beforeFile": "1886252798_2367",
+   "afterImg": "photos/after/sona_ch_photographer.jpg"
   },
   {
    "handle": "sulbie_ablyakimova",
@@ -12375,8 +12389,8 @@
    "start": "2026-03-11",
    "after": null,
    "afterDate": null,
-   "now": 91769,
-   "nowDate": "2026-11-27",
+   "now": 92026,
+   "nowDate": "2026-12-02",
    "niche": "про сад",
    "result": null,
    "name": "ОПОРЫ ДЛЯ ЦВЕТОВ СОБСТВЕННОГО ПРОИЗВОДСТВА|ВСЕ ПРО САД|",
@@ -12388,14 +12402,15 @@
    "kind": "скрин",
    "beforeImg": "photos/before/annaadushkina_.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2314010695_988"
+   "beforeFile": "2314010695_988",
+   "afterImg": "photos/after/annaadushkina_.jpg"
   },
   {
    "handle": "careerwithnatalia",
    "start": "2025-10-08",
    "after": null,
    "afterDate": null,
-   "now": 56379,
+   "now": 56382,
    "nowDate": "2026-12-02",
    "niche": null,
    "result": null,
@@ -12410,14 +12425,15 @@
    "kind": "скрин",
    "beforeImg": "photos/before/careerwithnatalia.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "3148852347_4552"
+   "beforeFile": "3148852347_4552",
+   "afterImg": "photos/after/careerwithnatalia.jpg"
   },
   {
    "handle": "aristova.real",
    "start": "2026-08-10",
    "after": null,
    "afterDate": null,
-   "now": 14106,
+   "now": 14127,
    "nowDate": "2026-12-02",
    "niche": null,
    "result": null,
@@ -12432,14 +12448,15 @@
    "kind": "скрин",
    "beforeImg": "photos/before/aristova.real.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2275287645_66751"
+   "beforeFile": "2275287645_66751",
+   "afterImg": "photos/after/aristova.real.jpg"
   },
   {
    "handle": "dom_naistre",
    "start": "2026-02-07",
    "after": null,
    "afterDate": null,
-   "now": 85048,
+   "now": 85044,
    "nowDate": "2026-12-02",
    "niche": null,
    "result": null,
@@ -12454,14 +12471,15 @@
    "kind": "скрин",
    "beforeImg": "photos/before/dom_naistre.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2881056985_1649"
+   "beforeFile": "2881056985_1649",
+   "afterImg": "photos/after/dom_naistre.jpg"
   },
   {
    "handle": "pankova_house",
    "start": "2025-12-31",
    "after": null,
    "afterDate": null,
-   "now": 84378,
+   "now": 84379,
    "nowDate": "2026-12-02",
    "niche": null,
    "result": null,
@@ -12476,7 +12494,8 @@
    "kind": "скрин",
    "beforeImg": "photos/before/pankova_house.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2045383524_20743"
+   "beforeFile": "2045383524_20743",
+   "afterImg": "photos/after/pankova_house.jpg"
   },
   {
    "handle": "video.ip",
@@ -12498,15 +12517,16 @@
    "kind": "скрин",
    "beforeImg": "photos/before/video.ip.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2073736158_15026"
+   "beforeFile": "2073736158_15026",
+   "afterImg": "photos/after/video.ip.jpg"
   },
   {
    "handle": "sv_lime",
    "start": "2026-04-25",
    "after": null,
    "afterDate": null,
-   "now": 20606,
-   "nowDate": "2026-11-27",
+   "now": 21280,
+   "nowDate": "2026-12-02",
    "niche": "",
    "result": null,
    "name": "СВЕТЛАНА • ВСЁ ПРО КИТАЙ 🇨🇳 •TaoBAO •1688 • Poizon • Pinduoduo",
@@ -12518,7 +12538,8 @@
    "kind": "скрин",
    "beforeImg": "photos/before/sv_lime.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "3751085840_5619"
+   "beforeFile": "3751085840_5619",
+   "afterImg": "photos/after/sv_lime.jpg"
   },
   {
    "handle": "kiselev_urist",
@@ -12540,15 +12561,16 @@
    "kind": "скрин",
    "beforeImg": "photos/before/kiselev_urist.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "3000106993_11529"
+   "beforeFile": "3000106993_11529",
+   "afterImg": "photos/after/kiselev_urist.jpg"
   },
   {
    "handle": "kris_bykristi_",
    "start": "2026-08-06",
    "after": null,
    "afterDate": null,
-   "now": 117482,
-   "nowDate": "2026-11-27",
+   "now": 118629,
+   "nowDate": "2026-12-02",
    "niche": "здоровье",
    "result": null,
    "name": "Здоровое тело • Lifestyle",
@@ -12560,7 +12582,8 @@
    "kind": "скрин",
    "beforeImg": "photos/before/kris_bykristi_.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "3751085840_24330"
+   "beforeFile": "3751085840_24330",
+   "afterImg": "photos/after/kris_bykristi_.jpg"
   },
   {
    "handle": "katorina_mirova",
@@ -12582,7 +12605,8 @@
    "kind": "скрин",
    "beforeImg": "photos/before/katorina_mirova.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2076741633_21641"
+   "beforeFile": "2076741633_21641",
+   "afterImg": "photos/after/katorina_mirova.jpg"
   },
   {
    "handle": "tatiana_reallife",
@@ -12604,14 +12628,15 @@
    "kind": "скрин",
    "beforeImg": "photos/before/tatiana_reallife.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2976134405_1289"
+   "beforeFile": "2976134405_1289",
+   "afterImg": "photos/after/tatiana_reallife.jpg"
   },
   {
    "handle": "natali.proreels",
    "start": "2025-12-04",
    "after": null,
    "afterDate": null,
-   "now": 114479,
+   "now": 114490,
    "nowDate": "2026-12-02",
    "niche": null,
    "result": null,
@@ -12626,14 +12651,15 @@
    "kind": "скрин",
    "beforeImg": "photos/before/natali.proreels.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2314010695_628"
+   "beforeFile": "2314010695_628",
+   "afterImg": "photos/after/natali.proreels.jpg"
   },
   {
    "handle": "lenas_arabic",
    "start": "2026-06-28",
    "after": null,
    "afterDate": null,
-   "now": 25829,
+   "now": 25827,
    "nowDate": "2026-12-02",
    "niche": null,
    "result": null,
@@ -12648,14 +12674,15 @@
    "kind": "скрин",
    "beforeImg": "photos/before/lenas_arabic.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2123884504_51874"
+   "beforeFile": "2123884504_51874",
+   "afterImg": "photos/after/lenas_arabic.jpg"
   },
   {
    "handle": "anastasia_nails.us",
    "start": "2026-02-09",
    "after": null,
    "afterDate": null,
-   "now": 8326,
+   "now": 8327,
    "nowDate": "2026-12-02",
    "niche": null,
    "result": null,
@@ -12670,7 +12697,8 @@
    "kind": "скрин",
    "beforeImg": "photos/before/anastasia_nails.us.jpg",
    "beforeSrc": "архив чатов Айрата",
-   "beforeFile": "2987827617_14349"
+   "beforeFile": "2987827617_14349",
+   "afterImg": "photos/after/anastasia_nails.us.jpg"
   },
   {
    "handle": "alinabatrakk",
