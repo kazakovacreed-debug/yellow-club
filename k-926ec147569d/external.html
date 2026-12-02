@@ -1442,7 +1442,7 @@ $('#vid-dlg .vd-x').addEventListener('click', () => $('#vid-dlg').close());
 $('#vid-dlg').addEventListener('click', (e) => { if (e.target.id === 'vid-dlg') $('#vid-dlg').close(); });
 {
   const sec = $('#video-s');
-  if (!VIDS.length) sec.hidden = true;
+  if (!sec || !VIDS.length) { if (sec) sec.hidden = true; }
   else {
     const st = { f: 'all', shown: 10 };
     const F = [['all', 'Все'], ['money', 'Про деньги'], ['growth', 'Про рост']];

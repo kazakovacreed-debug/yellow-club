@@ -832,15 +832,9 @@ html.pick-open{overflow:hidden}
   
 </div></section>
 
-<section id="video-s" class="sec-next"><div class="wrap">
-  <div class="eyebrow rv">Видеоотзывы</div>
-  <h2 class="rv">своими <em>словами</em></h2>
-  <p class="lead rv" id="vid-lead"></p>
-  <div class="vid-chips" id="vid-chips"></div>
-  <div class="vid-grid" id="vid-grid"></div>
-  <div class="more"><button class="btn" id="vid-more">Показать ещё</button></div>
+
   
-</div></section>
+
 
 
 <header class="hero" id="top">
@@ -906,7 +900,7 @@ html.pick-open{overflow:hidden}
 
 
 <nav class="m-nav" id="m-nav" aria-label="Разделы">
-  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><a href="#video-s">Видео</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a>
+  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a>
 </nav>
 
 <div class="rv-view" id="rv-view" hidden><div class="rv-top"><img id="rv-ava" alt=""><b id="rv-name"></b><button type="button" id="rv-x" aria-label="Закрыть">×</button></div><div class="rv-dots" id="rv-dots"></div><div class="rv-strip" id="rv-strip"></div><button type="button" class="rv-nav p" id="rv-p" aria-label="Назад">‹</button><button type="button" class="rv-nav n" id="rv-n" aria-label="Дальше">›</button><a class="btn rv-go" id="rv-go" target="_blank" rel="noopener">Смотреть в Instagram</a></div>
@@ -1388,7 +1382,7 @@ $('#vid-dlg .vd-x').addEventListener('click', () => $('#vid-dlg').close());
 $('#vid-dlg').addEventListener('click', (e) => { if (e.target.id === 'vid-dlg') $('#vid-dlg').close(); });
 {
   const sec = $('#video-s');
-  if (!VIDS.length) sec.hidden = true;
+  if (!sec || !VIDS.length) { if (sec) sec.hidden = true; }
   else {
     const st = { f: 'all', shown: 10 };
     const F = [['all', 'Все'], ['money', 'Про деньги'], ['growth', 'Про рост']];
