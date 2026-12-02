@@ -873,19 +873,19 @@ html.pick-open{overflow:hidden}
     <h1>они уже <span>смогли</span></h1>
     <p class="lead">Капитаны и участники, у которых есть результат.</p>
     <div class="hero-row">
-      <div class="big-count"><span data-count="5300">0</span><small>историй из 1 000 000</small></div>
+      <div class="big-count"><span data-count="5366">0</span><small>историй из 1 000 000</small></div>
       <div class="hint">Нажми на фото — откроется история</div>
     </div>
   </div>
 </header>
 <!--@endif-->
 <section class="goal-band" aria-label="Путь к миллиону счастливых историй"><div class="wrap">
-    <div class="goal" id="goal" data-n="5300">
+    <div class="goal" id="goal" data-n="5366">
       <div class="goal-bar"><div class="goal-fill" id="goal-fill"></div><div class="goal-dot" id="goal-dot" style="left:0"></div></div>
       <div class="goal-ticks"><span style="left:0">0</span><span style="left:25%">250 000</span><span style="left:50%">500 000</span><span style="left:75%">750 000</span><span style="left:100%">1 000 000</span></div>
-      <div class="goal-cap"><span>Мы прошли <b id="goal-pct">0,53%</b> пути — и это уже достижение</span><span>Цель — <b>1 000 000</b> счастливых историй</span></div>
+      <div class="goal-cap"><span>Мы прошли <b id="goal-pct">0,54%</b> пути — и это уже достижение</span><span>Цель — <b>1 000 000</b> счастливых историй</span></div>
     </div>
-    <!--@if internal--><p class="goal-src">5 300 историй без повторов: архив чатов Айрата с 2021 года — 1 980 учеников с кейсами, база кейсов — 1 297, анкеты с Instagram-аккаунтами учеников — 2 340. Подсчёт на 01.12.2026.</p><!--@endif-->
+    <!--@if internal--><p class="goal-src">5 366 историй без повторов: архив чатов Айрата с 2021 года — 1 980 учеников с кейсами, база кейсов — 1 297, анкеты с Instagram-аккаунтами учеников — 2 340 (вместе 5 300 на 01.12.2026) и ещё 66 новых участников — офлайн, банк кейсов, «до → после». Подсчёт на 02.12.2026.</p><!--@endif-->
 
   <!--@if external--><div class="join-cta rv dark"><p>Стань следующей счастливой историей на пути к миллиону</p><a class="btn btn-join" href="#join-s" data-join="4-путь-к-миллиону">Стать историей</a></div><!--@endif-->
 </div></section>
@@ -1751,7 +1751,7 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
   document.querySelectorAll('[data-jf]').forEach((box) => { box.innerHTML = LINKS ? pk(false) : STEPS + buy(); });
   document.querySelectorAll('[data-pay]').forEach((box) => {
     box.innerHTML = `<div class="pc-h"><div><small>Марафон · старт в воскресенье</small><h3>билет на марафон Жёлтого</h3></div><div class="pc-pr">990 ₽<i>≈ 141 ₽ в день</i></div></div>
-      ${PERKS}${buy(false)}<p class="pc-note">В клубе уже 5 300 историй результата — следующая может быть твоей.</p>`;
+      ${PERKS}${buy(false)}<p class="pc-note">В клубе уже 5 366 историй результата — следующая может быть твоей.</p>`;
   });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-buy]'); if (!b) return;

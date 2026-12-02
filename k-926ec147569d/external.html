@@ -844,10 +844,10 @@ html.pick-open{overflow:hidden}
 
 
 <section class="goal-band" aria-label="Путь к миллиону счастливых историй"><div class="wrap">
-    <div class="goal" id="goal" data-n="5300">
+    <div class="goal" id="goal" data-n="5366">
       <div class="goal-bar"><div class="goal-fill" id="goal-fill"></div><div class="goal-dot" id="goal-dot" style="left:0"></div></div>
       <div class="goal-ticks"><span style="left:0">0</span><span style="left:25%">250 000</span><span style="left:50%">500 000</span><span style="left:75%">750 000</span><span style="left:100%">1 000 000</span></div>
-      <div class="goal-cap"><span>Мы прошли <b id="goal-pct">0,53%</b> пути — и это уже достижение</span><span>Цель — <b>1 000 000</b> счастливых историй</span></div>
+      <div class="goal-cap"><span>Мы прошли <b id="goal-pct">0,54%</b> пути — и это уже достижение</span><span>Цель — <b>1 000 000</b> счастливых историй</span></div>
     </div>
     
 
@@ -1715,7 +1715,7 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
   document.querySelectorAll('[data-jf]').forEach((box) => { box.innerHTML = LINKS ? pk(false) : STEPS + buy(); });
   document.querySelectorAll('[data-pay]').forEach((box) => {
     box.innerHTML = `<div class="pc-h"><div><small>Марафон · старт в воскресенье</small><h3>билет на марафон Жёлтого</h3></div><div class="pc-pr">990 ₽<i>≈ 141 ₽ в день</i></div></div>
-      ${PERKS}${buy(false)}<p class="pc-note">В клубе уже 5 300 историй результата — следующая может быть твоей.</p>`;
+      ${PERKS}${buy(false)}<p class="pc-note">В клубе уже 5 366 историй результата — следующая может быть твоей.</p>`;
   });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-buy]'); if (!b) return;
