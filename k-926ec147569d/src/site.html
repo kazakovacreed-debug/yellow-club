@@ -1530,7 +1530,7 @@ $('#vid-dlg').addEventListener('click', (e) => { if (e.target.id === 'vid-dlg') 
   if (!G.length) $('#gifts-s').hidden = true;
   else {
     let all = false;
-    $('#gift-lead').textContent = `${G.length} коротких видеоуроков от Айрата — забирай бесплатно: монтаж, идеи, сторис, продажи из блога.`;
+    $('#gift-lead').textContent = `${G.length} коротких видеоуроков от Айрата — забирай бесплатно: зачем вести блог, настройки телефона, съёмка и монтаж.`;
     const ic = (t) => /монтаж|edit/i.test(t) ? '✂️' : /сторис/i.test(t) ? '📲' : /прода|деньг|клиент/i.test(t) ? '💰' : /идеи|сценар|контент/i.test(t) ? '💡' : '🎁';
     const draw = () => {
       $('#gift-grid').innerHTML = G.slice(0, all ? G.length : 8).map((g) => `<a class="gift" href="${esc(g.url)}" target="_blank" rel="noopener"><span class="g-i">${ic(g.title)}</span><span><b>${esc(g.title)}</b><small>${esc([g.kind, g.dur].filter(Boolean).join(' · '))} · забрать бесплатно</small></span></a>`).join('');

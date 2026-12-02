@@ -165,7 +165,9 @@ for no, pl in src["platforms"].items():
 
 # 5) разборы и бесплатные уроки
 data["razbory"] = src["razbory"]
-data["gifts"] = src["gifts"]
+# 02.12.2026 Настя: оставили 5 уроков, которые ведут в бот Айрата
+GIFTS_KEEP = [1, 6, 7, 2, 5]
+data["gifts"] = [next(g for g in src["gifts"] if g["no"] == n) for n in GIFTS_KEEP]
 
 # 6) видеоотзывы
 data["videos"] = vids
