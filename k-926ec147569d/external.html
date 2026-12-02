@@ -208,7 +208,8 @@ input[type=search]{flex:1 1 280px;min-width:0;font:inherit;color:var(--ink);back
 .btn:hover{transform:translateY(-2px);box-shadow:var(--glow)}
 
 /* Три графы по подписчикам */
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
+@media (max-width:1200px){.tiers{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:900px){.tiers{grid-template-columns:1fr}}
 .tier{background:rgba(255,255,255,.55);border-radius:28px;padding:14px;display:grid;gap:10px;min-width:0}
 .tier-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 8px 4px}
@@ -1289,9 +1290,9 @@ function folInfo(a) {
   if (a.followersEst && a.followersEst >= t) return { n: a.followersEst, src: 'est' };
   return t ? { n: t, src: 'text' } : null;
 }
-const TIERS = [['t1', '3 000 – 10 000', 3e3, 1e4], ['t2', '10 000 – 100 000', 1e4, 1e5], ['t3', '100 000 – 1 млн', 1e5, Infinity]];
+const TIERS = [['t0', 'до 3 000', 0, 3e3], ['t1', '3 000 – 10 000', 3e3, 1e4], ['t2', '10 000 – 100 000', 1e4, 1e5], ['t3', '100 000 – 1 млн', 1e5, Infinity]];
 const MOB = matchMedia('(max-width:699px)').matches;
-const TIER0 = 10; const shown = { t1: TIER0, t2: TIER0, t3: TIER0 }; const clicks = { t1: 0, t2: 0, t3: 0 }; const stepOf = (k) => (clicks[k] % 2 ? 5 : 3);
+const TIER0 = 10; const shown = { t0: TIER0, t1: TIER0, t2: TIER0, t3: TIER0 }; const clicks = { t0: 0, t1: 0, t2: 0, t3: 0 }; const stepOf = (k) => (clicks[k] % 2 ? 5 : 3);
 // на странице только люди с фотографией
 const ACC = D.accounts.filter((a) => a.photo).map((a) => ({ ...a, fi: folInfo(a), cs: casesByIg[a.handle] || [] }));
 function setFilter(f, v) { st[f] = v; render(true); }
@@ -1316,7 +1317,7 @@ function render(reset) {
   const lab = { cat: (v) => CAT[v]?.short, sphere: (v) => SPHERE[v]?.label, sub: (v) => v, cap: (v) => 'капитан ' + v };
   $('#active').innerHTML = ['cat', 'sphere', 'sub', 'cap'].filter((f) => st[f]).map((f) => `<button class="act" data-clear="${f}">${esc(lab[f](st[f]))} ×</button>`).join('');
   let rest = 0;
-  const by = { t1: [], t2: [], t3: [] };
+  const by = { t0: [], t1: [], t2: [], t3: [] };
   accCur.forEach((a, i) => { const n = a.fi?.n; const t = TIERS.find(([, , lo, hi]) => n != null && n >= lo && n < hi); if (t) by[t[0]].push(i); else rest++; });
   Object.values(by).forEach((l) => l.sort((x, y) => accCur[y].fi.n - accCur[x].fi.n || (accCur[y].fi.src === 'ig') - (accCur[x].fi.src === 'ig')));
   Object.values(by).forEach((l) => { const ai = l.findIndex((i) => accCur[i].handle === 'pricep_rb'); if (ai > 0) l.unshift(...l.splice(ai, 1)); }); // Артём Южбаш — первым в своей графе
@@ -1324,7 +1325,7 @@ function render(reset) {
     ${by[k].slice(0, shown[k]).map((i, r) => acard(accCur[i], i, r + 1)).join('') || '<p class="note" style="padding:0 8px">Пока пусто</p>'}
     ${by[k].length > shown[k] ? `<div class="more"><button class="btn" data-more="${k}">Открыть ещё ${Math.min(stepOf(k), by[k].length - shown[k])}</button></div>` : ''}</div>`).join('');
   const nIg = ACC.filter((a) => a.fi?.src === 'ig').length;
-  $('#tiers-note').textContent = `Подписчики, аватарки и шапки профилей — ${LINKS ? 'из Instagram ' : ''}на 27.11.2026 (проверено ${fmt(nIg)} ${plural(nIg, 'аккаунт', 'аккаунта', 'аккаунтов')}). В каждой графе — от большего к меньшему.` + (rest ? ` Ещё ${fmt(rest)} ${plural(rest, 'аккаунт', 'аккаунта', 'аккаунтов')}: меньше 3 000 подписчиков, закрыты или удалены.` : '');
+  $('#tiers-note').textContent = `Подписчики, аватарки и шапки профилей — ${LINKS ? 'из Instagram ' : ''}на 27.11–01.12.2026 (проверено ${fmt(nIg)} ${plural(nIg, 'аккаунт', 'аккаунта', 'аккаунтов')}). В каждой графе — от большего к меньшему.` + (rest ? ` Ещё ${fmt(rest)} ${plural(rest, 'аккаунт', 'аккаунта', 'аккаунтов')}: без данных о подписчиках — закрыты или удалены.` : '');
 }
 $('#active').onclick = (e) => { const b = e.target.closest('[data-clear]'); if (b) { if (b.dataset.clear === 'sphere') st.sub = ''; setFilter(b.dataset.clear, ''); } };
 $('#tiers').addEventListener('click', (e) => {
