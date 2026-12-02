@@ -121,7 +121,12 @@ def passport(public):
     return {"meta": p["meta"], "items": items}
 
 
-AIRAT = (1528124, "2026-12-01")   # подписчики Айрата в Instagram и дата проверки
+AIRAT_FILE = ROOT / "data" / "airat.json"   # подписчики Айрата: обновляет tools/followers_refresh.py
+
+
+def airat():
+    a = json.loads(AIRAT_FILE.read_text(encoding="utf-8"))
+    return a["followers"], a["date"]
 
 
 def subs_total():
@@ -143,6 +148,7 @@ def subs_total():
     ru = lambda x: ".".join(reversed(x.split("-")))
     dates = ru(ds[0]) if ds[0] == ds[-1] else f"{ru(ds[0])[:5]}–{ru(ds[-1])}"
     sp = lambda n: f"{n:,}".replace(",", " ")
+    AIRAT = airat()
     total = members + AIRAT[0]
     n = len(f)
     one = n % 10 == 1 and n % 100 != 11
