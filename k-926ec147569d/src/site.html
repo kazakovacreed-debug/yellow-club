@@ -743,7 +743,7 @@ html.pick-open{overflow:hidden}
     <h1>миллион счастливых людей <em>с Жёлтым</em></h1>
     <div class="soc-row" id="soc-row" aria-label="Растём во всех соцсетях"></div>
     <div id="orb-slot"></div>
-    <div class="subs-mini"><b data-count="15872573">15 872 573</b><span>подписчиков у участников клуба — большинство начинали с нуля</span><small>Пока посчитан только Instagram: 535 участников на 27–29.11.2026 и Айрат на 01.12.2026</small></div>
+    <div class="subs-mini"><b data-count="17302211">17 302 211</b><span>подписчиков у участников клуба — большинство начинали с нуля</span><small>Пока посчитан только Instagram: 590 участников на 27.11–01.12.2026 и Айрат на 01.12.2026</small></div>
     <div class="paycard" data-pay="0-первый-экран"></div>
   </div>
 </header>
@@ -759,8 +759,8 @@ html.pick-open{overflow:hidden}
     <h2 id="h-mission">миллион счастливых людей <em>с Жёлтым</em></h2>
     <div class="subs-total rv" aria-label="Подписчики клуба в Instagram">
       <div class="st-cap">Подписчиков в Instagram у клуба сейчас</div>
-      <span class="st-n" data-count="15872573">15 872 573</span>
-      <div class="st-sub"><b>14 344 449</b> — у 535 участников клуба · <b>1 528 124</b> — у Айрата</div>
+      <span class="st-n" data-count="17302211">17 302 211</span>
+      <div class="st-sub"><b>15 774 087</b> — у 590 участников клуба · <b>1 528 124</b> — у Айрата</div>
       <p class="st-msg">большинство пришли <em>с нуля</em> — и выросли вместе с Жёлтым</p>
       <span class="st-note">Подписчики участников — из Instagram на 27–29.11.2026, у Айрата — на 01.12.2026</span>
     </div>
@@ -1437,7 +1437,7 @@ const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
   const nGrown = L.filter((r) => r.before < 1000 && r.cur >= 10000).length;
   $('#pp-lead').textContent = `${L.length} ${plural(L.length, 'участник', 'участника', 'участников')} клуба: сколько подписчиков было на старте и сколько сейчас. ${nGrown} из них начинали меньше чем с 1 000 — сейчас у каждого больше 10 000.`;
   const nShots = L.filter((r) => r.beforeImg).length, nSaid = L.filter((r) => r.said).length;
-  $('#pp-note').textContent = `«Было» — из анкет кейсов, которые капитаны собирали в чатах клуба, дата — начало обучения или день кейса${nShots ? `; у ${nShots} ${plural(nShots, 'участника', 'участников', 'участников')} «было» — скрин профиля из чата, его можно открыть` : ''}${nSaid ? `; у ${nSaid} — со слов из анкеты бота кейсов (помечено «со слов»)` : ''}. «Сейчас» — подписчики в Instagram на конец ноября — 1 декабря 2026. Источник: архив чатов Айрата 2021–2026.`;
+  $('#pp-note').textContent = `«Было» — из анкет кейсов, которые капитаны собирали в чатах клуба, и из анкет участников офлайн-встречи 2026; дата — начало обучения или день кейса${nShots ? `; у ${nShots} ${plural(nShots, 'участника', 'участников', 'участников')} «было» — скрин профиля из чата, его можно открыть` : ''}${nSaid ? `; у ${nSaid} — со слов из анкеты бота кейсов (помечено «со слов»)` : ''}. «Сейчас» — подписчики в Instagram на конец ноября — 1 декабря 2026. Источник: архив чатов Айрата 2021–2026 и анкеты офлайна.`;
   const card = (r) => `<button class="pp" data-h="${esc(r.handle)}">
       <span class="pp-top"><span class="orb">${r.photo ? `<img src="${esc(r.photo)}" alt="" loading="lazy">` : esc((r.handle[0] || '?').toUpperCase())}</span>
         <span class="pp-who"><b>@${esc(r.handle)}</b><small>${esc((r.niche || lbl[r.sph] || '').split(/[,.;]/)[0].slice(0, 40))}</small></span><span class="pp-x">${esc(xFmt(r))}</span></span>
