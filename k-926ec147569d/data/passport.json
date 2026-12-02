@@ -2,15 +2,16 @@
  "meta": {
   "source": "База учеников.xlsx (архив Айрата 2021–2026), лист «Кейсы»",
   "built": "2026-12-01",
-  "total": 568,
+  "total": 577,
   "withNow": 563,
   "public": 541,
-  "screens": 157,
+  "screens": 185,
   "sourceScreens": "скрины профилей из архива чатов Айрата (tg_photos_*.zip) и чата кейсов клуба; «сейчас» — страница профиля Instagram 01.12.2026",
   "said": 268,
   "sourceSaid": "анкеты бота «Точка А → Точка Б» (@yellow_cases_bot), выгрузка 01.12.2026: «было» со слов участника, «сейчас» — Instagram 01.12.2026; только рост от ×2",
   "marafon": 39,
-  "offline100": "2026-12-01: +1 из анкет офлайна, «сейчас» обновлено у 38"
+  "offline100": "2026-12-01: +1 из анкет офлайна, «сейчас» обновлено у 38",
+  "archiveShots": "2026-12-02: скрин «было» из архива чатов — 19 обновлено, 9 новых"
  },
  "items": [
   {
@@ -53,13 +54,13 @@
   },
   {
    "handle": "fomina_massag_omsk",
-   "before": 276,
+   "before": 72800,
    "start": "2026-09-27",
    "after": null,
    "afterDate": null,
    "now": 336000,
    "nowDate": "2026-12-01",
-   "kind": "отзыв марафона",
+   "kind": "скрин",
    "said": true,
    "saidSrc": "отзыв",
    "niche": "массаж",
@@ -69,9 +70,10 @@
    "sph": "health",
    "sub": "Массаж и тело",
    "public": true,
-   "beforeImg": null,
+   "beforeImg": "photos/before/fomina_massag_omsk.jpg",
    "afterImg": null,
-   "marafonPost": "DfU8WCdznmv"
+   "marafonPost": "DfU8WCdznmv",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "sanya_pro_avto",
@@ -202,11 +204,11 @@
   },
   {
    "handle": "alionainmotion",
-   "before": 0,
+   "before": 8825,
    "after": 8825,
    "start": null,
    "afterDate": "2026-03-31",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "travel lifestyle блог",
    "result": null,
    "name": "Aliona Shastsiuk | UGC & Filming Tips",
@@ -215,7 +217,9 @@
    "sub": "Маркетинг, SMM, нейросети",
    "now": 171751,
    "nowDate": "2026-11-27",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/alionainmotion.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "matv.elena2308",
@@ -270,11 +274,11 @@
   },
   {
    "handle": "jevgenijadavidova",
-   "before": 1500,
+   "before": 1564,
    "after": 56100,
    "start": null,
    "afterDate": "2026-03-18",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "бьюти, парикмахер и визажист",
    "result": "пять месяцев ежедневного контента 1-4 ролика в день. Затем ролик-миллионник принес 47К подписчиков",
    "name": "Jevgenija Davidova",
@@ -283,15 +287,17 @@
    "sub": "Волосы",
    "now": 135588,
    "nowDate": "2026-11-27",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/jevgenijadavidova.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "marina_decorio",
-   "before": 497,
+   "before": 494,
    "after": 22000,
    "start": "2026-04-11",
    "afterDate": "2026-06-16",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "интерьерный декор",
    "result": null,
    "name": "Новогодний декор / Интерьерные композиции / Мастер классы",
@@ -300,7 +306,9 @@
    "sub": "Декор и праздники",
    "now": 129055,
    "nowDate": "2026-11-27",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/marina_decorio.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "las.nubes.village",
@@ -419,11 +427,11 @@
   },
   {
    "handle": "akarelina_photo",
-   "before": 1200,
+   "before": 1254,
    "after": 89400,
    "start": null,
    "afterDate": "2026-11-28",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "фотограф",
    "result": null,
    "name": "Анна | фото | обучение | Краснодар",
@@ -432,7 +440,9 @@
    "sub": "Образование и языки",
    "now": 89541,
    "nowDate": "2026-11-27",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/akarelina_photo.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "fitan_ya",
@@ -904,7 +914,7 @@
    "after": 30300,
    "start": "2025-11-03",
    "afterDate": "2026-05-13",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "Мастер маникюра , Сфера красоты",
    "result": "2 месяца",
    "name": "ОКСАНА | АРЕНДА МЕСТА ДЛЯ БЬЮТИ МАСТЕРОВ | КОВОРКИНГ 📍СПБ",
@@ -913,7 +923,9 @@
    "sub": "Ногти, брови, ресницы",
    "now": 54000,
    "nowDate": "2026-12-01",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/oksana_kozelko.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "bobrov.official",
@@ -938,11 +950,11 @@
   },
   {
    "handle": "sozdam_uyut",
-   "before": 26,
+   "before": 1799,
    "after": null,
    "start": "2025-09-01",
    "afterDate": null,
-   "kind": "анкета офлайна",
+   "kind": "скрин",
    "niche": "дизайнер",
    "result": "кейс: было 26, сейчас 20 000",
    "name": "Ольга | Дизайнер интерьера",
@@ -951,7 +963,9 @@
    "sub": "Дизайн интерьера",
    "now": 53000,
    "nowDate": "2026-12-01",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/sozdam_uyut.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "zafira_cosm",
@@ -976,11 +990,11 @@
   },
   {
    "handle": "olga_dzhivana",
-   "before": 0,
+   "before": 12000,
    "after": 12000,
    "start": "2026-08-01",
    "afterDate": "2026-10-31",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "йога, телесные практики",
    "result": null,
    "name": "Ольга Дживана | ЙОГА | Медитации | Женские круги",
@@ -989,7 +1003,9 @@
    "sub": "Йога и практики",
    "now": 52059,
    "nowDate": "2026-11-27",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/olga_dzhivana.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "facebyzen",
@@ -1154,11 +1170,11 @@
   },
   {
    "handle": "like_gamak",
-   "before": 211,
+   "before": 7816,
    "after": null,
    "start": null,
    "afterDate": null,
-   "kind": "анкета офлайна",
+   "kind": "скрин",
    "niche": "макраме",
    "result": "кейс офлайна: было 211, стало 7816",
    "name": "МЕБЕЛЬ МАКРАМЕ И АБАЖУРЫ | МК | МОСКВА",
@@ -1167,15 +1183,17 @@
    "sub": "Ремонт и стройка",
    "now": 45000,
    "nowDate": "2026-12-01",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/like_gamak.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "alena_shchepilova",
-   "before": 534,
+   "before": 2590,
    "after": 5500,
    "start": "2026-03-01",
    "afterDate": "2026-06-11",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "Психолог - телесный терапевт",
    "result": null,
    "name": "Алена | танцы | ТБС | женская энергия",
@@ -1184,15 +1202,17 @@
    "sub": "Фитнес и спорт",
    "now": 43714,
    "nowDate": "2026-11-27",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/alena_shchepilova.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "faro.rina",
-   "before": 317,
+   "before": 334,
    "after": 30200,
    "start": "2026-03-15",
    "afterDate": "2026-08-19",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "вязание",
    "result": "с 20 мая начал рости блог и 19 августа подписчики достигли 30 200",
    "name": "Катя | вязание крючком | обучение | мастер-классы",
@@ -1201,7 +1221,9 @@
    "sub": "Вязание и игрушки",
    "now": 39000,
    "nowDate": "2026-12-01",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/faro.rina.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "dina_vasilova",
@@ -2058,11 +2080,11 @@
   },
   {
    "handle": "perfectbrow_nk",
-   "before": 1954,
+   "before": 1948,
    "after": 14700,
    "start": null,
    "afterDate": "2026-10-13",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "бьюти",
    "result": null,
    "name": "АНЖЕЛИКА ВЕРШИНИНА ПЕРМАНЕНТНЫЙ МАКИЯЖ НИЖНЕКАМСК",
@@ -2071,7 +2093,9 @@
    "sub": "Косметологи и уход",
    "now": 17531,
    "nowDate": "2026-11-27",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/perfectbrow_nk.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "aerotopa",
@@ -2202,11 +2226,11 @@
   },
   {
    "handle": "madam.konditer",
-   "before": 0,
+   "before": 3418,
    "after": 3400,
    "start": null,
    "afterDate": "2026-10-22",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "Кондитерская",
    "result": "По факту за крайние 2 недели.",
    "name": "Мария Милюхина | Кондитер - Декоратор",
@@ -2215,7 +2239,9 @@
    "sub": "Декор и праздники",
    "now": 16765,
    "nowDate": "2026-11-27",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/madam.konditer.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "roman.pro.food",
@@ -2256,11 +2282,11 @@
   },
   {
    "handle": "murashova_ns",
-   "before": 1220,
+   "before": 1210,
    "after": 6038,
    "start": null,
    "afterDate": "2026-08-13",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "видеоконтент",
    "result": "за 2 месяца выросла в 4 раза - вернулся старый клиент, появились запросы на сотрудничество в директе",
    "name": "Наталья | Как снимать себя на телефон | рилс | контент | видео",
@@ -2269,7 +2295,9 @@
    "sub": "Маркетинг, SMM, нейросети",
    "now": 15089,
    "nowDate": "2026-11-27",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/murashova_ns.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "stilnyy_sad",
@@ -2356,7 +2384,7 @@
    "after": 14210,
    "start": "2026-07-24",
    "afterDate": "2026-11-21",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "lifestyle content creator",
    "result": "Зарабатывала 0 ! Бартера 0! Стала около 30.000₽ в мес плюс бартер , одежда косметика витамины шампуни и тд",
    "name": "VIKTORY | UGC Influencer• lifestyle content creator",
@@ -2365,7 +2393,9 @@
    "sub": "Маркетинг, SMM, нейросети",
    "now": 14666,
    "nowDate": "2026-11-27",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/viktory.tr.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "kirina_alena",
@@ -3066,13 +3096,13 @@
   },
   {
    "handle": "irina_franco_simf",
-   "before": 4913,
+   "before": 24,
    "start": "2026-10-17",
    "after": null,
    "afterDate": null,
    "now": 9496,
    "nowDate": "2026-12-01",
-   "kind": "отзыв марафона",
+   "kind": "скрин",
    "said": true,
    "saidSrc": "анкета",
    "niche": "психолог",
@@ -3082,9 +3112,10 @@
    "sph": "mind",
    "sub": "Психологи",
    "public": true,
-   "beforeImg": null,
+   "beforeImg": "photos/before/irina_franco_simf.jpg",
    "afterImg": null,
-   "marafonPost": "DgU40elzgXh"
+   "marafonPost": "DgU40elzgXh",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "olga.bogdanova.design",
@@ -3105,11 +3136,11 @@
   },
   {
    "handle": "lyubovikova",
-   "before": 562,
+   "before": 669,
    "after": 1086,
    "start": null,
    "afterDate": "2026-10-07",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "ведение блога, туториал",
    "result": "в два раза увеличилось количество подписчиков, заявки с блога на консультацию",
    "name": "Дарья • стратегия",
@@ -3118,7 +3149,9 @@
    "sub": "Лайфстайл",
    "now": 9062,
    "nowDate": "2026-11-27",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/lyubovikova.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "katy_hairs_",
@@ -3669,11 +3702,11 @@
   },
   {
    "handle": "anetta_step_33",
-   "before": 0,
+   "before": 8,
    "after": 871,
    "start": "2026-04-12",
    "afterDate": "2026-06-06",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "мама хоккеиста которая, занимается пропагандой детского спорта",
    "result": "ровно месяц",
    "name": "Анетта мама хоккеиста",
@@ -3682,7 +3715,9 @@
    "sub": "Мамы и многодетные",
    "now": 6670,
    "nowDate": "2026-11-27",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/anetta_step_33.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "style_lytkarino",
@@ -3690,7 +3725,7 @@
    "after": 4848,
    "start": null,
    "afterDate": "2026-11-13",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "Бьюти/владелец салона красоты",
    "result": null,
    "name": "Стрижки * окрашивание * маникюр * Лыткарино",
@@ -3699,7 +3734,9 @@
    "sub": "Волосы",
    "now": 6659,
    "nowDate": "2026-11-27",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/style_lytkarino.jpg",
+   "beforeSrc": "архив чатов Айрата"
   },
   {
    "handle": "artem_kapish",
@@ -11281,6 +11318,178 @@
    "public": true,
    "beforeImg": null,
    "afterImg": null
+  },
+  {
+   "handle": "korambo174",
+   "start": null,
+   "after": null,
+   "afterDate": null,
+   "now": 36324,
+   "nowDate": "2026-11-27",
+   "niche": "автоэлектрик",
+   "result": null,
+   "name": "АЛЕКСЕЙ | АВТОЭЛЕКТРИК ИЗ ЧЕЛЯБИНСКА",
+   "photo": "photos/ig/korambo174.jpg",
+   "sph": "expert",
+   "sub": "Авто и техника",
+   "public": false,
+   "before": 111,
+   "kind": "скрин",
+   "beforeImg": "photos/before/korambo174.jpg",
+   "beforeSrc": "архив чатов Айрата",
+   "note": "число со скрина поправлено вручную: 111"
+  },
+  {
+   "handle": "elena_ovchinnikovaa",
+   "start": null,
+   "after": null,
+   "afterDate": null,
+   "now": 33815,
+   "nowDate": "2026-11-27",
+   "niche": "",
+   "result": null,
+   "name": "Остеопластика лица и тела/ Косметолог/Сургут",
+   "photo": "photos/ig/elena_ovchinnikovaa.jpg",
+   "sph": "beauty",
+   "sub": "Косметологи и уход",
+   "public": false,
+   "before": 4486,
+   "kind": "скрин",
+   "beforeImg": "photos/before/elena_ovchinnikovaa.jpg",
+   "beforeSrc": "архив чатов Айрата"
+  },
+  {
+   "handle": "nikolay_danceballet",
+   "start": null,
+   "after": null,
+   "afterDate": null,
+   "now": 12400,
+   "nowDate": "2026-11-28",
+   "niche": "",
+   "result": null,
+   "name": "Уроки классического танца для детей",
+   "photo": "photos/ig/nikolay_danceballet.jpg",
+   "sph": "health",
+   "sub": "Фитнес и спорт",
+   "public": false,
+   "before": 1690,
+   "kind": "скрин",
+   "beforeImg": "photos/before/nikolay_danceballet.jpg",
+   "beforeSrc": "архив чатов Айрата"
+  },
+  {
+   "handle": "alexander.pavlov.designer",
+   "start": null,
+   "after": null,
+   "afterDate": null,
+   "now": 429000,
+   "nowDate": "2026-11-28",
+   "niche": "",
+   "result": null,
+   "name": "Дизайнер-стилист, бренд одежды",
+   "photo": "photos/ig/alexander.pavlov.designer.jpg",
+   "sph": "beauty",
+   "sub": "Стилисты и мода",
+   "public": false,
+   "before": 131000,
+   "kind": "скрин",
+   "beforeImg": "photos/before/alexander.pavlov.designer.jpg",
+   "beforeSrc": "архив чатов Айрата"
+  },
+  {
+   "handle": "oksana_nova14",
+   "start": null,
+   "after": null,
+   "afterDate": null,
+   "now": 10379,
+   "nowDate": "2026-11-27",
+   "niche": "",
+   "result": null,
+   "name": "Oksana_Nova | Travel Content Creator",
+   "photo": "photos/ig/oksana_nova14.jpg",
+   "sph": "travel",
+   "sub": "Путешествия",
+   "public": false,
+   "before": 2881,
+   "kind": "скрин",
+   "beforeImg": "photos/before/oksana_nova14.jpg",
+   "beforeSrc": "архив чатов Айрата"
+  },
+  {
+   "handle": "ilona_pelican_tour",
+   "start": null,
+   "after": null,
+   "afterDate": null,
+   "now": 22829,
+   "nowDate": "2026-11-27",
+   "niche": "Турагентство",
+   "result": null,
+   "name": "Илона Попандопуло | Турагентство \"Pelican tour\"",
+   "photo": "photos/ig/ilona_pelican_tour.jpg",
+   "sph": "travel",
+   "sub": "Гиды и туры",
+   "public": false,
+   "before": 2638,
+   "kind": "скрин",
+   "beforeImg": "photos/before/ilona_pelican_tour.jpg",
+   "beforeSrc": "архив чатов Айрата"
+  },
+  {
+   "handle": "alena.min.travel",
+   "start": null,
+   "after": null,
+   "afterDate": null,
+   "now": 16000,
+   "nowDate": "2026-12-02",
+   "niche": "путешествия",
+   "result": null,
+   "name": "Алена Мин | Про Путешествия",
+   "photo": "photos/ig/alena.min.travel.jpg",
+   "sph": "travel",
+   "sub": "Путешествия",
+   "public": false,
+   "before": 8,
+   "kind": "скрин",
+   "beforeImg": "photos/before/alena.min.travel.jpg",
+   "beforeSrc": "архив чатов Айрата"
+  },
+  {
+   "handle": "olgakarpakova_gid",
+   "start": null,
+   "after": null,
+   "afterDate": null,
+   "now": 8822,
+   "nowDate": "2026-11-27",
+   "niche": "фотограф",
+   "result": null,
+   "name": "Ольга Карпакова /экскурсовод/ гид СПБ.",
+   "photo": "photos/ig/olgakarpakova_gid.jpg",
+   "sph": "travel",
+   "sub": "Гиды и туры",
+   "public": false,
+   "before": 217,
+   "kind": "скрин",
+   "beforeImg": "photos/before/olgakarpakova_gid.jpg",
+   "beforeSrc": "архив чатов Айрата"
+  },
+  {
+   "handle": "almazbai_dragon",
+   "start": null,
+   "after": null,
+   "afterDate": null,
+   "now": 37000,
+   "nowDate": "2026-12-01",
+   "niche": "фитнес-тренер, осанка",
+   "result": null,
+   "name": "Исправление осанки | Дети и Взрослые",
+   "photo": "photos/ig/almazbai_dragon.jpg",
+   "sph": "health",
+   "sub": "Фитнес и спорт",
+   "public": false,
+   "before": 17900,
+   "kind": "скрин",
+   "beforeImg": "photos/before/almazbai_dragon.jpg",
+   "beforeSrc": "архив чатов Айрата"
   }
  ]
 }
