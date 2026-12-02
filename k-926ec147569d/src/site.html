@@ -731,7 +731,7 @@ html.pick-open{overflow:hidden}
 @media (min-width:700px){.rv-nav{display:grid;place-items:center;position:absolute;top:50%;z-index:3;width:52px;height:52px;margin-top:-26px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:28px;cursor:pointer}.rv-nav.p{left:24px}.rv-nav.n{right:24px}}
 .v-badge-soc{display:inline-flex;gap:4px;vertical-align:middle;margin-left:4px}
 
-/* ---------- видеоотзывы, разборы, бесплатные уроки (02.12.2026) ---------- */
+/* ---------- видеоотзывы, разборы (02.12.2026) ---------- */
 .vid-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:18px}
 @media (max-width:560px){.vid-grid{grid-template-columns:1fr 1fr;gap:10px}.vcard{border-radius:16px}.vcard .vc-play{width:34px;height:34px;font-size:13px;top:9px;left:9px}.vcard .vc-m{top:11px;right:9px;font-size:10px;padding:4px 7px}.vcard .vc-b{padding:36px 10px 10px}.vcard .vc-t{font-size:12px}.vcard .vc-n{font-size:11px}}
@@ -759,12 +759,6 @@ html.pick-open{overflow:hidden}
 .rz p.cut{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .rz .rz-f{display:flex;gap:14px;align-items:center;margin-top:12px;font-size:13px}
 .rz .rz-f button{border:0;background:none;padding:0;color:var(--red);font:700 13px var(--text);cursor:pointer}
-.gift-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:24px}
-.gift{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:14px 16px;text-decoration:none;color:var(--ink);box-shadow:var(--sh);transition:transform .25s}
-.gift:hover{transform:translateY(-2px)}
-.gift .g-i{flex:none;width:46px;height:46px;border-radius:14px;background:var(--y);display:grid;place-items:center;font-size:20px}
-.gift b{display:block;font-size:15px;line-height:1.25}
-.gift small{color:var(--mute);font-size:12.5px}
 </style>
 </head>
 <body>
@@ -926,14 +920,6 @@ html.pick-open{overflow:hidden}
   <div class="more"><button class="btn" id="rz-more">Показать все разборы</button></div>
 </div></section>
 
-<section id="gifts-s" class="sec-next"><div class="wrap">
-  <div class="eyebrow rv">Подарки от Айрата</div>
-  <h2 class="rv">бесплатные <em>уроки</em></h2>
-  <p class="lead rv" id="gift-lead"></p>
-  <div class="gift-grid" id="gift-grid"></div>
-  <div class="more"><button class="btn" id="gift-more">Показать все уроки</button></div>
-</div></section>
-
 <section id="how-s"><div class="wrap">
   <div class="offer-head">
     <div class="eyebrow rv">Как проходит неделя</div>
@@ -985,7 +971,7 @@ html.pick-open{overflow:hidden}
 </div></section><!--@endif-->
 
 <nav class="m-nav" id="m-nav" aria-label="Разделы">
-  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><a href="#video-s">Видео</a><a href="#how-s">Отзывы</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a><a href="#razbory-s">Разборы</a><a href="#gifts-s">Уроки</a><!--@if external--><a class="buy" href="#join-s" data-join="меню">990 ₽</a><!--@endif-->
+  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><a href="#video-s">Видео</a><a href="#how-s">Отзывы</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a><a href="#razbory-s">Разборы</a><!--@if external--><a class="buy" href="#join-s" data-join="меню">990 ₽</a><!--@endif-->
 </nav>
 <!--@if external--><div class="m-bar" id="m-bar"><span>Марафон Жёлтого · <b>990 ₽</b></span><a class="btn btn-join" href="#join-s" data-join="липкая-кнопка">Хочу →</a></div><!--@endif-->
 <div class="rv-view" id="rv-view" hidden><div class="rv-top"><img id="rv-ava" alt=""><b id="rv-name"></b><button type="button" id="rv-x" aria-label="Закрыть">×</button></div><div class="rv-dots" id="rv-dots"></div><div class="rv-strip" id="rv-strip"></div><button type="button" class="rv-nav p" id="rv-p" aria-label="Назад">‹</button><button type="button" class="rv-nav n" id="rv-n" aria-label="Дальше">›</button><!--@if internal--><a class="btn rv-go" id="rv-go" target="_blank" rel="noopener">Смотреть в Instagram</a><!--@endif--></div>
@@ -1462,7 +1448,7 @@ $('#dlg-body').addEventListener('click', (e) => { const b = e.target.closest('[d
 render(true);
 
 
-/* ---------- видеоотзывы, разборы, бесплатные уроки (данные: tools/add_bank_otzyvy.py) ---------- */
+/* ---------- видеоотзывы, разборы (данные: tools/add_bank_otzyvy.py) ---------- */
 const VIDS = D.videos || [];
 const vidOf = (src) => VIDS.find((v) => v.src === src);
 function caseExtra(c) {
@@ -1522,21 +1508,6 @@ $('#vid-dlg').addEventListener('click', (e) => { if (e.target.id === 'vid-dlg') 
     };
     $('#rz-grid').addEventListener('click', (e) => { const b = e.target.closest('[data-rz]'); if (!b) return; const p = $('#rz-t' + b.dataset.rz); const open = p.classList.toggle('cut'); b.textContent = open ? 'Читать целиком' : 'Свернуть'; });
     $('#rz-more').addEventListener('click', () => { all = true; draw(); });
-    draw();
-  }
-}
-{
-  const G = D.gifts || [];
-  if (!G.length) $('#gifts-s').hidden = true;
-  else {
-    let all = false;
-    $('#gift-lead').textContent = `${G.length} коротких видеоуроков от Айрата — забирай бесплатно: зачем вести блог, настройки телефона, съёмка и монтаж.`;
-    const ic = (t) => /монтаж|edit/i.test(t) ? '✂️' : /сторис/i.test(t) ? '📲' : /прода|деньг|клиент/i.test(t) ? '💰' : /идеи|сценар|контент/i.test(t) ? '💡' : '🎁';
-    const draw = () => {
-      $('#gift-grid').innerHTML = G.slice(0, all ? G.length : 8).map((g) => `<a class="gift" href="${esc(g.url)}" target="_blank" rel="noopener"><span class="g-i">${ic(g.title)}</span><span><b>${esc(g.title)}</b><small>${esc([g.kind, g.dur].filter(Boolean).join(' · '))} · забрать бесплатно</small></span></a>`).join('');
-      $('#gift-more').hidden = all || G.length <= 8;
-    };
-    $('#gift-more').addEventListener('click', () => { all = true; draw(); });
     draw();
   }
 }
