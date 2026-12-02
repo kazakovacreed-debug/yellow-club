@@ -2,16 +2,16 @@
  "meta": {
   "source": "База учеников.xlsx (архив Айрата 2021–2026), лист «Кейсы»",
   "built": "2026-12-01",
-  "total": 577,
+  "total": 578,
   "withNow": 563,
   "public": 541,
-  "screens": 185,
+  "screens": 187,
   "sourceScreens": "скрины профилей из архива чатов Айрата (tg_photos_*.zip) и чата кейсов клуба; «сейчас» — страница профиля Instagram 01.12.2026",
   "said": 268,
   "sourceSaid": "анкеты бота «Точка А → Точка Б» (@yellow_cases_bot), выгрузка 01.12.2026: «было» со слов участника, «сейчас» — Instagram 01.12.2026; только рост от ×2",
   "marafon": 39,
   "offline100": "2026-12-01: +1 из анкет офлайна, «сейчас» обновлено у 38",
-  "archiveShots": "2026-12-02: скрин «было» из архива чатов — 19 обновлено, 9 новых"
+  "archiveShots": "2026-12-02: скрин «было» из архива чатов — 1 обновлено, 1 новых"
  },
  "items": [
   {
@@ -206,7 +206,7 @@
    "handle": "alionainmotion",
    "before": 8825,
    "after": 8825,
-   "start": null,
+   "start": "2026-06-30",
    "afterDate": "2026-03-31",
    "kind": "скрин",
    "niche": "travel lifestyle блог",
@@ -219,7 +219,8 @@
    "nowDate": "2026-11-27",
    "public": true,
    "beforeImg": "photos/before/alionainmotion.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "3751085840_17668"
   },
   {
    "handle": "matv.elena2308",
@@ -276,7 +277,7 @@
    "handle": "jevgenijadavidova",
    "before": 1564,
    "after": 56100,
-   "start": null,
+   "start": "2026-03-15",
    "afterDate": "2026-03-18",
    "kind": "скрин",
    "niche": "бьюти, парикмахер и визажист",
@@ -289,7 +290,8 @@
    "nowDate": "2026-11-27",
    "public": true,
    "beforeImg": "photos/before/jevgenijadavidova.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "3751085840_1850"
   },
   {
    "handle": "marina_decorio",
@@ -429,7 +431,7 @@
    "handle": "akarelina_photo",
    "before": 1254,
    "after": 89400,
-   "start": null,
+   "start": "2026-04-21",
    "afterDate": "2026-11-28",
    "kind": "скрин",
    "niche": "фотограф",
@@ -442,7 +444,8 @@
    "nowDate": "2026-11-27",
    "public": true,
    "beforeImg": "photos/before/akarelina_photo.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "3751085840_5259"
   },
   {
    "handle": "fitan_ya",
@@ -1053,9 +1056,9 @@
    "handle": "rina.gott",
    "before": 232,
    "after": 1233,
-   "start": "2026-02-07",
+   "start": "2026-04-05",
    "afterDate": "2026-06-11",
-   "kind": "шаблон капитана",
+   "kind": "скрин",
    "niche": "лайфблог",
    "result": "добавилось 1000 новых подписчиков за 1,5 месяца только рилсами.",
    "name": "Рина/БабЫра • Делюсь опытом и теплом",
@@ -1064,7 +1067,10 @@
    "sub": "Лайфстайл",
    "now": 50547,
    "nowDate": "2026-11-27",
-   "public": true
+   "public": true,
+   "beforeImg": "photos/before/rina.gott.jpg",
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "2314010695_1043"
   },
   {
    "handle": "anasya_aliaterra",
@@ -1172,7 +1178,7 @@
    "handle": "like_gamak",
    "before": 7816,
    "after": null,
-   "start": null,
+   "start": "2026-03-01",
    "afterDate": null,
    "kind": "скрин",
    "niche": "макраме",
@@ -1185,7 +1191,8 @@
    "nowDate": "2026-12-01",
    "public": true,
    "beforeImg": "photos/before/like_gamak.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "2314010695_951"
   },
   {
    "handle": "alena_shchepilova",
@@ -2082,7 +2089,7 @@
    "handle": "perfectbrow_nk",
    "before": 1948,
    "after": 14700,
-   "start": null,
+   "start": "2026-10-13",
    "afterDate": "2026-10-13",
    "kind": "скрин",
    "niche": "бьюти",
@@ -2095,7 +2102,8 @@
    "nowDate": "2026-11-27",
    "public": true,
    "beforeImg": "photos/before/perfectbrow_nk.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "3751085840_36640"
   },
   {
    "handle": "aerotopa",
@@ -2228,7 +2236,7 @@
    "handle": "madam.konditer",
    "before": 3418,
    "after": 3400,
-   "start": null,
+   "start": "2026-10-22",
    "afterDate": "2026-10-22",
    "kind": "скрин",
    "niche": "Кондитерская",
@@ -2241,7 +2249,8 @@
    "nowDate": "2026-11-27",
    "public": true,
    "beforeImg": "photos/before/madam.konditer.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "3751085840_38187"
   },
   {
    "handle": "roman.pro.food",
@@ -2284,7 +2293,7 @@
    "handle": "murashova_ns",
    "before": 1210,
    "after": 6038,
-   "start": null,
+   "start": "2026-08-13",
    "afterDate": "2026-08-13",
    "kind": "скрин",
    "niche": "видеоконтент",
@@ -2297,7 +2306,8 @@
    "nowDate": "2026-11-27",
    "public": true,
    "beforeImg": "photos/before/murashova_ns.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "3751085840_25596"
   },
   {
    "handle": "stilnyy_sad",
@@ -3138,7 +3148,7 @@
    "handle": "lyubovikova",
    "before": 669,
    "after": 1086,
-   "start": null,
+   "start": "2026-10-07",
    "afterDate": "2026-10-07",
    "kind": "скрин",
    "niche": "ведение блога, туториал",
@@ -3151,7 +3161,8 @@
    "nowDate": "2026-11-27",
    "public": true,
    "beforeImg": "photos/before/lyubovikova.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "3751085840_35848"
   },
   {
    "handle": "katy_hairs_",
@@ -3723,7 +3734,7 @@
    "handle": "style_lytkarino",
    "before": 807,
    "after": 4848,
-   "start": null,
+   "start": "2026-11-13",
    "afterDate": "2026-11-13",
    "kind": "скрин",
    "niche": "Бьюти/владелец салона красоты",
@@ -3736,7 +3747,8 @@
    "nowDate": "2026-11-27",
    "public": true,
    "beforeImg": "photos/before/style_lytkarino.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "3751085840_41286"
   },
   {
    "handle": "artem_kapish",
@@ -11341,7 +11353,7 @@
   },
   {
    "handle": "elena_ovchinnikovaa",
-   "start": null,
+   "start": "2026-02-27",
    "after": null,
    "afterDate": null,
    "now": 33815,
@@ -11356,7 +11368,8 @@
    "before": 4486,
    "kind": "скрин",
    "beforeImg": "photos/before/elena_ovchinnikovaa.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "3751085840_1280"
   },
   {
    "handle": "nikolay_danceballet",
@@ -11379,7 +11392,7 @@
   },
   {
    "handle": "alexander.pavlov.designer",
-   "start": null,
+   "start": "2025-12-24",
    "after": null,
    "afterDate": null,
    "now": 429000,
@@ -11394,11 +11407,12 @@
    "before": 131000,
    "kind": "скрин",
    "beforeImg": "photos/before/alexander.pavlov.designer.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "2073736158_21984"
   },
   {
    "handle": "oksana_nova14",
-   "start": null,
+   "start": "2026-03-02",
    "after": null,
    "afterDate": null,
    "now": 10379,
@@ -11413,11 +11427,12 @@
    "before": 2881,
    "kind": "скрин",
    "beforeImg": "photos/before/oksana_nova14.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "3751085840_1463"
   },
   {
    "handle": "ilona_pelican_tour",
-   "start": null,
+   "start": "2026-06-27",
    "after": null,
    "afterDate": null,
    "now": 22829,
@@ -11432,11 +11447,12 @@
    "before": 2638,
    "kind": "скрин",
    "beforeImg": "photos/before/ilona_pelican_tour.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "3751085840_17324"
   },
   {
    "handle": "alena.min.travel",
-   "start": null,
+   "start": "2026-05-07",
    "after": null,
    "afterDate": null,
    "now": 16000,
@@ -11451,11 +11467,12 @@
    "before": 8,
    "kind": "скрин",
    "beforeImg": "photos/before/alena.min.travel.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "3751085840_7698"
   },
   {
    "handle": "olgakarpakova_gid",
-   "start": null,
+   "start": "2026-04-21",
    "after": null,
    "afterDate": null,
    "now": 8822,
@@ -11470,11 +11487,12 @@
    "before": 217,
    "kind": "скрин",
    "beforeImg": "photos/before/olgakarpakova_gid.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "3751085840_5269"
   },
   {
    "handle": "almazbai_dragon",
-   "start": null,
+   "start": "2026-01-31",
    "after": null,
    "afterDate": null,
    "now": 37000,
@@ -11489,7 +11507,28 @@
    "before": 17900,
    "kind": "скрин",
    "beforeImg": "photos/before/almazbai_dragon.jpg",
-   "beforeSrc": "архив чатов Айрата"
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "2314010695_766"
+  },
+  {
+   "handle": "andrulia_food",
+   "start": "2026-04-12",
+   "after": null,
+   "afterDate": null,
+   "now": 226006,
+   "nowDate": "2026-11-27",
+   "niche": "фуд блогер",
+   "result": null,
+   "name": "Юлия Андреева | фуд блог | инфлюенсер | рецепты",
+   "photo": "photos/ig/andrulia_food.jpg",
+   "sph": "food",
+   "sub": "Рецепты и домашняя кухня",
+   "public": false,
+   "before": 3886,
+   "kind": "скрин",
+   "beforeImg": "photos/before/andrulia_food.jpg",
+   "beforeSrc": "архив чатов Айрата",
+   "beforeFile": "2314010695_1086"
   }
  ]
 }

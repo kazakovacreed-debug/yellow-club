@@ -98,6 +98,10 @@ def crop(src, handle, out):
     im.crop((0, top, W, bottom)).save(out, quality=88)
 
 
+def fz(x):
+    return re.sub(r'[._]', '', x.translate(str.maketrans('1i|0', 'lllo')))
+
+
 def main():
     P = json.loads(PASS.read_text(encoding='utf-8'))
     D = json.loads(DATA.read_text(encoding='utf-8'))
@@ -111,11 +115,19 @@ def main():
         t = open(f).read(); tl = t.lower()
         n = followers(t)
         if n is None: continue
-        for h in handles:
-            if re.search(r'(?<![a-z0-9._])' + re.escape(h) + r'(?![a-z0-9_])', tl):
-                cand.setdefault(h, []).append((n, Path(f).stem)); break
+        hit = next((h for h in handles if re.search(r'(?<![a-z0-9._])' + re.escape(h) + r'(?![a-z0-9_])', tl)), None)
+        if not hit:  # ник с ошибкой распознавания: l/1/i/|, o/0, без точек и подчёркиваний
+            toks = {fz(x) for x in re.findall(r'[a-z0-9._|]{5,}', tl)}
+            hit = next((h for h in handles if len(h) >= 7 and fz(h) in toks), None)
+        if hit: cand.setdefault(hit, []).append((n, Path(f).stem))
     added = upd = skipped = 0
     (ROOT / 'photos' / 'before').mkdir(exist_ok=True)
+    dated = 0
+    for h, cs in cand.items():  # дата «было» у уже добавленных скринов из архива
+        it = items.get(h)
+        if it and it.get('beforeSrc') == 'архив чатов Айрата' and not it.get('start'):
+            st = it.get('beforeFile') or next((s for n, s in sorted(cs) if n == it.get('before')), None)
+            if st and dates.get(st): it['start'] = dates[st]; it['beforeFile'] = st; dated += 1
     for h, cs in cand.items():
         it = items.get(h)
         if h in SKIP or (it and it.get('beforeImg')): continue
@@ -129,7 +141,7 @@ def main():
         out = ROOT / 'photos' / 'before' / (h + '.jpg')
         crop(src, h, str(out))
         date = dates.get(stem)
-        shot = {'before': n, 'kind': 'скрин', 'beforeImg': f'photos/before/{h}.jpg', 'beforeSrc': 'архив чатов Айрата'}
+        shot = {'before': n, 'kind': 'скрин', 'beforeImg': f'photos/before/{h}.jpg', 'beforeSrc': 'архив чатов Айрата', 'beforeFile': stem}
         if date: shot['start'] = date
         if it:
             it.update(shot); upd += 1
@@ -142,7 +154,7 @@ def main():
     P['meta']['total'] = len(P['items'])
     P['meta']['archiveShots'] = f'{datetime.date.today().isoformat()}: скрин «было» из архива чатов — {upd} обновлено, {added} новых'
     PASS.write_text(json.dumps(P, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'скринов-кандидатов: {len(cand)} ников; обновлено {upd}, добавлено {added}, пропущено (рост меньше ×2 или нет «сейчас») {skipped}')
+    print(f'скринов-кандидатов: {len(cand)} ников; дата «было» проставлена {dated}; обновлено {upd}, добавлено {added}, пропущено (рост меньше ×2 или нет «сейчас») {skipped}')
 
 
 main()
