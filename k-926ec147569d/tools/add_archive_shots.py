@@ -22,7 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 ARCH = Path(sys.argv[1])
 BASE = Path(sys.argv[2]) if len(sys.argv) > 2 else None  # База_ДО_ПОСЛЕ.xlsx: согласие на публикацию из анкет бота
 # скрины, которые не годятся: коллаж из нескольких скринов, скрин внутри скрина, чужой профиль
-SKIP = {'elena.placeguide', 'irina_matemat', 'marinelasaiapin', 'olga.bogdanova.design', 'oliya_expert', 'vyazanie_arm', 'fateeva_magic', 'natadecoradora'}
+SKIP = {'elena.placeguide', 'irina_matemat', 'marinelasaiapin', 'olga.bogdanova.design', 'oliya_expert', 'vyazanie_arm', 'fateeva_magic', 'natadecoradora',
+        'aleksej_travel_adv', 'ilnar_gi', 'sharing', 'thoughts', 'lifestyle', 'creator', 'recipes', 'cooking', 'curious', 'working'}
 PASS = ROOT / 'data' / 'passport.json'
 DATA = ROOT / 'data' / 'data.json'
 
@@ -99,6 +100,9 @@ def crop(src, handle, out):
     im.crop((0, top, W, bottom)).save(out, quality=88)
 
 
+TAILS = ('vye', 'vy', 've', 'vs', 'ye', 'ys', 'yv', 'yy', 'v', 'y')
+
+
 def fz(x):
     return re.sub(r'[._]', '', x.translate(str.maketrans('1i|0', 'lllo')))
 
@@ -129,7 +133,10 @@ def main():
         tl = '\n'.join(lines[:cut + 1])
         hit = next((h for h in handles if re.search(r'(?<![a-z0-9._])' + re.escape(h) + r'(?![a-z0-9_])', tl)), None)
         if not hit:  # ник с ошибкой распознавания: l/1/i/|, o/0, без точек и подчёркиваний
-            toks = {fz(x) for x in re.findall(r'[a-z0-9._|]{5,}', tl)}
+            raw = re.findall(r'[a-z0-9._|]{5,}', tl)
+            # у своего профиля рядом с ником стрелка «⌄» — распознаётся как прилипшие v / y / ye
+            raw += [x[:-len(t)] for x in raw for t in TAILS if x.endswith(t) and len(x) - len(t) >= 5]
+            toks = {fz(x) for x in raw}
             hit = next((h for h in handles if len(h) >= 7 and fz(h) in toks), None)
         if hit: cand.setdefault(hit, []).append((n, Path(f).stem))
     consent = set()

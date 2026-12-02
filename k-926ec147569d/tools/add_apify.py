@@ -16,7 +16,8 @@ import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
 # ники, которые выделились из анкеты с ошибкой (ссылка на ролик, обрывок ника) — чужие аккаунты
-BAD = {'reel', 'reels', 'olga_', '_100k', 'li', 'stories', 'explore'}
+BAD = {'reel', 'reels', 'olga_', '_100k', 'li', 'stories', 'explore',
+       'sharing', 'thoughts', 'lifestyle', 'creator', 'recipes', 'cooking', 'curious', 'working'}  # слова из интерфейса Instagram
 PASS = ROOT / 'data' / 'passport.json'
 
 SUBS = [  # (слова в нише/имени/описании, сфера, подсфера) — первое совпадение
