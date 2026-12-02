@@ -121,12 +121,45 @@ def passport(public):
     return {"meta": p["meta"], "items": items}
 
 
+AIRAT = (1528124, "2026-12-01")   # подписчики Айрата в Instagram и дата проверки
+
+
+def subs_total():
+    """Счётчик подписчиков клуба: все уникальные аккаунты участников (кейсы + паспорт) + Айрат.
+    Пересчитывается при каждой сборке — растёт сам, когда добавляются кейсы или обновляются цифры."""
+    d = load("data")
+    p = json.loads(PASSPORT.read_text(encoding="utf-8")) if PASSPORT.exists() else {"items": []}
+    f = {}  # ник → (подписчики, дата); берём самую свежую цифру
+    for a in d["accounts"]:
+        if a.get("followers") is not None and not a.get("gone"):
+            f[a["handle"].lower()] = (a["followers"], a.get("checked") or "")
+    for i in p["items"]:
+        h = i["handle"].lower()
+        if i.get("now") is not None and (h not in f or (i.get("nowDate") or "") > f[h][1]):
+            f[h] = (i["now"], i.get("nowDate") or "")
+    f.pop("airat_shakurov", None)
+    members = sum(v[0] for v in f.values())
+    ds = sorted(v[1] for v in f.values() if v[1])
+    ru = lambda x: ".".join(reversed(x.split("-")))
+    dates = ru(ds[0]) if ds[0] == ds[-1] else f"{ru(ds[0])[:5]}–{ru(ds[-1])}"
+    sp = lambda n: f"{n:,}".replace(",", " ")
+    total = members + AIRAT[0]
+    n = len(f)
+    one = n % 10 == 1 and n % 100 != 11
+    few = 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14
+    nWord = "участник" if one else "участника" if few else "участников"
+    return {"total": str(total), "totalF": sp(total), "membersF": sp(members), "nF": sp(n), "nWord": nWord, "nGen": "участника" if one else "участников",
+            "airatF": sp(AIRAT[0]), "airatDate": ru(AIRAT[1]), "dates": dates}
+
+
 def build_variant(cfg):
     html = cut_variants(SITE.read_text(encoding="utf-8"), cfg["variant"])
     d, rev, wall = load("data"), load("rev-data"), load("wall-data")
     if cfg.get("publicData"):
         d, rev, wall = public_data(d, rev, wall)
     html = html.replace("{{cfg}}", minify({k: cfg[k] for k in ("variant", "links", "version", "botUtm")}))
+    for k, v in subs_total().items():
+        html = html.replace("{{subs.%s}}" % k, v)
     html = html.replace("{{title}}", cfg["title"]).replace("{{version}}", cfg["version"])
     html = fill(html, {"data": d, "rev-data": rev, "wall-data": wall, "passport-data": passport(cfg.get("publicData"))})
     if "{{" in re.sub(r'<script id="[\w-]+" type="application/json">.*?</script>', "", html, flags=re.S):
