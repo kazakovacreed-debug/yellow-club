@@ -780,7 +780,7 @@ html.pick-open{overflow:hidden}
     <h1>миллион счастливых людей <em>с Жёлтым</em></h1>
     <div class="soc-row" id="soc-row" aria-label="Растём во всех соцсетях"></div>
     <div id="orb-slot"></div>
-    <div class="subs-mini"><b data-count="{{subs.total}}">{{subs.totalF}}</b><span>подписчиков у участников клуба — большинство начинали с нуля</span><small>Пока посчитан только Instagram: {{subs.nF}} {{subs.nWord}} на {{subs.dates}} и Айрат на {{subs.airatDate}}</small></div>
+    <div class="subs-mini"><b data-count="{{subs.total}}">{{subs.totalF}}</b><span>подписчиков у участников клуба — большинство начинали с нуля</span></div>
     <div class="paycard" data-pay="0-первый-экран"></div>
   </div>
 </header>
@@ -848,7 +848,7 @@ html.pick-open{overflow:hidden}
   </div>
   <div class="pp-grid" id="pp-grid"></div>
   <div class="more"><button class="btn" id="pp-more">Показать ещё</button></div>
-  <p class="note" id="pp-note"></p>
+  <!--@if internal--><p class="note" id="pp-note"></p><!--@endif-->
   <!--@if external--><div class="join-cta rv"><p>Каждый из них начинал с первого ролика. Твой паспорт — следующий</p><a class="btn btn-join" href="#join-s" data-join="8-паспорт">Хочу так же</a></div><!--@endif-->
 </div></section>
 
@@ -884,7 +884,7 @@ html.pick-open{overflow:hidden}
       <div class="goal-ticks"><span style="left:0">0</span><span style="left:25%">250 000</span><span style="left:50%">500 000</span><span style="left:75%">750 000</span><span style="left:100%">1 000 000</span></div>
       <div class="goal-cap"><span>Мы прошли <b id="goal-pct">0,53%</b> пути — и это уже достижение</span><span>Цель — <b>1 000 000</b> счастливых историй</span></div>
     </div>
-    <p class="goal-src">5 300 историй без повторов: архив чатов Айрата с 2021 года — 1 980 учеников с кейсами, база кейсов — 1 297, анкеты с Instagram-аккаунтами учеников — 2 340. Подсчёт на 01.12.2026.</p>
+    <!--@if internal--><p class="goal-src">5 300 историй без повторов: архив чатов Айрата с 2021 года — 1 980 учеников с кейсами, база кейсов — 1 297, анкеты с Instagram-аккаунтами учеников — 2 340. Подсчёт на 01.12.2026.</p><!--@endif-->
 
   <!--@if external--><div class="join-cta rv dark"><p>Стань следующей счастливой историей на пути к миллиону</p><a class="btn btn-join" href="#join-s" data-join="4-путь-к-миллиону">Стать историей</a></div><!--@endif-->
 </div></section>
@@ -899,7 +899,7 @@ html.pick-open{overflow:hidden}
     <p class="note" id="q-pp" hidden></p>
   </div>
   <div class="tiers" id="tiers"></div>
-  <p class="note" id="tiers-note"></p>
+  <!--@if internal--><p class="note" id="tiers-note"></p><!--@endif-->
   <!--@if external--><div class="join-cta rv"><p>Хочешь такие же результаты? Расти вместе с нами</p><a class="btn btn-join" href="#join-s" data-join="5-кейсы">Расти вместе с Жёлтым</a></div><!--@endif-->
 </div></section>
 
@@ -1427,7 +1427,7 @@ function render(reset) {
     ${by[k].slice(0, shown[k]).map((i, r) => acard(accCur[i], i, r + 1)).join('') || '<p class="note" style="padding:0 8px">Пока пусто</p>'}
     ${by[k].length > shown[k] ? `<div class="more"><button class="btn" data-more="${k}">Открыть ещё ${Math.min(stepOf(k), by[k].length - shown[k])}</button></div>` : ''}</div>`).join('');
   const nIg = ACC.filter((a) => a.fi?.src === 'ig').length;
-  $('#tiers-note').textContent = `Подписчики, аватарки и шапки профилей — ${LINKS ? 'из Instagram ' : ''}на 27.11–01.12.2026 (проверено ${fmt(nIg)} ${plural(nIg, 'аккаунт', 'аккаунта', 'аккаунтов')}). В каждой графе — от большего к меньшему.` + (rest ? ` Ещё ${fmt(rest)} ${plural(rest, 'аккаунт', 'аккаунта', 'аккаунтов')}: без данных о подписчиках — закрыты или удалены.` : '');
+  if ($('#tiers-note')) $('#tiers-note').textContent = `Подписчики, аватарки и шапки профилей — ${LINKS ? 'из Instagram ' : ''}на 27.11–01.12.2026 (проверено ${fmt(nIg)} ${plural(nIg, 'аккаунт', 'аккаунта', 'аккаунтов')}). В каждой графе — от большего к меньшему.` + (rest ? ` Ещё ${fmt(rest)} ${plural(rest, 'аккаунт', 'аккаунта', 'аккаунтов')}: без данных о подписчиках — закрыты или удалены.` : '');
 }
 $('#active').onclick = (e) => { const b = e.target.closest('[data-clear]'); if (b) { if (b.dataset.clear === 'sphere') st.sub = ''; setFilter(b.dataset.clear, ''); } };
 $('#tiers').addEventListener('click', (e) => {
@@ -1442,7 +1442,7 @@ function igShot(a) {
     <div class="t"><span class="av">${a.photo ? `<img src="${esc(a.photo)}" alt="">` : ''}</span><div><div class="hh">${esc(a.handle)}</div>${f ? `<div class="nums"><div><b>${esc(igN(f))}</b><span>подписчики</span></div></div>` : ''}</div></div>
     ${a.igName ? `<div class="nm">${esc(a.igName)}</div>` : ''}${a.bio ? `<div class="bio">${esc(a.bio)}</div>` : ''}
     <div class="bt"><span>Подписаться</span><span>Сообщение</span></div></div>
-    <p class="shot-cap">Снимок профиля, конец ноября 2026 · найти можно по нику @${esc(a.handle)}</p>`;
+    /*@if internal*/<p class="shot-cap">Снимок профиля, конец ноября 2026 · найти можно по нику @${esc(a.handle)}</p>/*@endif*/`;
 }
 function openAcc(a) {
   const rv = revOf(a.handle);
@@ -1583,7 +1583,7 @@ const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
   const nGrown = L.filter((r) => r.before < 1000 && r.cur >= 10000).length;
   $('#pp-lead').textContent = `${L.length} ${plural(L.length, 'участник', 'участника', 'участников')} клуба: сколько подписчиков было на старте и сколько сейчас. ${nGrown} из них начинали меньше чем с 1 000 — сейчас у каждого больше 10 000.`;
   const nShots = L.filter((r) => r.beforeImg).length, nSaid = L.filter((r) => r.said).length;
-  $('#pp-note').textContent = `«Было» — из анкет кейсов, которые капитаны собирали в чатах клуба, и из анкет участников офлайн-встречи 2026; дата — начало обучения или день кейса${nShots ? `; у ${nShots} ${plural(nShots, 'участника', 'участников', 'участников')} «было» — скрин профиля из чата, его можно открыть` : ''}${nSaid ? `; у ${nSaid} — со слов из анкеты бота кейсов (помечено «со слов»)` : ''}. «Сейчас» — подписчики в Instagram на конец ноября — 1 декабря 2026. Источник: архив чатов Айрата 2021–2026 и анкеты офлайна.`;
+  if ($('#pp-note')) $('#pp-note').textContent = `«Было» — из анкет кейсов, которые капитаны собирали в чатах клуба, и из анкет участников офлайн-встречи 2026; дата — начало обучения или день кейса${nShots ? `; у ${nShots} ${plural(nShots, 'участника', 'участников', 'участников')} «было» — скрин профиля из чата, его можно открыть` : ''}${nSaid ? `; у ${nSaid} — со слов из анкеты бота кейсов (помечено «со слов»)` : ''}. «Сейчас» — подписчики в Instagram на конец ноября — 1 декабря 2026. Источник: архив чатов Айрата 2021–2026 и анкеты офлайна.`;
   const card = (r) => `<button class="pp" data-h="${esc(r.handle)}">
       <span class="pp-top"><span class="orb">${r.photo ? `<img src="${esc(r.photo)}" alt="" loading="lazy">` : esc((r.handle[0] || '?').toUpperCase())}</span>
         <span class="pp-who"><b>@${esc(r.handle)}</b><small>${esc((r.niche || lbl[r.sph] || '').split(/[,.;]/)[0].slice(0, 40))}</small></span><span class="pp-x">${esc(xFmt(r))}</span></span>
@@ -1595,7 +1595,7 @@ const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
     const col = (src, t, n, d, k) => `<figure class="pp-fig">${src ? `<img src="${esc(src)}" alt="">` : `<div class="pp-fig-n">${esc(kfmt(n))}<small>подписчиков</small></div>`}<figcaption><b>${t}: ${esc(k ? kfmt(n) : fmt(n))}</b> · ${esc(dRu(d))}</figcaption></figure>`;
     $('#dlg-body').innerHTML = `<h3 style="margin:0 0 4px">@${esc(r.handle)}</h3><p class="note" style="margin:0 0 14px">${esc((r.niche || '').split(/[,.;]/)[0])}</p>
       <div class="pp-pair">${col(r.beforeImg, 'было', r.before, r.start)}${col(r.afterImg, 'сейчас', r.cur, r.curDate, 1)}</div>
-      <p class="note">«Было» — скрин профиля, который участник присылал в чат клуба${r.beforeSrc ? ` (${esc(r.beforeSrc)})` : ''}. «Сейчас» — страница профиля в Instagram на ${esc(dRu(r.curDate))}.</p>` +
+      /*@if internal*/<p class="note">«Было» — скрин профиля, который участник присылал в чат клуба${r.beforeSrc ? ` (${esc(r.beforeSrc)})` : ''}. «Сейчас» — страница профиля в Instagram на ${esc(dRu(r.curDate))}.</p>/*@endif*/` +
       (LINKS ? `<p><a class="btn" style="display:inline-block;text-decoration:none" href="https://www.instagram.com/${esc(r.handle)}/" target="_blank" rel="noopener">Открыть Instagram</a></p>` : '');
     $('#dlg').showModal();
   };

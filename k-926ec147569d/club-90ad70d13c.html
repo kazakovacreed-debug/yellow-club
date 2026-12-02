@@ -1355,7 +1355,7 @@ function render(reset) {
     ${by[k].slice(0, shown[k]).map((i, r) => acard(accCur[i], i, r + 1)).join('') || '<p class="note" style="padding:0 8px">Пока пусто</p>'}
     ${by[k].length > shown[k] ? `<div class="more"><button class="btn" data-more="${k}">Открыть ещё ${Math.min(stepOf(k), by[k].length - shown[k])}</button></div>` : ''}</div>`).join('');
   const nIg = ACC.filter((a) => a.fi?.src === 'ig').length;
-  $('#tiers-note').textContent = `Подписчики, аватарки и шапки профилей — ${LINKS ? 'из Instagram ' : ''}на 27.11–01.12.2026 (проверено ${fmt(nIg)} ${plural(nIg, 'аккаунт', 'аккаунта', 'аккаунтов')}). В каждой графе — от большего к меньшему.` + (rest ? ` Ещё ${fmt(rest)} ${plural(rest, 'аккаунт', 'аккаунта', 'аккаунтов')}: без данных о подписчиках — закрыты или удалены.` : '');
+  if ($('#tiers-note')) $('#tiers-note').textContent = `Подписчики, аватарки и шапки профилей — ${LINKS ? 'из Instagram ' : ''}на 27.11–01.12.2026 (проверено ${fmt(nIg)} ${plural(nIg, 'аккаунт', 'аккаунта', 'аккаунтов')}). В каждой графе — от большего к меньшему.` + (rest ? ` Ещё ${fmt(rest)} ${plural(rest, 'аккаунт', 'аккаунта', 'аккаунтов')}: без данных о подписчиках — закрыты или удалены.` : '');
 }
 $('#active').onclick = (e) => { const b = e.target.closest('[data-clear]'); if (b) { if (b.dataset.clear === 'sphere') st.sub = ''; setFilter(b.dataset.clear, ''); } };
 $('#tiers').addEventListener('click', (e) => {
@@ -1511,7 +1511,7 @@ const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
   const nGrown = L.filter((r) => r.before < 1000 && r.cur >= 10000).length;
   $('#pp-lead').textContent = `${L.length} ${plural(L.length, 'участник', 'участника', 'участников')} клуба: сколько подписчиков было на старте и сколько сейчас. ${nGrown} из них начинали меньше чем с 1 000 — сейчас у каждого больше 10 000.`;
   const nShots = L.filter((r) => r.beforeImg).length, nSaid = L.filter((r) => r.said).length;
-  $('#pp-note').textContent = `«Было» — из анкет кейсов, которые капитаны собирали в чатах клуба, и из анкет участников офлайн-встречи 2026; дата — начало обучения или день кейса${nShots ? `; у ${nShots} ${plural(nShots, 'участника', 'участников', 'участников')} «было» — скрин профиля из чата, его можно открыть` : ''}${nSaid ? `; у ${nSaid} — со слов из анкеты бота кейсов (помечено «со слов»)` : ''}. «Сейчас» — подписчики в Instagram на конец ноября — 1 декабря 2026. Источник: архив чатов Айрата 2021–2026 и анкеты офлайна.`;
+  if ($('#pp-note')) $('#pp-note').textContent = `«Было» — из анкет кейсов, которые капитаны собирали в чатах клуба, и из анкет участников офлайн-встречи 2026; дата — начало обучения или день кейса${nShots ? `; у ${nShots} ${plural(nShots, 'участника', 'участников', 'участников')} «было» — скрин профиля из чата, его можно открыть` : ''}${nSaid ? `; у ${nSaid} — со слов из анкеты бота кейсов (помечено «со слов»)` : ''}. «Сейчас» — подписчики в Instagram на конец ноября — 1 декабря 2026. Источник: архив чатов Айрата 2021–2026 и анкеты офлайна.`;
   const card = (r) => `<button class="pp" data-h="${esc(r.handle)}">
       <span class="pp-top"><span class="orb">${r.photo ? `<img src="${esc(r.photo)}" alt="" loading="lazy">` : esc((r.handle[0] || '?').toUpperCase())}</span>
         <span class="pp-who"><b>@${esc(r.handle)}</b><small>${esc((r.niche || lbl[r.sph] || '').split(/[,.;]/)[0].slice(0, 40))}</small></span><span class="pp-x">${esc(xFmt(r))}</span></span>
