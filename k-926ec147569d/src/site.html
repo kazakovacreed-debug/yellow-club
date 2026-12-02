@@ -921,7 +921,7 @@ html.pick-open{overflow:hidden}
 </div></section>
 <!--@endif-->
 
-<section id="how-s"><div class="wrap">
+<!--@if external--><section id="how-s"><div class="wrap">
   <div class="offer-head">
     <div class="eyebrow rv">Как проходит неделя</div>
     <h2 class="rv">7 дней, <em>которые запускают блог</em></h2>
@@ -932,7 +932,7 @@ html.pick-open{overflow:hidden}
     <div><b>Снимаешь с командой</b><p>Капитан и команда дают обратную связь на твои ролики.</p></div>
     <div><b>Суббота — финал</b><p>Финальный эфир и возможность остаться в Жёлтом клубе.</p></div>
   </div>
-
+<!--@endif-->
 <!--@if external-->
   <div class="offer-head" style="margin-top:56px">
     <div class="eyebrow rv">Отзывы с марафона</div>
@@ -959,7 +959,7 @@ html.pick-open{overflow:hidden}
     <details><summary>…боюсь камеры?</summary><p>Это самый частый страх на старте. В команде все проходят его вместе — и многие уже через неделю снимают каждый день.</p></details>
   </div>
 <!--@endif-->
-</div></section>
+<!--@if external--></div></section><!--@endif-->
 
 <!--@if external--><section id="join-s"><div class="wrap">
   <div class="join-box rv">
@@ -972,7 +972,7 @@ html.pick-open{overflow:hidden}
 </div></section><!--@endif-->
 
 <nav class="m-nav" id="m-nav" aria-label="Разделы">
-  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><a href="#video-s">Видео</a><a href="#how-s">Отзывы</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a><!--@if external--><a href="#razbory-s">Разборы</a><!--@endif--><!--@if external--><a class="buy" href="#join-s" data-join="меню">990 ₽</a><!--@endif-->
+  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><a href="#video-s">Видео</a><!--@if external--><a href="#how-s">Отзывы</a><!--@endif--><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a><!--@if external--><a href="#razbory-s">Разборы</a><!--@endif--><!--@if external--><a class="buy" href="#join-s" data-join="меню">990 ₽</a><!--@endif-->
 </nav>
 <!--@if external--><div class="m-bar" id="m-bar"><span>Марафон Жёлтого · <b>990 ₽</b></span><a class="btn btn-join" href="#join-s" data-join="липкая-кнопка">Хочу →</a></div><!--@endif-->
 <div class="rv-view" id="rv-view" hidden><div class="rv-top"><img id="rv-ava" alt=""><b id="rv-name"></b><button type="button" id="rv-x" aria-label="Закрыть">×</button></div><div class="rv-dots" id="rv-dots"></div><div class="rv-strip" id="rv-strip"></div><button type="button" class="rv-nav p" id="rv-p" aria-label="Назад">‹</button><button type="button" class="rv-nav n" id="rv-n" aria-label="Дальше">›</button><!--@if internal--><a class="btn rv-go" id="rv-go" target="_blank" rel="noopener">Смотреть в Instagram</a><!--@endif--></div>
