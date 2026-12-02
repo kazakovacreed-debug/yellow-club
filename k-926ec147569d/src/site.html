@@ -729,6 +729,40 @@ html.pick-open{overflow:hidden}
 .rv-nav{display:none}
 @media (min-width:700px){.rv-nav{display:grid;place-items:center;position:absolute;top:50%;z-index:3;width:52px;height:52px;margin-top:-26px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:28px;cursor:pointer}.rv-nav.p{left:24px}.rv-nav.n{right:24px}}
 .v-badge-soc{display:inline-flex;gap:4px;vertical-align:middle;margin-left:4px}
+
+/* ---------- видеоотзывы, разборы, бесплатные уроки (02.12.2026) ---------- */
+.vid-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:18px}
+.vcard{position:relative;border:0;padding:0;border-radius:22px;overflow:hidden;background:var(--dark);aspect-ratio:9/16;cursor:pointer;color:#fff;text-align:left;box-shadow:var(--sh);transition:transform .25s}
+.vcard:hover{transform:translateY(-3px)}
+.vcard img{width:100%;height:100%;object-fit:cover;display:block}
+.vcard .vc-b{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(10,6,25,.92))}
+.vcard .vc-t{display:block;font:800 13.5px/1.25 var(--text)}
+.vcard .vc-n{display:block;font-size:12px;opacity:.85;margin-top:6px}
+.vcard .vc-play{position:absolute;top:12px;left:12px;width:42px;height:42px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;font-size:15px;box-shadow:var(--glow)}
+.vcard .vc-m{position:absolute;top:14px;right:12px;background:var(--grad);color:#fff;font:800 11px var(--text);padding:5px 9px;border-radius:99px}
+.vid-dlg{border:0;padding:0;background:#000;width:min(440px,100vw);max-height:100dvh;border-radius:20px;overflow:hidden}
+.vid-dlg::backdrop{background:rgba(10,6,25,.88)}
+.vid-dlg video{display:block;width:100%;max-height:80dvh;background:#000}
+.vid-dlg .vd-cap{color:#fff;padding:12px 16px 16px;font-size:14px;line-height:1.4}
+.vid-dlg .vd-cap b{display:block;font-size:15px;margin-bottom:4px}
+.vid-dlg .vd-x{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:22px;cursor:pointer}
+.plats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.plats span{font:700 12px var(--text);padding:5px 10px;border-radius:99px;background:var(--y3);color:var(--ink)}
+.rz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:24px;align-items:start}
+.rz{background:var(--card);border-radius:24px;padding:20px;box-shadow:var(--sh)}
+.rz .rz-n{font:700 11px/1 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--purple)}
+.rz h3{font:900 17px/1.2 var(--display);text-transform:lowercase;margin:10px 0}
+.rz p{margin:0;color:var(--ink2);font-size:15px}
+.rz p.cut{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rz .rz-f{display:flex;gap:14px;align-items:center;margin-top:12px;font-size:13px}
+.rz .rz-f button{border:0;background:none;padding:0;color:var(--red);font:700 13px var(--text);cursor:pointer}
+.gift-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:24px}
+.gift{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:14px 16px;text-decoration:none;color:var(--ink);box-shadow:var(--sh);transition:transform .25s}
+.gift:hover{transform:translateY(-2px)}
+.gift .g-i{flex:none;width:46px;height:46px;border-radius:14px;background:var(--y);display:grid;place-items:center;font-size:20px}
+.gift b{display:block;font-size:15px;line-height:1.25}
+.gift small{color:var(--mute);font-size:12.5px}
 </style>
 </head>
 <body>
@@ -817,6 +851,16 @@ html.pick-open{overflow:hidden}
   <!--@if external--><div class="join-cta rv"><p>Каждый из них начинал с первого ролика. Твой паспорт — следующий</p><a class="btn btn-join" href="#join-s" data-join="8-паспорт">Хочу так же</a></div><!--@endif-->
 </div></section>
 
+<section id="video-s" class="sec-next"><div class="wrap">
+  <div class="eyebrow rv">Видеоотзывы</div>
+  <h2 class="rv">своими <em>словами</em></h2>
+  <p class="lead rv" id="vid-lead"></p>
+  <div class="vid-chips" id="vid-chips"></div>
+  <div class="vid-grid" id="vid-grid"></div>
+  <div class="more"><button class="btn" id="vid-more">Показать ещё</button></div>
+  <!--@if external--><div class="join-cta rv"><p>Через неделю ты можешь рассказывать свою историю</p><a class="btn btn-join" href="#join-s" data-join="9-видеоотзывы">Хочу свою историю</a></div><!--@endif-->
+</div></section>
+
 <!--@if internal-->
 <header class="hero" id="top">
   <canvas id="cloud" aria-label="Сфера из аватарок: Айрат, Евгений, капитаны и участники клуба с результатом"></canvas>
@@ -872,6 +916,22 @@ html.pick-open{overflow:hidden}
 </div></section>
 
 
+<section id="razbory-s" class="sec-next"><div class="wrap">
+  <div class="eyebrow rv">Разборы Айрата</div>
+  <h2 class="rv">как мы <em>разбираем ролики</em></h2>
+  <p class="lead rv" id="rz-lead"></p>
+  <div class="rz-grid" id="rz-grid"></div>
+  <div class="more"><button class="btn" id="rz-more">Показать все разборы</button></div>
+</div></section>
+
+<section id="gifts-s" class="sec-next"><div class="wrap">
+  <div class="eyebrow rv">Подарки от Айрата</div>
+  <h2 class="rv">бесплатные <em>уроки</em></h2>
+  <p class="lead rv" id="gift-lead"></p>
+  <div class="gift-grid" id="gift-grid"></div>
+  <div class="more"><button class="btn" id="gift-more">Показать все уроки</button></div>
+</div></section>
+
 <section id="how-s"><div class="wrap">
   <div class="offer-head">
     <div class="eyebrow rv">Как проходит неделя</div>
@@ -923,7 +983,7 @@ html.pick-open{overflow:hidden}
 </div></section><!--@endif-->
 
 <nav class="m-nav" id="m-nav" aria-label="Разделы">
-  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><a href="#how-s">Отзывы</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a><!--@if external--><a class="buy" href="#join-s" data-join="меню">990 ₽</a><!--@endif-->
+  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><a href="#video-s">Видео</a><a href="#how-s">Отзывы</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a><a href="#razbory-s">Разборы</a><a href="#gifts-s">Уроки</a><!--@if external--><a class="buy" href="#join-s" data-join="меню">990 ₽</a><!--@endif-->
 </nav>
 <!--@if external--><div class="m-bar" id="m-bar"><span>Марафон Жёлтого · <b>990 ₽</b></span><a class="btn btn-join" href="#join-s" data-join="липкая-кнопка">Хочу →</a></div><!--@endif-->
 <div class="rv-view" id="rv-view" hidden><div class="rv-top"><img id="rv-ava" alt=""><b id="rv-name"></b><button type="button" id="rv-x" aria-label="Закрыть">×</button></div><div class="rv-dots" id="rv-dots"></div><div class="rv-strip" id="rv-strip"></div><button type="button" class="rv-nav p" id="rv-p" aria-label="Назад">‹</button><button type="button" class="rv-nav n" id="rv-n" aria-label="Дальше">›</button><!--@if internal--><a class="btn rv-go" id="rv-go" target="_blank" rel="noopener">Смотреть в Instagram</a><!--@endif--></div>
@@ -950,6 +1010,7 @@ html.pick-open{overflow:hidden}
   <a class="care" href="https://t.me/shakurov_airat" target="_blank" rel="noopener">Отдел заботы в Telegram →</a>
 </div></footer>
 
+<dialog id="vid-dlg" class="vid-dlg"><button class="vd-x" type="button" aria-label="Закрыть">×</button><video id="vid-v" controls playsinline preload="none"></video><div class="vd-cap" id="vid-cap"></div></dialog>
 <dialog id="dlg"><button class="x" aria-label="Закрыть">×</button><div id="dlg-body"></div></dialog>
 <!--@if external-->
 <div class="pick" id="pick" hidden>
@@ -1193,6 +1254,7 @@ function openCase(c) {
     ${c.result ? `<p>${esc(c.result)}</p>` : ''}
     ${c.text ? `<p>${esc(c.text)}</p>` : ''}
     ${(c.reels || []).length ? `<div class="mil"><div class="ch">${c.reels.map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener">▶ ${r.views ? esc(mln(r.views)) : 'миллионник'}${r.maybeBeforeClub ? ' ⚠️' : ''}</a>`).join('')}</div></div>` : ''}
+    ${caseExtra(c)}
     ${c.reel ? `<p><a href="${esc(c.reel)}" target="_blank" rel="noopener">▶ Кейс в @marafon_zholty</a></p>` : ''}
     ${c.team ? `<p>Команда «${esc(c.team)}» · капитан ${esc(c.captain)}${c.mentor && c.mentor !== c.captain ? ` · наставник ${esc(c.mentor)}` : ''}</p>` : ''}
     <div class="meta">${ig}${c.date ? `<span>${esc(c.date.split('-').reverse().join('.'))}</span>` : ''}<span>${esc(c.sourceGroup)}</span>${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">источник</a>` : ''}</div>`;
@@ -1384,19 +1446,98 @@ function igShot(a) {
 function openAcc(a) {
   const rv = revOf(a.handle);
   if (!LINKS) {
-    $('#dlg-body').innerHTML = igShot(a) + (rv.length ? `<div class="rv-list">${rv.map((t) => `<blockquote class="rv-q">«${esc(t)}»</blockquote>`).join('')}</div>` : '') +
+    $('#dlg-body').innerHTML = igShot(a) + accExtra(a) + (rv.length ? `<div class="rv-list">${rv.map((t) => `<blockquote class="rv-q">«${esc(t)}»</blockquote>`).join('')}</div>` : '') +
       `<div class="join-cta" style="margin-top:18px"><p>Хочешь так же? Начни с марафона</p><a class="btn btn-join" href="#join-s" data-join="окно-человека">Хочу так же</a></div>`;
     $('#dlg').showModal();
     return;
   }
   $('#dlg-body').innerHTML = `<div class="dlg-head"><span class="orb">${a.photo ? `<img src="${esc(a.photo)}" alt="">` : esc(initials(a.igName || a.name) || a.handle[0].toUpperCase())}</span><div><h3>@${esc(a.handle)}</h3>${a.igName ? `<b>${esc(a.igName)}</b>` : ''}</div></div>
-    <p><a class="btn" style="display:inline-block;text-decoration:none" href="https://www.instagram.com/${esc(a.handle)}/" target="_blank" rel="noopener">Открыть Instagram</a></p>
+    <p><a class="btn" style="display:inline-block;text-decoration:none" href="https://www.instagram.com/${esc(a.handle)}/" target="_blank" rel="noopener">Открыть Instagram</a></p>${accExtra(a)}
     ${rv.length ? `<div class="rv-list">${rv.map((t) => `<blockquote class="rv-q">«${esc(t)}»</blockquote>`).join('')}</div>` : ''}`;
   $('#dlg').showModal();
 }
 $('#dlg-body').addEventListener('click', (e) => { const b = e.target.closest('[data-ci]'); if (b) openCase(window.__accCases[+b.dataset.ci]); });
 render(true);
 
+
+/* ---------- видеоотзывы, разборы, бесплатные уроки (данные: tools/add_bank_otzyvy.py) ---------- */
+const VIDS = D.videos || [];
+const vidOf = (src) => VIDS.find((v) => v.src === src);
+function caseExtra(c) {
+  const pl = (c.platforms || []).filter((p) => p !== 'Instagram');
+  return (c.video ? `<p><button class="btn" type="button" data-play="${esc(c.video)}">▶ Смотреть видеоотзыв</button></p>` : '') +
+    (pl.length ? `<div class="plats">${['Instagram', ...pl].map((p) => `<span>${esc(p)}</span>`).join('')}</div>` : '');
+}
+function accExtra(a) {
+  const h = a.handle.toLowerCase();
+  const cs = D.cases.filter((c) => (c.instagram || []).some((x) => x.toLowerCase() === h));
+  const v = cs.find((c) => c.video);
+  const pl = [...new Set(cs.flatMap((c) => c.platforms || []))].filter((p) => p !== 'Instagram');
+  return (v ? `<p><button class="btn" type="button" data-play="${esc(v.video)}">▶ Смотреть видеоотзыв</button></p>` : '') +
+    (pl.length ? `<div class="plats">${['Instagram', ...pl].map((p) => `<span>${esc(p)}</span>`).join('')}</div>` : '');
+}
+function playVid(src) {
+  const v = vidOf(src); if (!v) return;
+  if ($('#dlg').open) $('#dlg').close();
+  const el = $('#vid-v'); el.poster = v.poster || ''; el.src = v.src;
+  $('#vid-cap').innerHTML = `<b>${esc(v.title)}</b>${esc([v.name, v.niche].filter(Boolean).join(' · '))}${LINKS && v.h ? ` · <a href="https://www.instagram.com/${esc(v.h)}/" target="_blank" rel="noopener" style="color:var(--y)">@${esc(v.h)}</a>` : v.h ? ` · @${esc(v.h)}` : ''}`;
+  $('#vid-dlg').showModal(); el.play().catch(() => {});
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-play]'); if (b) { e.preventDefault(); playVid(b.dataset.play); } });
+$('#vid-dlg').addEventListener('close', () => { const el = $('#vid-v'); el.pause(); el.removeAttribute('src'); el.load(); });
+$('#vid-dlg .vd-x').addEventListener('click', () => $('#vid-dlg').close());
+$('#vid-dlg').addEventListener('click', (e) => { if (e.target.id === 'vid-dlg') $('#vid-dlg').close(); });
+{
+  const sec = $('#video-s');
+  if (!VIDS.length) sec.hidden = true;
+  else {
+    const st = { f: 'all', shown: 8 };
+    const F = [['all', 'Все'], ['money', 'Про деньги'], ['growth', 'Про рост']];
+    $('#vid-lead').textContent = `${VIDS.length} коротких видео: участники сами рассказывают, что изменилось — заказы, клиенты, подписчики. Нажми — видео откроется здесь же.`;
+    $('#vid-chips').innerHTML = F.map(([k, l]) => `<button class="v-chip" data-vf="${k}" aria-pressed="${k === 'all'}">${l} · ${k === 'all' ? VIDS.length : VIDS.filter((v) => v.kind === k).length}</button>`).join('');
+    const draw = () => {
+      const L = VIDS.filter((v) => st.f === 'all' || v.kind === st.f);
+      $('#vid-grid').innerHTML = L.slice(0, st.shown).map((v) => `<button class="vcard" type="button" data-play="${esc(v.src)}" aria-label="Видеоотзыв: ${esc(v.title)}">
+        <img src="${esc(v.poster)}" alt="" loading="lazy"><span class="vc-play">▶</span>${v.badge ? `<span class="vc-m">${esc(v.badge)}</span>` : ''}
+        <span class="vc-b"><span class="vc-t">${esc(v.title)}</span><span class="vc-n">${esc([v.name, v.niche].filter(Boolean).join(' · '))}</span></span></button>`).join('');
+      $('#vid-more').hidden = L.length <= st.shown;
+    };
+    $('#vid-chips').addEventListener('click', (e) => { const b = e.target.closest('[data-vf]'); if (!b) return; st.f = b.dataset.vf; st.shown = 8; $('#vid-chips').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); draw(); });
+    $('#vid-more').addEventListener('click', () => { st.shown += 8; draw(); });
+    draw();
+  }
+}
+{
+  const R = D.razbory || [];
+  if (!R.length) $('#razbory-s').hidden = true;
+  else {
+    let all = false;
+    $('#rz-lead').textContent = `Каждое воскресенье Айрат разбирает ролики участников в прямом эфире: что убрать, что показать первым, как сделать, чтобы досмотрели. Вот ${R.length} разборов по разным нишам.`;
+    const draw = () => {
+      $('#rz-grid').innerHTML = R.slice(0, all ? R.length : 6).map((r, i) => `<article class="rz"><div class="rz-n">${esc(r.niche)}</div><h3>${esc(r.title.toLowerCase())}</h3><p class="cut" id="rz-t${i}">${esc(r.text)}</p>
+        <div class="rz-f"><button type="button" data-rz="${i}">Читать целиком</button>${LINKS && r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">Видео разбора</a>` : ''}</div></article>`).join('');
+      $('#rz-more').hidden = all || R.length <= 6;
+    };
+    $('#rz-grid').addEventListener('click', (e) => { const b = e.target.closest('[data-rz]'); if (!b) return; const p = $('#rz-t' + b.dataset.rz); const open = p.classList.toggle('cut'); b.textContent = open ? 'Читать целиком' : 'Свернуть'; });
+    $('#rz-more').addEventListener('click', () => { all = true; draw(); });
+    draw();
+  }
+}
+{
+  const G = D.gifts || [];
+  if (!G.length) $('#gifts-s').hidden = true;
+  else {
+    let all = false;
+    $('#gift-lead').textContent = `${G.length} коротких видеоуроков от Айрата — забирай бесплатно: монтаж, идеи, сторис, продажи из блога.`;
+    const ic = (t) => /монтаж|edit/i.test(t) ? '✂️' : /сторис/i.test(t) ? '📲' : /прода|деньг|клиент/i.test(t) ? '💰' : /идеи|сценар|контент/i.test(t) ? '💡' : '🎁';
+    const draw = () => {
+      $('#gift-grid').innerHTML = G.slice(0, all ? G.length : 9).map((g) => `<a class="gift" href="${esc(g.url)}" target="_blank" rel="noopener"><span class="g-i">${ic(g.title)}</span><span><b>${esc(g.title)}</b><small>${esc([g.kind, g.dur].filter(Boolean).join(' · '))} · забрать бесплатно</small></span></a>`).join('');
+      $('#gift-more').hidden = all || G.length <= 9;
+    };
+    $('#gift-more').addEventListener('click', () => { all = true; draw(); });
+    draw();
+  }
+}
 /* ---------- Рилсы-миллионники ---------- */
 const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
 {

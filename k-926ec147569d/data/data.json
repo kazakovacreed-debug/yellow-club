@@ -5,9 +5,9 @@
   "title": "1 000 000 счастливых людей с Жёлтым"
  },
  "stats": {
-  "cases": 1963,
+  "cases": 2034,
   "attributed": 1407,
-  "accounts": 535,
+  "accounts": 624,
   "teams": 70,
   "mentors": 13,
   "bySource": [
@@ -198,7 +198,15 @@
     "Другое и без ниши",
     959
    ]
-  ]
+  ],
+  "bankOtzyvy": {
+   "newCases": 55,
+   "channel": 16,
+   "razbory": 24,
+   "gifts": 48,
+   "videos": 30,
+   "date": "2026-12-02"
+  }
  },
  "tree": {
   "name": "Айрат и Жёлтый клуб",
@@ -3422,7 +3430,11 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": "33К"
+   "badge": "33К",
+   "platforms": [
+    "Instagram",
+    "TikTok"
+   ]
   },
   {
    "id": "bank-2",
@@ -3501,7 +3513,12 @@
     "subs10k"
    ],
    "reel": "https://www.instagram.com/marafon_zholty/reel/DcsgAcfN2Cd/",
-   "badge": "+75К"
+   "badge": "+75К",
+   "platforms": [
+    "Instagram",
+    "ВКонтакте",
+    "TikTok"
+   ]
   },
   {
    "id": "bank-6",
@@ -3528,7 +3545,8 @@
    "sphere": "handmade",
    "reel": "https://www.instagram.com/marafon_zholty/reel/DcvEtETtk0P/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "video": "video/otzyv_6.mp4"
   },
   {
    "id": "bank-7",
@@ -3568,7 +3586,12 @@
     "subs10k"
    ],
    "instagram": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Instagram",
+    "ВКонтакте",
+    "TikTok"
+   ]
   },
   {
    "id": "bank-10",
@@ -3609,7 +3632,8 @@
    "sphere": "handmade",
    "reel": "https://www.instagram.com/marafon_zholty/reel/Dc2zPyyoG5h/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "video": "video/otzyv_11.mp4"
   },
   {
    "id": "bank-12",
@@ -3663,7 +3687,11 @@
    "sphere": "food",
    "instagram": [],
    "categories": [],
-   "badge": "60К ₽"
+   "badge": "60К ₽",
+   "platforms": [
+    "Instagram",
+    "YouTube"
+   ]
   },
   {
    "id": "bank-15",
@@ -3932,7 +3960,10 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": "180К"
+   "badge": "180К",
+   "platforms": [
+    "TikTok"
+   ]
   },
   {
    "id": "bank-29",
@@ -4096,7 +4127,10 @@
    "sphere": "home",
    "reel": "https://www.instagram.com/marafon_zholty/reel/DdQjLjuNaWn/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-37",
@@ -4121,7 +4155,8 @@
     "subs10k"
    ],
    "reel": "https://www.instagram.com/marafon_zholty/reel/DdRFkT4NSQQ/",
-   "badge": ""
+   "badge": "",
+   "video": "video/otzyv_37.mp4"
   },
   {
    "id": "bank-38",
@@ -4183,7 +4218,8 @@
    "sphere": "expert",
    "reel": "https://www.instagram.com/marafon_zholty/reel/DdTqZVrOXYL/",
    "categories": [],
-   "badge": "450К ₽"
+   "badge": "450К ₽",
+   "video": "video/otzyv_40.mp4"
   },
   {
    "id": "bank-41",
@@ -4444,7 +4480,8 @@
    "sphere": "handmade",
    "reel": "https://www.instagram.com/marafon_zholty/reel/Ddbta2VNKRs/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "video": "video/otzyv_53.mp4"
   },
   {
    "id": "bank-54",
@@ -4481,7 +4518,11 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": "+12"
+   "badge": "+12",
+   "platforms": [
+    "Instagram",
+    "TikTok"
+   ]
   },
   {
    "id": "bank-56",
@@ -4580,7 +4621,11 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "ВКонтакте",
+    "Instagram"
+   ]
   },
   {
    "id": "bank-61",
@@ -4600,7 +4645,11 @@
     "subs10k"
    ],
    "instagram": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "YouTube",
+    "Дзен"
+   ]
   },
   {
    "id": "bank-62",
@@ -4626,7 +4675,8 @@
    "sphere": "beauty",
    "reel": "https://www.instagram.com/marafon_zholty/reel/DetrS6HTh_A/",
    "categories": [],
-   "badge": "10К ₽"
+   "badge": "10К ₽",
+   "video": "video/otzyv_62.mp4"
   },
   {
    "id": "bank-63",
@@ -4688,7 +4738,8 @@
    "sphere": "home",
    "reel": "https://www.instagram.com/marafon_zholty/reel/DdjbrznMMuE/",
    "categories": [],
-   "badge": "18К ₽"
+   "badge": "18К ₽",
+   "video": "video/otzyv_65.mp4"
   },
   {
    "id": "bank-66",
@@ -4850,7 +4901,8 @@
    "sphere": "health",
    "reel": "https://www.instagram.com/marafon_zholty/reel/Ddn8Hl6OwNe/",
    "categories": [],
-   "badge": "40К ₽"
+   "badge": "40К ₽",
+   "video": "video/otzyv_72.mp4"
   },
   {
    "id": "bank-73",
@@ -4867,7 +4919,11 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": "+2К"
+   "badge": "+2К",
+   "platforms": [
+    "Instagram",
+    "TikTok"
+   ]
   },
   {
    "id": "bank-74",
@@ -5100,7 +5156,12 @@
    "stage": "viral",
    "sphere": "health",
    "categories": [],
-   "badge": "14К"
+   "badge": "14К",
+   "platforms": [
+    "Instagram",
+    "YouTube",
+    "TikTok"
+   ]
   },
   {
    "id": "bank-86",
@@ -5212,7 +5273,8 @@
    "sphere": "expert",
    "reel": "https://www.instagram.com/marafon_zholty/reel/DdwTvnUTfrf/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "video": "video/otzyv_90.mp4"
   },
   {
    "id": "bank-91",
@@ -5356,7 +5418,11 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Instagram",
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-99",
@@ -5586,7 +5652,8 @@
     "subs10k"
    ],
    "reel": "https://www.instagram.com/marafon_zholty/reel/Dd6LaPVzwik/",
-   "badge": "+20К"
+   "badge": "+20К",
+   "video": "video/otzyv_110.mp4"
   },
   {
    "id": "bank-111",
@@ -6045,7 +6112,10 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "YouTube"
+   ]
   },
   {
    "id": "bank-135",
@@ -6475,7 +6545,10 @@
     "reel1m"
    ],
    "instagram": [],
-   "badge": "24К ₽"
+   "badge": "24К ₽",
+   "platforms": [
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-158",
@@ -6778,7 +6851,8 @@
     "income100k"
    ],
    "reel": "https://www.instagram.com/marafon_zholty/reel/DeUJAXDTpBq/",
-   "badge": "100К ₽"
+   "badge": "100К ₽",
+   "video": "video/otzyv_172.mp4"
   },
   {
    "id": "bank-173",
@@ -7057,7 +7131,8 @@
     "subs10k"
    ],
    "reel": "https://www.instagram.com/marafon_zholty/reel/DeZuKhzTJed/",
-   "badge": "+50К"
+   "badge": "+50К",
+   "video": "video/otzyv_186.mp4"
   },
   {
    "id": "bank-187",
@@ -7189,7 +7264,10 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Facebook"
+   ]
   },
   {
    "id": "bank-194",
@@ -7256,7 +7334,11 @@
    "sphere": "food",
    "instagram": [],
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "TikTok",
+    "Instagram"
+   ]
   },
   {
    "id": "bank-198",
@@ -7928,7 +8010,10 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": "12"
+   "badge": "12",
+   "platforms": [
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-236",
@@ -8235,7 +8320,12 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "TikTok",
+    "ВКонтакте",
+    "Telegram"
+   ]
   },
   {
    "id": "bank-251",
@@ -8307,7 +8397,8 @@
    "sphere": "travel",
    "reel": "https://www.instagram.com/marafon_zholty/reel/De11HxZzUDI/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "video": "video/otzyv_253.mp4"
   },
   {
    "id": "bank-254",
@@ -8387,7 +8478,10 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-258",
@@ -8488,7 +8582,10 @@
     "subs10k"
    ],
    "instagram": [],
-   "badge": "+25К"
+   "badge": "+25К",
+   "platforms": [
+    "TikTok"
+   ]
   },
   {
    "id": "bank-263",
@@ -8553,7 +8650,8 @@
    "sphere": "expert",
    "reel": "https://www.instagram.com/marafon_zholty/reel/De7Md2vTeLb/",
    "categories": [],
-   "badge": "30К ₽"
+   "badge": "30К ₽",
+   "video": "video/otzyv_265.mp4"
   },
   {
    "id": "bank-266",
@@ -8633,7 +8731,8 @@
     "subs10k"
    ],
    "reel": "https://www.instagram.com/marafon_zholty/reel/De9IERYzOst/",
-   "badge": "+12К"
+   "badge": "+12К",
+   "video": "video/otzyv_268.mp4"
   },
   {
    "id": "bank-269",
@@ -8650,7 +8749,10 @@
    "sphere": "home",
    "instagram": [],
    "categories": [],
-   "badge": "3К ₽"
+   "badge": "3К ₽",
+   "platforms": [
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-270",
@@ -8711,7 +8813,10 @@
    "sphere": "expert",
    "instagram": [],
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-273",
@@ -9037,7 +9142,8 @@
     "subs10k"
    ],
    "reel": "https://www.instagram.com/marafon_zholty/reel/DfFR3a5zJTl/",
-   "badge": ""
+   "badge": "",
+   "video": "video/otzyv_291.mp4"
   },
   {
    "id": "bank-292",
@@ -9565,7 +9671,11 @@
    "sphere": "travel",
    "reel": "https://www.instagram.com/marafon_zholty/reel/DfRuWt2z5Kx/",
    "categories": [],
-   "badge": "1К"
+   "badge": "1К",
+   "platforms": [
+    "TikTok",
+    "YouTube"
+   ]
   },
   {
    "id": "bank-318",
@@ -9674,7 +9784,11 @@
     "income100k"
    ],
    "instagram": [],
-   "badge": "520К ₽"
+   "badge": "520К ₽",
+   "platforms": [
+    "ВКонтакте",
+    "Instagram"
+   ]
   },
   {
    "id": "bank-323",
@@ -9717,7 +9831,11 @@
     "reel1m"
    ],
    "instagram": [],
-   "badge": "98К ₽"
+   "badge": "98К ₽",
+   "platforms": [
+    "Instagram",
+    "YouTube"
+   ]
   },
   {
    "id": "bank-325",
@@ -9821,7 +9939,8 @@
     "subs100k"
    ],
    "reel": "https://www.instagram.com/marafon_zholty/reel/DfU8WCdznmv/",
-   "badge": "+320К"
+   "badge": "+320К",
+   "video": "video/otzyv_328.mp4"
   },
   {
    "id": "bank-329",
@@ -9843,7 +9962,12 @@
    "sphere": "food",
    "reel": "https://www.instagram.com/marafon_zholty/reel/DfWck3Mzdze/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Instagram",
+    "YouTube",
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-330",
@@ -9912,7 +10036,11 @@
     "reel1m"
    ],
    "instagram": [],
-   "badge": "2 млн"
+   "badge": "2 млн",
+   "platforms": [
+    "Instagram",
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-333",
@@ -9941,7 +10069,13 @@
     "reel1m"
    ],
    "reel": "https://www.instagram.com/marafon_zholty/reel/DfXhKGfzVXE/",
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Instagram",
+    "ВКонтакте",
+    "TikTok"
+   ],
+   "video": "video/otzyv_333.mp4"
   },
   {
    "id": "bank-334",
@@ -10011,7 +10145,11 @@
    "sphere": "family",
    "instagram": [],
    "categories": [],
-   "badge": "+2К"
+   "badge": "+2К",
+   "platforms": [
+    "Instagram",
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-337",
@@ -10322,7 +10460,8 @@
    "sphere": "beauty",
    "reel": "https://www.instagram.com/marafon_zholty/reel/Df9toIMzKR2/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "video": "video/otzyv_351.mp4"
   },
   {
    "id": "bank-352",
@@ -10359,7 +10498,10 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": "800К"
+   "badge": "800К",
+   "platforms": [
+    "TikTok"
+   ]
   },
   {
    "id": "bank-354",
@@ -10452,7 +10594,8 @@
    "sphere": "travel",
    "reel": "https://www.instagram.com/marafon_zholty/reel/DfhLNoAzbFH/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "video": "video/otzyv_357.mp4"
   },
   {
    "id": "bank-358",
@@ -10480,7 +10623,12 @@
     "subs100k"
    ],
    "reel": "https://www.instagram.com/marafon_zholty/reel/Df_28y0TADF/",
-   "badge": "+223К"
+   "badge": "+223К",
+   "platforms": [
+    "Instagram",
+    "ВКонтакте",
+    "TikTok"
+   ]
   },
   {
    "id": "bank-359",
@@ -10521,7 +10669,12 @@
     "subs10k"
    ],
    "instagram": [],
-   "badge": "+88К"
+   "badge": "+88К",
+   "platforms": [
+    "Instagram",
+    "YouTube",
+    "TikTok"
+   ]
   },
   {
    "id": "bank-361",
@@ -10647,7 +10800,10 @@
    "sphere": "home",
    "instagram": [],
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-367",
@@ -10796,7 +10952,8 @@
     "reel1m"
    ],
    "reel": "https://www.instagram.com/marafon_zholty/reel/DfoeDE0Tqwa/",
-   "badge": "7 млн"
+   "badge": "7 млн",
+   "video": "video/otzyv_372.mp4"
   },
   {
    "id": "bank-373",
@@ -11168,7 +11325,10 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-389",
@@ -11418,7 +11578,10 @@
    "sphere": "family",
    "instagram": [],
    "categories": [],
-   "badge": "8К"
+   "badge": "8К",
+   "platforms": [
+    "TikTok"
+   ]
   },
   {
    "id": "bank-401",
@@ -11583,7 +11746,11 @@
    "sphere": "mind",
    "reel": "https://www.instagram.com/marafon_zholty/reel/Df2NA2pzqer/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "YouTube",
+    "Instagram"
+   ]
   },
   {
    "id": "bank-409",
@@ -11648,7 +11815,10 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-412",
@@ -11768,7 +11938,10 @@
    "sphere": "other",
    "reel": "https://www.instagram.com/marafon_zholty/reel/Df6tV5qzX6B/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "YouTube"
+   ]
   },
   {
    "id": "bank-417",
@@ -11796,7 +11969,8 @@
     "subs100k"
    ],
    "reel": "https://www.instagram.com/marafon_zholty/reel/Df7I4llTt1p/",
-   "badge": "+647К"
+   "badge": "+647К",
+   "video": "video/otzyv_417.mp4"
   },
   {
    "id": "bank-418",
@@ -11896,7 +12070,12 @@
    "sphere": "handmade",
    "reel": "https://www.instagram.com/marafon_zholty/reel/Df97X6pz70I/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Instagram",
+    "TikTok",
+    "Facebook"
+   ]
   },
   {
    "id": "bank-422",
@@ -11919,7 +12098,11 @@
    "sphere": "other",
    "reel": "https://www.instagram.com/marafon_zholty/reel/Df-JEtHTERW/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Instagram",
+    "TikTok"
+   ]
   },
   {
    "id": "bank-423",
@@ -11965,7 +12148,10 @@
    "sphere": "expert",
    "reel": "https://www.instagram.com/marafon_zholty/reel/DgEy3GNTPnN/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "YouTube"
+   ]
   },
   {
    "id": "bank-425",
@@ -12043,7 +12229,8 @@
     "reel1m"
    ],
    "reel": "https://www.instagram.com/marafon_zholty/reel/DgAt9tNzeVG/",
-   "badge": "2 млн"
+   "badge": "2 млн",
+   "video": "video/otzyv_427.mp4"
   },
   {
    "id": "bank-428",
@@ -12088,7 +12275,8 @@
    "sphere": "other",
    "reel": "https://www.instagram.com/marafon_zholty/reel/DgCbxisTsVW/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "video": "video/otzyv_429.mp4"
   },
   {
    "id": "bank-430",
@@ -12167,7 +12355,8 @@
     "subs100k"
    ],
    "reel": "https://www.instagram.com/marafon_zholty/reel/DgDE7-OTNOW/",
-   "badge": "+180К"
+   "badge": "+180К",
+   "video": "video/otzyv_432.mp4"
   },
   {
    "id": "bank-433",
@@ -12655,7 +12844,8 @@
    "stage": "growth",
    "sphere": "beauty",
    "categories": [],
-   "badge": "+3К"
+   "badge": "+3К",
+   "video": "video/otzyv_456.mp4"
   },
   {
    "id": "bank-457",
@@ -12722,7 +12912,8 @@
    "stage": "money",
    "sphere": "handmade",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "video": "video/otzyv_459.mp4"
   },
   {
    "id": "bank-460",
@@ -12770,7 +12961,11 @@
    "sphere": "home",
    "reel": "https://www.instagram.com/marafon_zholty/reel/DgPvOvGTrDd/",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Instagram",
+    "YouTube"
+   ]
   },
   {
    "id": "bank-462",
@@ -12794,7 +12989,11 @@
    "stage": "growth",
    "sphere": "handmade",
    "categories": [],
-   "badge": "+800"
+   "badge": "+800",
+   "platforms": [
+    "Instagram",
+    "Facebook"
+   ]
   },
   {
    "id": "bank-463",
@@ -12871,7 +13070,11 @@
    "categories": [
     "subs10k"
    ],
-   "badge": "+70К"
+   "badge": "+70К",
+   "platforms": [
+    "Instagram",
+    "TikTok"
+   ]
   },
   {
    "id": "bank-466",
@@ -12899,7 +13102,8 @@
     "subs10k",
     "reel1m"
    ],
-   "badge": "2 млн"
+   "badge": "2 млн",
+   "video": "video/otzyv_466.mp4"
   },
   {
    "id": "bank-467",
@@ -12961,7 +13165,12 @@
    "stage": "scale",
    "sphere": "family",
    "categories": [],
-   "badge": "100К ₽"
+   "badge": "100К ₽",
+   "platforms": [
+    "ВКонтакте",
+    "Instagram"
+   ],
+   "video": "video/otzyv_469.mp4"
   },
   {
    "id": "bank-470",
@@ -13030,7 +13239,11 @@
    "stage": "viral",
    "sphere": "handmade",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Instagram",
+    "TikTok"
+   ]
   },
   {
    "id": "bank-473",
@@ -13075,7 +13288,8 @@
    "stage": "money",
    "sphere": "mind",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "video": "video/otzyv_474.mp4"
   },
   {
    "id": "bank-475",
@@ -13242,7 +13456,10 @@
    "stage": "growth",
    "sphere": "handmade",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Facebook"
+   ]
   },
   {
    "id": "bank-482",
@@ -13266,7 +13483,10 @@
    "stage": "viral",
    "sphere": "food",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Facebook"
+   ]
   },
   {
    "id": "bank-483",
@@ -13498,7 +13718,11 @@
    "categories": [
     "subs10k"
    ],
-   "badge": "100К"
+   "badge": "100К",
+   "platforms": [
+    "Instagram",
+    "YouTube"
+   ]
   },
   {
    "id": "bank-493",
@@ -13520,7 +13744,14 @@
    "stage": "viral",
    "sphere": "home",
    "categories": [],
-   "badge": "100К"
+   "badge": "100К",
+   "platforms": [
+    "Facebook",
+    "TikTok",
+    "YouTube",
+    "Instagram",
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-494",
@@ -14183,7 +14414,10 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-523",
@@ -14246,7 +14480,12 @@
    "stage": "growth",
    "sphere": "expert",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Instagram",
+    "TikTok",
+    "Telegram"
+   ]
   },
   {
    "id": "bank-526",
@@ -14268,7 +14507,11 @@
    "stage": "growth",
    "sphere": "other",
    "categories": [],
-   "badge": "11К"
+   "badge": "11К",
+   "platforms": [
+    "TikTok",
+    "YouTube"
+   ]
   },
   {
    "id": "bank-527",
@@ -14314,7 +14557,10 @@
    "categories": [
     "subs10k"
    ],
-   "badge": "+75К"
+   "badge": "+75К",
+   "platforms": [
+    "Facebook"
+   ]
   },
   {
    "id": "bank-529",
@@ -15036,7 +15282,11 @@
    "stage": "viral",
    "sphere": "other",
    "categories": [],
-   "badge": "517К"
+   "badge": "517К",
+   "platforms": [
+    "ВКонтакте",
+    "Instagram"
+   ]
   },
   {
    "id": "bank-561",
@@ -15196,7 +15446,10 @@
    "categories": [
     "subs10k"
    ],
-   "badge": "+10К"
+   "badge": "+10К",
+   "platforms": [
+    "Facebook"
+   ]
   },
   {
    "id": "bank-568",
@@ -15384,7 +15637,10 @@
    "categories": [
     "reel1m"
    ],
-   "badge": "13,4 млн"
+   "badge": "13,4 млн",
+   "platforms": [
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-576",
@@ -15692,7 +15948,11 @@
    "stage": "growth",
    "sphere": "beauty",
    "categories": [],
-   "badge": "+6К"
+   "badge": "+6К",
+   "platforms": [
+    "TikTok",
+    "Instagram"
+   ]
   },
   {
    "id": "bank-590",
@@ -15792,7 +16052,10 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": "89К"
+   "badge": "89К",
+   "platforms": [
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-595",
@@ -16645,7 +16908,10 @@
    "sphere": "mind",
    "instagram": [],
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-634",
@@ -16667,7 +16933,12 @@
    "stage": "start",
    "sphere": "health",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Instagram",
+    "YouTube",
+    "TikTok"
+   ]
   },
   {
    "id": "bank-635",
@@ -16741,7 +17012,11 @@
     "subs10k",
     "income100k"
    ],
-   "badge": "400К ₽"
+   "badge": "400К ₽",
+   "platforms": [
+    "Instagram",
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-638",
@@ -16786,7 +17061,11 @@
    "stage": "money",
    "sphere": "home",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Instagram",
+    "TikTok"
+   ]
   },
   {
    "id": "bank-640",
@@ -16941,7 +17220,12 @@
    "stage": "scale",
    "sphere": "handmade",
    "categories": [],
-   "badge": "110К ₽"
+   "badge": "110К ₽",
+   "platforms": [
+    "Instagram",
+    "Дзен",
+    "YouTube"
+   ]
   },
   {
    "id": "bank-646",
@@ -17041,7 +17325,12 @@
    "categories": [
     "subs10k"
    ],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Instagram",
+    "Facebook",
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-650",
@@ -17355,7 +17644,10 @@
    "sphere": "other",
    "instagram": [],
    "categories": [],
-   "badge": "580К"
+   "badge": "580К",
+   "platforms": [
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-664",
@@ -17843,7 +18135,11 @@
    "stage": "growth",
    "sphere": "expert",
    "categories": [],
-   "badge": "+5К"
+   "badge": "+5К",
+   "platforms": [
+    "Instagram",
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-685",
@@ -17960,7 +18256,11 @@
    "categories": [
     "subs10k"
    ],
-   "badge": "+20К"
+   "badge": "+20К",
+   "platforms": [
+    "Facebook",
+    "Instagram"
+   ]
   },
   {
    "id": "bank-690",
@@ -18849,7 +19149,11 @@
    "categories": [
     "subs10k"
    ],
-   "badge": "+13К"
+   "badge": "+13К",
+   "platforms": [
+    "Instagram",
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-728",
@@ -18899,7 +19203,11 @@
    "categories": [
     "subs10k"
    ],
-   "badge": "+89К"
+   "badge": "+89К",
+   "platforms": [
+    "Instagram",
+    "TikTok"
+   ]
   },
   {
    "id": "bank-730",
@@ -19342,7 +19650,10 @@
    "stage": "viral",
    "sphere": "health",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Facebook"
+   ]
   },
   {
    "id": "bank-749",
@@ -19508,7 +19819,10 @@
     "subs10k",
     "reel1m"
    ],
-   "badge": "5 млн"
+   "badge": "5 млн",
+   "platforms": [
+    "YouTube"
+   ]
   },
   {
    "id": "bank-756",
@@ -19711,7 +20025,11 @@
    "sphere": "family",
    "instagram": [],
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "TikTok",
+    "Instagram"
+   ]
   },
   {
    "id": "bank-765",
@@ -19831,7 +20149,13 @@
     "subs10k",
     "income100k"
    ],
-   "badge": "525К ₽"
+   "badge": "525К ₽",
+   "platforms": [
+    "YouTube",
+    "ВКонтакте",
+    "Дзен",
+    "Instagram"
+   ]
   },
   {
    "id": "bank-770",
@@ -19953,7 +20277,10 @@
    "categories": [
     "reel1m"
    ],
-   "badge": "6 млн"
+   "badge": "6 млн",
+   "platforms": [
+    "TikTok"
+   ]
   },
   {
    "id": "bank-775",
@@ -19996,7 +20323,10 @@
    "stage": "viral",
    "sphere": "health",
    "categories": [],
-   "badge": "800К"
+   "badge": "800К",
+   "platforms": [
+    "Facebook"
+   ]
   },
   {
    "id": "bank-777",
@@ -20044,7 +20374,10 @@
    "stage": "growth",
    "sphere": "travel",
    "categories": [],
-   "badge": "+1К"
+   "badge": "+1К",
+   "platforms": [
+    "Facebook"
+   ]
   },
   {
    "id": "bank-779",
@@ -20090,7 +20423,12 @@
    "stage": "start",
    "sphere": "other",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Instagram",
+    "YouTube",
+    "Facebook"
+   ]
   },
   {
    "id": "bank-781",
@@ -20158,7 +20496,10 @@
    "stage": "start",
    "sphere": "health",
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "ВКонтакте"
+   ]
   },
   {
    "id": "bank-784",
@@ -20528,7 +20869,11 @@
    "categories": [
     "subs10k"
    ],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Instagram",
+    "Facebook"
+   ]
   },
   {
    "id": "bank-800",
@@ -20782,7 +21127,12 @@
    "sphere": "beauty",
    "instagram": [],
    "categories": [],
-   "badge": ""
+   "badge": "",
+   "platforms": [
+    "Instagram",
+    "Facebook",
+    "TikTok"
+   ]
   },
   {
    "id": "channel-1",
@@ -44291,6 +44641,1383 @@
     "t": "Когда на марафон пришло ещё 360 человек, эмоции просто накрыли 🔥 Но самое ценное оказалось даже не количество. Люди начали активно реагировать, писать «плюсики», выполнять задания и применять те самые ракурсы, которые она хотела им показать. И в этот момент понимаешь: по ту сторону экрана действительно живые люди, которым нужен твой опыт 💛 А теперь результат говорит сам за себя — уже набирается второй марафон. Иногда блог открывает гораздо больше возможностей, чем ты представляла в самом начале.",
     "dt": "2026-08-22"
    }
+  },
+  {
+   "id": "bank-811",
+   "date": "2026-11-22",
+   "name": "Артём",
+   "niche": "природа",
+   "instagram": [
+    "kray.artem"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Артём, природа",
+   "sourceGroup": "Разборы Айрата (клубный zoom)",
+   "link": "https://t.me/c/4312070440/22/1001",
+   "tags": [],
+   "stage": "start",
+   "sphere": "family",
+   "categories": [],
+   "hashtags": [
+    "Лайф",
+    "Природа",
+    "Заброшки"
+   ]
+  },
+  {
+   "id": "bank-812",
+   "date": "2026-11-22",
+   "name": "Татьяна",
+   "niche": "омоложение",
+   "instagram": [
+    "tatianahealer"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Татьяна, омоложение",
+   "sourceGroup": "Разборы Айрата (клубный zoom)",
+   "link": "https://t.me/c/4312070440/6/1002",
+   "tags": [],
+   "stage": "start",
+   "sphere": "health",
+   "categories": [],
+   "hashtags": [
+    "Омоложение"
+   ]
+  },
+  {
+   "id": "bank-813",
+   "date": "2026-11-22",
+   "name": "",
+   "niche": "мама в декрете 6 детей",
+   "instagram": [],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Мама в декрете 6 детей",
+   "sourceGroup": "Разборы Айрата (клубный zoom)",
+   "link": "https://t.me/c/4312070440/16/1003",
+   "tags": [],
+   "stage": "start",
+   "sphere": "handmade",
+   "categories": [],
+   "hashtags": [
+    "Вышивка"
+   ]
+  },
+  {
+   "id": "bank-814",
+   "date": "2026-11-22",
+   "name": "Елена",
+   "niche": "колясочник",
+   "instagram": [
+    "lena_ne_doma"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Елена, колясочник",
+   "sourceGroup": "Разборы Айрата (клубный zoom)",
+   "link": "https://t.me/c/4312070440/22/1004",
+   "tags": [],
+   "stage": "start",
+   "sphere": "family",
+   "categories": [],
+   "hashtags": [
+    "Лайф",
+    "Колясочник"
+   ],
+   "platforms": [
+    "ВКонтакте",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "bank-815",
+   "date": "2026-11-22",
+   "name": "Анастасия",
+   "niche": "дизайнер",
+   "instagram": [
+    "naryadi_telo"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Анастасия, дизайнер",
+   "sourceGroup": "Разборы Айрата (клубный zoom)",
+   "link": "https://t.me/c/4312070440/16/1005",
+   "tags": [],
+   "stage": "start",
+   "sphere": "handmade",
+   "categories": [],
+   "hashtags": [
+    "Дизайнер"
+   ]
+  },
+  {
+   "id": "bank-816",
+   "date": "2026-11-22",
+   "name": "Анна",
+   "niche": "путешествия",
+   "instagram": [
+    "adamets_anna"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Анна, путешествия",
+   "sourceGroup": "Разборы Айрата (клубный zoom)",
+   "link": "https://t.me/c/4312070440/10/1006",
+   "tags": [],
+   "stage": "start",
+   "sphere": "travel",
+   "categories": [],
+   "hashtags": [
+    "Путешествия"
+   ]
+  },
+  {
+   "id": "bank-817",
+   "date": "2026-11-22",
+   "name": "Флорист",
+   "niche": "Казань",
+   "instagram": [
+    "flowerpower_kzn"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Флорист, Казань",
+   "sourceGroup": "Разборы Айрата (клубный zoom)",
+   "link": "https://t.me/c/4312070440/18/1007",
+   "tags": [],
+   "stage": "start",
+   "sphere": "family",
+   "categories": [],
+   "hashtags": [
+    "Флорист",
+    "Казань"
+   ]
+  },
+  {
+   "id": "bank-818",
+   "date": "2026-11-22",
+   "name": "Роман",
+   "niche": "бурение скважин",
+   "instagram": [
+    "roma3kuba"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Роман, бурение скважин",
+   "sourceGroup": "Разборы Айрата (клубный zoom)",
+   "link": "https://t.me/c/4312070440/8/1009",
+   "tags": [],
+   "stage": "start",
+   "sphere": "home",
+   "categories": [],
+   "hashtags": [
+    "Скважины",
+    "Бурение"
+   ]
+  },
+  {
+   "id": "bank-819",
+   "date": "2026-11-22",
+   "name": "Степан",
+   "niche": "авто,полировка",
+   "instagram": [
+    "secret_room.prk"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Степан, авто,полировка",
+   "sourceGroup": "Разборы Айрата (клубный zoom)",
+   "link": "https://t.me/c/4312070440/15/1010",
+   "tags": [],
+   "stage": "start",
+   "sphere": "expert",
+   "categories": [],
+   "hashtags": [
+    "Детейлинг"
+   ]
+  },
+  {
+   "id": "bank-820",
+   "date": "2026-11-25",
+   "name": "Екатерина",
+   "niche": "про анализы",
+   "instagram": [
+    "e_kirilova_prof"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Екатерина, про анализы",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/6/1012",
+   "tags": [],
+   "stage": "start",
+   "sphere": "health",
+   "categories": [],
+   "hashtags": [
+    "Анализы"
+   ]
+  },
+  {
+   "id": "bank-821",
+   "date": "2026-11-25",
+   "name": "Дмитрий",
+   "niche": "тренер по лыжам",
+   "instagram": [
+    "skitrail_42"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Дмитрий, тренер по лыжам",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/7/1013",
+   "tags": [],
+   "stage": "start",
+   "sphere": "health",
+   "categories": [],
+   "hashtags": [
+    "Тренер",
+    "Лыжи"
+   ]
+  },
+  {
+   "id": "bank-822",
+   "date": "2026-11-25",
+   "name": "",
+   "niche": "Английский",
+   "instagram": [
+    "sandrakemkina"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Английский",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/22/1014",
+   "tags": [],
+   "stage": "start",
+   "sphere": "family",
+   "categories": [],
+   "hashtags": [
+    "Репетитор",
+    "Английский"
+   ]
+  },
+  {
+   "id": "bank-823",
+   "date": "2026-11-25",
+   "name": "Ольга",
+   "niche": "дизайнер",
+   "instagram": [
+    "sozdam_uyut"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Ольга, дизайнер",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/8/1015",
+   "tags": [],
+   "stage": "start",
+   "sphere": "home",
+   "categories": [],
+   "hashtags": [
+    "Дизайнер"
+   ]
+  },
+  {
+   "id": "bank-824",
+   "date": "2026-11-25",
+   "name": "Ольга",
+   "niche": "рилсмейкер",
+   "instagram": [
+    "olga_kiryanova25"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Ольга, рилсмейкер",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/11/1017",
+   "tags": [],
+   "stage": "start",
+   "sphere": "expert",
+   "categories": [],
+   "hashtags": [
+    "Рилсмейкер",
+    "Смм"
+   ]
+  },
+  {
+   "id": "bank-825",
+   "date": "2026-11-25",
+   "name": "Степан",
+   "niche": "цитаты",
+   "instagram": [
+    "stepan___fil"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Степан, цитаты",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/20/1018",
+   "tags": [],
+   "stage": "start",
+   "sphere": "mind",
+   "categories": [],
+   "hashtags": [
+    "Мотивация",
+    "Цитаты"
+   ]
+  },
+  {
+   "id": "bank-826",
+   "date": "2026-11-25",
+   "name": "Наталья",
+   "niche": "лайф",
+   "instagram": [
+    "natali_layf"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Наталья, лайф",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/22/1019",
+   "tags": [],
+   "stage": "start",
+   "sphere": "family",
+   "categories": [],
+   "hashtags": [
+    "Лайф"
+   ]
+  },
+  {
+   "id": "bank-827",
+   "date": "2026-11-25",
+   "name": "Дмитрий",
+   "niche": "предприниматель",
+   "instagram": [
+    "_dmitriy_gureev_"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Дмитрий, предприниматель",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/13/1020",
+   "tags": [],
+   "stage": "start",
+   "sphere": "expert",
+   "categories": [],
+   "hashtags": [
+    "Предприниматель"
+   ]
+  },
+  {
+   "id": "bank-828",
+   "date": "2026-11-25",
+   "name": "Гала",
+   "niche": "пилатес",
+   "instagram": [
+    "gaille_"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Гала, пилатес",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/7/1021",
+   "tags": [],
+   "stage": "start",
+   "sphere": "health",
+   "categories": [],
+   "hashtags": [
+    "Пилатес"
+   ]
+  },
+  {
+   "id": "bank-829",
+   "date": "2026-11-25",
+   "name": "Наталья",
+   "niche": "тренер",
+   "instagram": [
+    "nat_coach_"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Наталья, тренер",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/7/1022",
+   "tags": [],
+   "stage": "start",
+   "sphere": "health",
+   "categories": [],
+   "hashtags": [
+    "Тренер"
+   ]
+  },
+  {
+   "id": "bank-830",
+   "date": "2026-11-25",
+   "name": "Маникюр",
+   "niche": "педикюр",
+   "instagram": [
+    "varuta_nail"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Маникюр, педикюр",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/5/1023",
+   "tags": [],
+   "stage": "start",
+   "sphere": "beauty",
+   "categories": [],
+   "hashtags": [
+    "Маникюр",
+    "Педикюр"
+   ]
+  },
+  {
+   "id": "bank-831",
+   "date": "2026-11-25",
+   "name": "Мария",
+   "niche": "бизнес",
+   "instagram": [
+    "maria_volshebnica_"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Мария, бизнес",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/13/1024",
+   "tags": [],
+   "stage": "start",
+   "sphere": "expert",
+   "categories": [],
+   "hashtags": [
+    "Бизнес",
+    "Мышление"
+   ]
+  },
+  {
+   "id": "bank-832",
+   "date": "2026-11-25",
+   "name": "Маргарита",
+   "niche": "путешествия",
+   "instagram": [
+    "margofancy"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Маргарита, путешествия",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/10/1025",
+   "tags": [],
+   "stage": "start",
+   "sphere": "travel",
+   "categories": [],
+   "hashtags": [
+    "Путешествия"
+   ]
+  },
+  {
+   "id": "bank-833",
+   "date": "2026-11-25",
+   "name": "Оксана",
+   "niche": "косметолог",
+   "instagram": [
+    "oksana_proestet"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Оксана, косметолог",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/5/1026",
+   "tags": [],
+   "stage": "start",
+   "sphere": "beauty",
+   "categories": [],
+   "hashtags": [
+    "Косметолог"
+   ]
+  },
+  {
+   "id": "bank-834",
+   "date": "2026-11-25",
+   "name": "Елена",
+   "niche": "вязание",
+   "instagram": [
+    "elena_softi_toys"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Елена, вязание",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/16/1027",
+   "tags": [],
+   "stage": "start",
+   "sphere": "handmade",
+   "categories": [],
+   "hashtags": [
+    "Вязание"
+   ]
+  },
+  {
+   "id": "bank-835",
+   "date": "2026-11-25",
+   "name": "Надежда",
+   "niche": "турагент",
+   "instagram": [
+    "travel_s_nadey"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Надежда, турагент",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/10/1028",
+   "tags": [],
+   "stage": "start",
+   "sphere": "travel",
+   "categories": [],
+   "hashtags": [
+    "Турагент"
+   ]
+  },
+  {
+   "id": "bank-836",
+   "date": "2026-11-25",
+   "name": "Евгения",
+   "niche": "недвижимость",
+   "instagram": [
+    "platika_tmn"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Евгения, недвижимость",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/9/1029",
+   "tags": [],
+   "stage": "start",
+   "sphere": "home",
+   "categories": [],
+   "hashtags": [
+    "Риелтор",
+    "Недвижимость"
+   ]
+  },
+  {
+   "id": "bank-837",
+   "date": "2026-11-25",
+   "name": "Алена",
+   "niche": "путешествия",
+   "instagram": [
+    "alena.min.travel"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Алена, путешествия",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/10/1030",
+   "tags": [],
+   "stage": "start",
+   "sphere": "travel",
+   "categories": [],
+   "hashtags": [
+    "Путешествия"
+   ]
+  },
+  {
+   "id": "bank-838",
+   "date": "2026-11-25",
+   "name": "Светлана",
+   "niche": "маникюр",
+   "instagram": [
+    "ak_sveta"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Светлана, маникюр",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/5/1031",
+   "tags": [],
+   "stage": "start",
+   "sphere": "beauty",
+   "categories": [],
+   "hashtags": [
+    "Маникюр"
+   ]
+  },
+  {
+   "id": "bank-839",
+   "date": "2026-11-25",
+   "name": "Анна",
+   "niche": "фотограф",
+   "instagram": [
+    "akarelina_photo"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Анна, фотограф",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/11/1032",
+   "tags": [],
+   "stage": "start",
+   "sphere": "expert",
+   "categories": [],
+   "hashtags": [
+    "Фотограф"
+   ]
+  },
+  {
+   "id": "bank-840",
+   "date": "2026-11-25",
+   "name": "Кристина",
+   "niche": "немецкий",
+   "instagram": [
+    "kristine.modefee"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Кристина, немецкий",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/10/1033",
+   "tags": [],
+   "stage": "start",
+   "sphere": "travel",
+   "categories": [],
+   "hashtags": [
+    "Швея"
+   ]
+  },
+  {
+   "id": "bank-841",
+   "date": "2026-11-29",
+   "name": "Светлана",
+   "niche": "диетолог",
+   "instagram": [
+    "happy_eda"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Светлана, диетолог",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/6/1036",
+   "tags": [],
+   "stage": "start",
+   "sphere": "health",
+   "categories": [],
+   "hashtags": [
+    "Диетолог"
+   ]
+  },
+  {
+   "id": "bank-842",
+   "date": "2026-11-29",
+   "name": "Светлана",
+   "niche": "бельё подбор",
+   "instagram": [
+    "svetlana_palkovich"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Светлана, бельё подбор",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/16/1037",
+   "tags": [],
+   "stage": "start",
+   "sphere": "handmade",
+   "categories": [],
+   "hashtags": [
+    "Бельё"
+   ]
+  },
+  {
+   "id": "bank-843",
+   "date": "2026-11-29",
+   "name": "Вера",
+   "niche": "ремонт",
+   "instagram": [
+    "verins_move"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Вера, ремонт",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/8/1038",
+   "tags": [],
+   "stage": "start",
+   "sphere": "home",
+   "categories": [],
+   "hashtags": [
+    "Ремонт"
+   ]
+  },
+  {
+   "id": "bank-844",
+   "date": "2026-11-29",
+   "name": "Лилия",
+   "niche": "психолог",
+   "instagram": [
+    "vorobeva_lilya"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Лилия, психолог",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/20/1039",
+   "tags": [],
+   "stage": "start",
+   "sphere": "mind",
+   "categories": [],
+   "hashtags": [
+    "Психолог"
+   ]
+  },
+  {
+   "id": "bank-845",
+   "date": "2026-11-29",
+   "name": "Сухроб",
+   "niche": "ремонт",
+   "instagram": [
+    "remont_sukhrob"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Сухроб, ремонт",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/8/1040",
+   "tags": [],
+   "stage": "start",
+   "sphere": "home",
+   "categories": [],
+   "hashtags": [
+    "Ремонт"
+   ]
+  },
+  {
+   "id": "bank-846",
+   "date": "2026-11-29",
+   "name": "Алена",
+   "niche": "перманент",
+   "instagram": [
+    "alenavolosh.pm"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Алена, перманент",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/5/1041",
+   "tags": [],
+   "stage": "start",
+   "sphere": "beauty",
+   "categories": [],
+   "hashtags": [
+    "Перманент"
+   ]
+  },
+  {
+   "id": "bank-847",
+   "date": "2026-11-29",
+   "name": "Эльмира",
+   "niche": "нейропсихолог",
+   "instagram": [
+    "elmirasafina_"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Эльмира, нейропсихолог",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/20/1042",
+   "tags": [],
+   "stage": "start",
+   "sphere": "mind",
+   "categories": [],
+   "hashtags": [
+    "Нейропсихолог"
+   ]
+  },
+  {
+   "id": "bank-848",
+   "date": "2026-11-29",
+   "name": "Регина",
+   "niche": "диетолог",
+   "instagram": [
+    "regina.dietolog"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Регина, диетолог",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/6/1043",
+   "tags": [],
+   "stage": "start",
+   "sphere": "health",
+   "categories": [],
+   "hashtags": [
+    "Диетолог"
+   ]
+  },
+  {
+   "id": "bank-849",
+   "date": "2026-11-29",
+   "name": "Ольга",
+   "niche": "лимфодренаж",
+   "instagram": [
+    "olga_nefedova92"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Ольга, лимфодренаж",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/7/1044",
+   "tags": [],
+   "stage": "start",
+   "sphere": "health",
+   "categories": [],
+   "hashtags": [
+    "Лимфодренаж"
+   ]
+  },
+  {
+   "id": "bank-850",
+   "date": "2026-11-29",
+   "name": "Анастасия",
+   "niche": "галерея",
+   "instagram": [
+    "chistyakova_artmaley"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Анастасия, галерея",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/22/1045",
+   "tags": [],
+   "stage": "start",
+   "sphere": "family",
+   "categories": [],
+   "hashtags": [
+    "Художественная галерея"
+   ]
+  },
+  {
+   "id": "bank-851",
+   "date": "2026-11-29",
+   "name": "Анастасия",
+   "niche": "дизайнер",
+   "instagram": [
+    "naryadi_telo"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Анастасия, дизайнер",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/16/1046",
+   "tags": [],
+   "stage": "start",
+   "sphere": "handmade",
+   "categories": [],
+   "hashtags": [
+    "Дизайнер"
+   ]
+  },
+  {
+   "id": "bank-852",
+   "date": "2026-11-29",
+   "name": "Наталья",
+   "niche": "лайфхаки",
+   "instagram": [
+    "zdesnatadelaet"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Наталья, лайфхаки",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/22/1047",
+   "tags": [],
+   "stage": "start",
+   "sphere": "family",
+   "categories": [],
+   "hashtags": [
+    "Лайфхаки",
+    "Быт"
+   ]
+  },
+  {
+   "id": "bank-853",
+   "date": "2026-11-29",
+   "name": "Светлана",
+   "niche": "подолог",
+   "instagram": [
+    "kostareva.svetlana_"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Светлана, подолог",
+   "sourceGroup": "Реестр отзывов",
+   "link": "https://t.me/c/4312070440/6/1048",
+   "tags": [],
+   "stage": "start",
+   "sphere": "health",
+   "categories": [],
+   "hashtags": [
+    "Подолог"
+   ]
+  },
+  {
+   "id": "bank-854",
+   "date": "2026-12-01",
+   "name": "Елена",
+   "niche": "дома посуточно",
+   "instagram": [
+    "elena.dom_fazenda.ekat"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Елена, дома посуточно",
+   "sourceGroup": "Реестр отзывов",
+   "link": "",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": []
+  },
+  {
+   "id": "bank-855",
+   "date": "2026-12-01",
+   "name": "Наталья",
+   "niche": "байер",
+   "instagram": [
+    "nes_yol"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Наталья, байер",
+   "sourceGroup": "Реестр отзывов",
+   "link": "",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": []
+  },
+  {
+   "id": "bank-856",
+   "date": "2026-12-01",
+   "name": "Анжели",
+   "niche": "модельер",
+   "instagram": [
+    "anzheli_mamiy"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Анжели, модельер",
+   "sourceGroup": "Реестр отзывов",
+   "link": "",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": []
+  },
+  {
+   "id": "bank-857",
+   "date": "2026-12-01",
+   "name": "Рамиля",
+   "niche": "фотограф",
+   "instagram": [
+    "ramilia.photo"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Рамиля, фотограф",
+   "sourceGroup": "Реестр отзывов",
+   "link": "",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": []
+  },
+  {
+   "id": "bank-858",
+   "date": "2026-12-01",
+   "name": "Светлана",
+   "niche": "фитнес",
+   "instagram": [
+    "baranovabest"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Светлана, фитнес",
+   "sourceGroup": "Реестр отзывов",
+   "link": "",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": []
+  },
+  {
+   "id": "bank-859",
+   "date": "2026-12-01",
+   "name": "Маргарита",
+   "niche": "путешествия",
+   "instagram": [
+    "margofancy"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Маргарита, путешествия",
+   "sourceGroup": "Реестр отзывов",
+   "link": "",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": []
+  },
+  {
+   "id": "bank-860",
+   "date": "2026-12-01",
+   "name": "Андрей",
+   "niche": "косметолог",
+   "instagram": [
+    "andrei.cosmetolog"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Андрей, косметолог",
+   "sourceGroup": "Реестр отзывов",
+   "link": "",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": []
+  },
+  {
+   "id": "bank-861",
+   "date": "2026-12-01",
+   "name": "Ирина",
+   "niche": "Китай маркетплейсы",
+   "instagram": [
+    "iraprochina"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Ирина, Китай маркетплейсы",
+   "sourceGroup": "Реестр отзывов",
+   "link": "",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": []
+  },
+  {
+   "id": "bank-862",
+   "date": "2026-12-01",
+   "name": "Светлана",
+   "niche": "подолог",
+   "instagram": [
+    "kostareva.svetlana_"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Светлана, подолог",
+   "sourceGroup": "Реестр отзывов",
+   "link": "",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": []
+  },
+  {
+   "id": "bank-863",
+   "date": "2026-12-01",
+   "name": "Мари",
+   "niche": "фотограф, капитан",
+   "instagram": [
+    "primak_live_book"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Мари, фотограф, капитан",
+   "sourceGroup": "Реестр отзывов",
+   "link": "",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": []
+  },
+  {
+   "id": "bank-864",
+   "date": "2026-12-01",
+   "name": "Анна",
+   "niche": "лайф",
+   "instagram": [
+    "annyshel"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Анна, лайф",
+   "sourceGroup": "Реестр отзывов",
+   "link": "",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": []
+  },
+  {
+   "id": "bank-865",
+   "date": "2026-12-01",
+   "name": "Мария",
+   "niche": "сексолог",
+   "instagram": [
+    "fateeva_magic"
+   ],
+   "title": "Видеоотзыв участника клуба",
+   "result": "Мария, сексолог",
+   "sourceGroup": "Реестр отзывов",
+   "link": "",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": []
+  },
+  {
+   "id": "channel-28",
+   "date": "2026-11-28",
+   "name": "Анна Картенович (Карелина)",
+   "niche": "Фотограф",
+   "result": "1 200 → 89 400 подписчиков, 8 роликов-миллионников, около 40 000 ₽ за месяц на рекламе и гайдах",
+   "title": "С 1 200 до 89 400 подписчиков и первые 40 000 ₽ за месяц: фотограф, которой было страшно говорить в камеру",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [
+    "деньги",
+    "подписчики",
+    "просмотры"
+   ],
+   "stage": "scale",
+   "sphere": "expert",
+   "categories": [
+    "subs10k",
+    "reel1m"
+   ],
+   "instagram": [
+    "akarelina_photo"
+   ],
+   "badge": "89К",
+   "text": "С 1 200 до 89 400 подписчиков и первые 40 000 ₽ за месяц: фотограф, которой было страшно говорить в камеру\n\n👤 Анна Картенович (Карелина)\n📍 Ниша: фотограф\n⚓️ Капитан: Оксана Козелько\n📲 Instagram Анны: https://www.instagram.com/akarelina_photo\n\nСтрашно записывать разговорные видео. Страшно, что будут смеяться. Страшно, что задуманное не получится. Знакомо?\n\nС этим Анна пришла в Жёлтый клуб 25 декабря. В блоге было 1 200 подписчиков, около 300 просмотров на ролик и 0 ₽ дохода.\n\nСтрах никуда не делся. Но она не остановилась.\n\nЧто сделали в клубе:\n— работа в команде: каждый день рядом люди, которые снимают вместе с тобой;\n— поддержка капитана Оксаны Козелько, когда снова хотелось спрятаться от камеры;\n— Анна вышла в разговорные видео, которых боялась больше всего;\n— приехала на офлайн-встречу клуба, и живое знакомство с ребятами дало огромный толчок.\n\nИтог:\n— 89 400 подписчиков вместо 1 200;\n— ролики набирают от 25 000 до 250 000 просмотров, у Анны 8 миллионников;\n— первые деньги с блога: около 40 000 ₽ за последний месяц на рекламе и гайдах.\n\nСейчас Анна сама капитан в клубе и ведёт к результату свою команду. Следующая цель — 150 000 ₽ в месяц с блога.\n\nВот что сама Анна называет главным:\n\n«Поддержка команды, капитана, работа в группе, приезд на офлайн и встреча с ребятами дала огромный толчок — засунуть свои страхи подальше. Просто иду к своим целям через страх 🔥»\n\nЕё вывод: страх не обязательно должен пройти. Достаточно идти через него, когда рядом свои люди.\n\nСамое сложное — не сдаться в момент, когда страшно и хочется всё бросить. В Жёлтом клубе ты идёшь не в одиночку: рядом команда, капитан и живые встречи 💛\n\nСсылка: —",
+   "captain": "Оксана Козелько"
+  },
+  {
+   "id": "channel-29",
+   "date": "2026-11-28",
+   "name": "Галина Зимирева, 38 лет",
+   "niche": "Юрист (Краснодар): пособия на детей, помощь родителям",
+   "result": "Первые 10 000 ₽ с блога, просмотры 200 → 26 000, 705 → 1 074 подписчика",
+   "title": "Страница молчала 3 года, а теперь первые 10 000 ₽ с блога: юрист, у которой просмотры выросли со 200 до 26 000",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [
+    "деньги",
+    "подписчики"
+   ],
+   "stage": "money",
+   "sphere": "expert",
+   "categories": [],
+   "instagram": [
+    "yurist_zimirevagalina"
+   ],
+   "badge": "10К ₽",
+   "text": "Страница молчала 3 года, а теперь первые 10 000 ₽ с блога: юрист, у которой просмотры выросли со 200 до 26 000\n\n👤 Галина Зимирева, 38 лет, Краснодар\n📍 Ниша: юрист, пособия на детей и помощь родителям\n📲 Instagram Галины: https://www.instagram.com/yurist_zimirevagalina\n\nИнстаграм, в который не заходишь годами. Он вроде есть, но клиентов не приносит и висит мёртвым грузом.\n\nТак было у Галины. Когда 20 июля она пришла в Жёлтый клуб, страница не работала больше 3 лет: 705 подписчиков и около 200 просмотров на ролик.\n\nОна начала заново. И на 27-й день в клубе всё сдвинулось.\n\nЧто сделали в клубе:\n— оживили заброшенную страницу роликами по структуре клуба;\n— выбрали понятную людям тему: пособия на детей и помощь родителям;\n— на 27-й день ролик «выстрелил» и стал приводить реальных подписчиков из её аудитории;\n— продолжили снимать и после залёта, не останавливаясь.\n\nИтог:\n— просмотры выросли с 200 до 26 000;\n— почти 90 000 просмотров за 90 дней и 339 новых подписчиков;\n— в ноябре первые деньги с блога: 10 000 ₽ 🚀\n\nЕё вывод: даже страницу, которая молчала годами, можно оживить. Первый результат пришёл меньше чем за месяц.\n\nТвоя страница тоже стоит без дела? Галина 3 года не заходила в Instagram, а в клубе первый залёт случился на 27-й день. Начни сегодня, заходи в Жёлтый клуб 💛\n\nСсылка: —"
+  },
+  {
+   "id": "channel-30",
+   "date": "2026-11-28",
+   "name": "Минзэль",
+   "niche": "Не указана (капитан команды «Империя успеха»)",
+   "result": "200 → 1 124 подписчика с 17 октября, 1 ролик в день; 29.11: ролик набрал 100 000+ в TikTok, тот же ролик залетел в Instagram",
+   "title": "200 → 1 124 подписчика с 17 октября, 1 ролик в день; 29.11: ролик набрал 100 000+ в TikTok, тот же ролик залетел в Instagram",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [
+    "подписчики"
+   ],
+   "stage": "growth",
+   "sphere": "other",
+   "categories": [],
+   "instagram": [],
+   "badge": "1К",
+   "text": "",
+   "draft": true
+  },
+  {
+   "id": "channel-31",
+   "date": "2026-11-28",
+   "name": "Елена",
+   "niche": "Не указана",
+   "result": "Pinterest: +320 подписчиков за месяц, просмотры 50–60 тыс. → 700 000, ссылка ведёт в группу VK",
+   "title": "Pinterest: +320 подписчиков за месяц, просмотры 50–60 тыс. → 700 000, ссылка ведёт в группу VK",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": [],
+   "instagram": [],
+   "badge": "",
+   "text": "",
+   "draft": true
+  },
+  {
+   "id": "channel-32",
+   "date": "2026-11-28",
+   "name": "Участник команды Милы Раевской",
+   "niche": "Детейлинг",
+   "result": "60 000 ₽ за 2 месяца",
+   "title": "60 000 ₽ за 2 месяца",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [
+    "деньги"
+   ],
+   "stage": "money",
+   "sphere": "expert",
+   "categories": [],
+   "instagram": [],
+   "badge": "60К ₽",
+   "text": "",
+   "draft": true
+  },
+  {
+   "id": "channel-33",
+   "date": "2026-11-28",
+   "name": "Света",
+   "niche": "Женское бельё",
+   "result": "Первые клиенты из блога, приехали из другого города",
+   "title": "Первые клиенты из блога, приехали из другого города",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [],
+   "stage": "start",
+   "sphere": "beauty",
+   "categories": [],
+   "instagram": [],
+   "badge": "",
+   "text": "",
+   "draft": true
+  },
+  {
+   "id": "channel-34",
+   "date": "2026-11-29",
+   "name": "Ольга (фамилии нет)",
+   "niche": "Дизайнер интерьера",
+   "result": "Заявка на дизайн гостиной из Pinterest: клиентка нашла рекомендации Ольги в Pinterest и попросила готовый проект",
+   "title": "Заявка на дизайн гостиной из Pinterest: клиентка нашла рекомендации Ольги в Pinterest и попросила готовый проект",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [],
+   "stage": "start",
+   "sphere": "home",
+   "categories": [],
+   "instagram": [],
+   "badge": "",
+   "text": "",
+   "draft": true
+  },
+  {
+   "id": "channel-35",
+   "date": "2026-11-29",
+   "name": "Евгения (фамилии нет)",
+   "niche": "Не указана",
+   "result": "Ролик: 6 152 просмотра, 4 466 зрителей, 14 подписок, 240 лайков",
+   "title": "Ролик: 6 152 просмотра, 4 466 зрителей, 14 подписок, 240 лайков",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": [],
+   "instagram": [],
+   "badge": "",
+   "text": "",
+   "draft": true
+  },
+  {
+   "id": "channel-36",
+   "date": "2026-11-30",
+   "name": "Лидия Князева (Игнатова), 57 лет",
+   "niche": "Лоскутное шитьё",
+   "result": "308 → 5 727 подписчиков за 4 месяца, просмотры 100–300 → 4 000–40 000, первые 130 ₽ с блога",
+   "title": "С 308 до 5 727 подписчиков за 4 месяца: лоскутное шитьё в 57 лет",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [
+    "подписчики"
+   ],
+   "stage": "growth",
+   "sphere": "handmade",
+   "categories": [],
+   "instagram": [
+    "lidia_ecostyle"
+   ],
+   "badge": "5К",
+   "text": "С 308 до 5 727 подписчиков за 4 месяца: лоскутное шитьё в 57 лет\n\n👤 Лидия Князева (Игнатова), 57 лет\n📍 Ниша: лоскутное шитьё\n📲 Instagram Лидии: https://www.instagram.com/lidia_ecostyle\n\nЛоскутное шитьё, 57 лет. Кажется, это совсем не про рилс. Кто будет смотреть, как сшивают лоскуты?\n\nЛидия пришла в Жёлтый клуб 3 августа. В блоге было 308 подписчиков и 100–300 просмотров на ролик. Блог был, а зачем он и чем полезен людям, было непонятно.\n\nЧто сделали в клубе:\n— по урокам клуба определили миссию блога и пользу, которую он даёт зрителю;\n— снимали рилсы по структуре клуба, ролик за роликом;\n— с каждой неделей ролики становились заметно лучше, и это сразу видно по цифрам.\n\nИтог за 4 месяца:\n— 5 727 подписчиков вместо 308;\n— просмотры 4 000–40 000 вместо 100–300;\n— первые деньги с блога. Пока 130 ₽, но это уже не ноль.\n\nЕё вывод: когда понимаешь, зачем ведёшь блог и чем он полезен людям, ролики начинают расти.\n\nХватит угадывать, что сработает. В Жёлтом клубе есть структура роликов, уроки и люди, которые уже проверили это на себе. Даже если твоя ниша кажется «не для рилс» 💛\n\nСсылка: —"
+  },
+  {
+   "id": "channel-37",
+   "date": "2026-11-30",
+   "name": "Галина, 52 года",
+   "niche": "Косметология",
+   "result": "0 → 14 236 подписчиков за 4 месяца, просмотры 150 → 900 000",
+   "title": "С 0 до 14 236 подписчиков за 4 месяца: косметолог начала блог с нуля в 52 года",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [
+    "подписчики"
+   ],
+   "stage": "scale",
+   "sphere": "beauty",
+   "categories": [
+    "subs10k"
+   ],
+   "instagram": [
+    "gali_cosm"
+   ],
+   "badge": "14К",
+   "text": "С 0 до 14 236 подписчиков за 4 месяца: косметолог начала блог с нуля в 52 года\n\n👤 Галина, 52 года\n📍 Ниша: косметология\n📲 Instagram Галины: https://www.instagram.com/gali_cosm\n\nНачинать блог в 52 года. С нуля подписчиков. Когда кажется, что все уже давно в рилс, а ты опоздала.\n\nГалина пришла в Жёлтый клуб 3 августа. Подписчиков было 0, просмотров около 150.\n\nЧто сделали в клубе:\n— начали блог с чистого листа по урокам клуба;\n— снимали рилсы по структуре клуба и не останавливались;\n— шли вместе с командой, которая каждый день снимает рядом.\n\nИтог за 4 месяца:\n— 14 236 подписчиков вместо 0;\n— просмотры выросли со 150 до 900 000.\n\nЕё вывод: ноль подписчиков — нормальная точка старта, в любом возрасте.\n\nКогда рядом люди, которые снимают каждый день и уже прошли твой путь, начинать с нуля не страшно. Заходи в Жёлтый клуб 💛\n\nСсылка: —"
+  },
+  {
+   "id": "channel-38",
+   "date": "2026-11-30",
+   "name": "Александр (Telegram @Aleksander_011)",
+   "niche": "Тонировка автомобилей",
+   "result": "Ролик залетел меньше чем за сутки (цифры только на скрине)",
+   "title": "Ролик залетел меньше чем за сутки (цифры только на скрине)",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [],
+   "stage": "start",
+   "sphere": "expert",
+   "categories": [],
+   "instagram": [],
+   "badge": "",
+   "text": "",
+   "captain": "Наталья Румянцева, команда 66",
+   "draft": true
+  },
+  {
+   "id": "channel-39",
+   "date": "2026-11-30",
+   "name": "Павел Ремизов",
+   "niche": "Не указана",
+   "result": "Цель «80 тыс.» к 1 декабря выполнена, следующая — 100 тыс. к 1 января (24.04 — возможно, дата старта)",
+   "title": "Цель «80 тыс.» к 1 декабря выполнена, следующая — 100 тыс. к 1 января (24.04 — возможно, дата старта)",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": [],
+   "instagram": [],
+   "badge": "",
+   "text": "",
+   "draft": true
+  },
+  {
+   "id": "channel-40",
+   "date": "2026-11-30",
+   "name": "Надежда Ходина",
+   "niche": "Врач-нутрициолог",
+   "result": "Первые 10 000 подписчиков",
+   "title": "Первые 10 000 подписчиков",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [],
+   "stage": "start",
+   "sphere": "health",
+   "categories": [],
+   "instagram": [],
+   "badge": "",
+   "text": "",
+   "draft": true
+  },
+  {
+   "id": "channel-41",
+   "date": "2026-11-30",
+   "name": "Екатерина Герасимова",
+   "niche": "Еда для котов (по сообщению)",
+   "result": "Последний рилс — 375 000 просмотров; заказ от Виктории Бони (из шутки в сообщении — уточнить)",
+   "title": "Последний рилс — 375 000 просмотров; заказ от Виктории Бони (из шутки в сообщении — уточнить)",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [],
+   "stage": "start",
+   "sphere": "family",
+   "categories": [],
+   "instagram": [],
+   "badge": "",
+   "text": "",
+   "draft": true
+  },
+  {
+   "id": "channel-42",
+   "date": "2026-12-01",
+   "name": "Дина Карташова",
+   "niche": "Не указана (ролики про овёс)",
+   "result": "Ролик про овёс «за ночь наработал», предыдущий ролик принёс 4,5 тыс. (чего именно — по сообщению непонятно); 30.11 — «новый результат» (цифры только на скрине/видео)",
+   "title": "Ролик про овёс «за ночь наработал», предыдущий ролик принёс 4,5 тыс. (чего именно — по сообщению непонятно); 30.11 — «новый результат» (цифры только на скрине/видео)",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": [],
+   "instagram": [],
+   "badge": "",
+   "text": "",
+   "draft": true
+  },
+  {
+   "id": "channel-43",
+   "date": "2026-12-01",
+   "name": "Альбина",
+   "niche": "Не указана",
+   "result": "Набрала 3 000 подписчиков («пока как черепаха ползу»)",
+   "title": "Набрала 3 000 подписчиков («пока как черепаха ползу»)",
+   "sourceGroup": "Кейсы капитанов",
+   "tags": [],
+   "stage": "start",
+   "sphere": "other",
+   "categories": [],
+   "instagram": [],
+   "badge": "",
+   "text": "",
+   "draft": true
   }
  ],
  "accounts": [
@@ -44491,7 +46218,7 @@
   },
   {
    "handle": "sandrakemkina",
-   "cases": 9,
+   "cases": 10,
    "niche": "английский язык",
    "name": "Английский",
    "team": "команда Оксана",
@@ -44505,7 +46232,7 @@
   },
   {
    "handle": "yurist_zimirevagalina",
-   "cases": 9,
+   "cases": 10,
    "niche": "юрист",
    "name": "Галина",
    "team": "команда Наталья",
@@ -44551,7 +46278,7 @@
   },
   {
    "handle": "margofancy",
-   "cases": 8,
+   "cases": 10,
    "niche": "путешествия",
    "name": "Маргарита",
    "team": "Штурм кадра",
@@ -44598,7 +46325,7 @@
   },
   {
    "handle": "verins_move",
-   "cases": 8,
+   "cases": 9,
    "niche": "ремонт",
    "name": "Вера",
    "team": "Иная территория",
@@ -44708,7 +46435,7 @@
   },
   {
    "handle": "kristine.modefee",
-   "cases": 7,
+   "cases": 8,
    "niche": "немецкий",
    "name": "Кристина",
    "team": "Империя УСПЕХА",
@@ -44790,7 +46517,7 @@
   },
   {
    "handle": "pricep_rb",
-   "cases": 7,
+   "cases": 8,
    "niche": "строительство",
    "name": "Артём",
    "team": "Инстафорсаж",
@@ -44806,7 +46533,7 @@
   },
   {
    "handle": "primak_live_book",
-   "cases": 7,
+   "cases": 9,
    "niche": "фотограф, капитан",
    "name": "Мари",
    "team": "Инстафорсаж",
@@ -44823,7 +46550,7 @@
   },
   {
    "handle": "secret_room.prk",
-   "cases": 7,
+   "cases": 8,
    "niche": "авто, полировка",
    "name": "Степан",
    "team": "Красивый взлет",
@@ -44949,7 +46676,7 @@
   },
   {
    "handle": "akarelina_photo",
-   "cases": 6,
+   "cases": 8,
    "niche": "фотограф",
    "name": "Анна",
    "team": "Рилсовый миллион 🔥",
@@ -45097,7 +46824,7 @@
   },
   {
    "handle": "zdesnatadelaet",
-   "cases": 6,
+   "cases": 7,
    "niche": "лайфхаки",
    "name": "Наталья",
    "team": "Штурм кадра",
@@ -45781,7 +47508,7 @@
   },
   {
    "handle": "sozdam_uyut",
-   "cases": 4,
+   "cases": 5,
    "niche": "дизайнер",
    "name": "Ольга",
    "team": "Эстеты",
@@ -46223,7 +47950,7 @@
   },
   {
    "handle": "naryadi_telo",
-   "cases": 3,
+   "cases": 5,
    "niche": "дизайнер",
    "name": "Анастасия",
    "team": "Арт-поток",
@@ -46240,7 +47967,7 @@
   },
   {
    "handle": "nes_yol",
-   "cases": 3,
+   "cases": 4,
    "niche": "закупки",
    "name": "Наталья",
    "team": "",
@@ -46906,7 +48633,7 @@
   },
   {
    "handle": "happy_eda",
-   "cases": 2,
+   "cases": 3,
    "niche": "",
    "name": "Lana",
    "team": "Империя УСПЕХА",
@@ -47694,7 +49421,7 @@
   },
   {
    "handle": "vorobeva_lilya",
-   "cases": 2,
+   "cases": 3,
    "niche": "психолог",
    "name": "Лилия",
    "team": "",
@@ -47805,7 +49532,7 @@
   },
   {
    "handle": "adamets_anna",
-   "cases": 1,
+   "cases": 2,
    "niche": "путешествия",
    "name": "Анна",
    "team": "",
@@ -47836,7 +49563,7 @@
   },
   {
    "handle": "ak_sveta",
-   "cases": 1,
+   "cases": 2,
    "niche": "маникюр",
    "name": "Светлана",
    "team": "",
@@ -47971,7 +49698,7 @@
   },
   {
    "handle": "andrei.cosmetolog",
-   "cases": 1,
+   "cases": 2,
    "niche": "косметолог",
    "name": "Андрей",
    "team": "",
@@ -48367,7 +50094,7 @@
   },
   {
    "handle": "chistyakova_artmaley",
-   "cases": 1,
+   "cases": 2,
    "niche": "галерея",
    "name": "Анастасия",
    "team": "",
@@ -48590,7 +50317,7 @@
   },
   {
    "handle": "e_kirilova_prof",
-   "cases": 1,
+   "cases": 2,
    "niche": "про анализы",
    "name": "Екатерина",
    "team": "",
@@ -48773,7 +50500,7 @@
   },
   {
    "handle": "fateeva_magic",
-   "cases": 1,
+   "cases": 2,
    "niche": "сексолог",
    "name": "Мария",
    "team": "",
@@ -48805,7 +50532,7 @@
   },
   {
    "handle": "flowerpower_kzn",
-   "cases": 1,
+   "cases": 2,
    "niche": "",
    "name": "Флорист Казань",
    "team": "",
@@ -49532,7 +51259,7 @@
   },
   {
    "handle": "kray.artem",
-   "cases": 1,
+   "cases": 2,
    "niche": "природа",
    "name": "Артём",
    "team": "Алгоритм успеха",
@@ -49935,7 +51662,7 @@
   },
   {
    "handle": "maria_volshebnica_",
-   "cases": 1,
+   "cases": 2,
    "niche": "спикер Коуч",
    "name": "Мария",
    "team": "",
@@ -50157,7 +51884,7 @@
   },
   {
    "handle": "nat_coach_",
-   "cases": 1,
+   "cases": 2,
    "niche": "фитнес",
    "name": "Наталья",
    "team": "",
@@ -50441,7 +52168,7 @@
   },
   {
    "handle": "olga_kiryanova25",
-   "cases": 1,
+   "cases": 2,
    "niche": "",
    "name": "Olga Kiryanova",
    "team": "команда Ольга",
@@ -50491,7 +52218,7 @@
   },
   {
    "handle": "platika_tmn",
-   "cases": 1,
+   "cases": 2,
    "niche": "недвижимость",
    "name": "Евгения",
    "team": "",
@@ -50571,7 +52298,7 @@
   },
   {
    "handle": "ramilia.photo",
-   "cases": 1,
+   "cases": 2,
    "niche": "фотограф",
    "name": "Рамиля",
    "team": "",
@@ -50603,7 +52330,7 @@
   },
   {
    "handle": "regina.dietolog",
-   "cases": 1,
+   "cases": 2,
    "niche": "диетолог",
    "name": "Регина",
    "team": "Штурм кадра",
@@ -50652,7 +52379,7 @@
   },
   {
    "handle": "remont_sukhrob",
-   "cases": 1,
+   "cases": 2,
    "niche": "ремонт",
    "name": "Сухроб",
    "team": "",
@@ -51332,7 +53059,7 @@
   },
   {
    "handle": "tatianahealer",
-   "cases": 1,
+   "cases": 2,
    "niche": "омоложение",
    "name": "Татьяна",
    "team": "",
@@ -51949,7 +53676,7 @@
   },
   {
    "handle": "lidia_ecostyle",
-   "cases": 0,
+   "cases": 1,
    "niche": "",
    "name": "",
    "team": "",
@@ -52473,7 +54200,7 @@
   },
   {
    "handle": "elena_softi_toys",
-   "cases": 0,
+   "cases": 1,
    "niche": "",
    "name": "",
    "team": "Позитивные",
@@ -52521,7 +54248,7 @@
   },
   {
    "handle": "gali_cosm",
-   "cases": 0,
+   "cases": 1,
    "niche": "",
    "name": "",
    "team": "Виральщики 24/7 (ВК)",
@@ -52857,7 +54584,7 @@
   },
   {
    "handle": "svetlana_palkovich",
-   "cases": 0,
+   "cases": 1,
    "niche": "",
    "name": "",
    "team": "Мастерская Reels",
@@ -53582,7 +55309,7 @@
   },
   {
    "handle": "baranovabest",
-   "cases": 0,
+   "cases": 1,
    "niche": "фитнес-тренер, нутрициолог",
    "name": "Светлана",
    "team": "",
@@ -53919,6 +55646,329 @@
    "sph": "food",
    "sub": "Рецепты и домашняя кухня",
    "src": "офлайн-100"
+  },
+  {
+   "handle": "lena_ne_doma",
+   "cases": 1,
+   "niche": "колясочник",
+   "name": "Елена",
+   "team": "",
+   "captain": "",
+   "followers": 2188,
+   "checked": "2026-12-02",
+   "igName": "",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/lena_ne_doma.jpg",
+   "sph": "family",
+   "sub": "Лайфстайл",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "roma3kuba",
+   "cases": 1,
+   "niche": "бурение скважин",
+   "name": "Роман",
+   "team": "",
+   "captain": "",
+   "followers": 239,
+   "checked": "2026-12-02",
+   "igName": "Роман | Бурение на воду | Обустройство | Септики | Москва и ЦФО",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/roma3kuba.jpg",
+   "sph": "home",
+   "sub": "Ремонт и стройка",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "skitrail_42",
+   "cases": 1,
+   "niche": "тренер по лыжам",
+   "name": "Дмитрий",
+   "team": "",
+   "captain": "",
+   "followers": 1010,
+   "checked": "2026-12-02",
+   "igName": "Дмитрий | Тренер по Лыжам и  Трейлраннинг",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/skitrail_42.jpg",
+   "sph": "health",
+   "sub": "Фитнес и спорт",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "stepan___fil",
+   "cases": 1,
+   "niche": "цитаты",
+   "name": "Степан",
+   "team": "",
+   "captain": "",
+   "followers": 2389,
+   "checked": "2026-12-02",
+   "igName": "Степан | Путь как состояние",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/stepan___fil.jpg",
+   "sph": "mind",
+   "sub": "Коучи и саморазвитие",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "natali_layf",
+   "cases": 1,
+   "niche": "лайф",
+   "name": "Наталья",
+   "team": "",
+   "captain": "",
+   "followers": 1968,
+   "checked": "2026-12-02",
+   "igName": "Натали💗Лайф",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/natali_layf.jpg",
+   "sph": "family",
+   "sub": "Лайфстайл",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "_dmitriy_gureev_",
+   "cases": 1,
+   "niche": "предприниматель",
+   "name": "Дмитрий",
+   "team": "",
+   "captain": "",
+   "followers": 2624,
+   "checked": "2026-12-02",
+   "igName": "Дмитрий Гуреев | Предприниматель | Магазин/Сервис телефонов.",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/_dmitriy_gureev_.jpg",
+   "sph": "expert",
+   "sub": "Бизнес и предприниматели",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "gaille_",
+   "cases": 1,
+   "niche": "пилатес",
+   "name": "Гала",
+   "team": "",
+   "captain": "",
+   "followers": 1658,
+   "checked": "2026-12-02",
+   "igName": "Gala | Mat Pilates Lisbon",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/gaille_.jpg",
+   "sph": "health",
+   "sub": "Фитнес и спорт",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "varuta_nail",
+   "cases": 1,
+   "niche": "педикюр",
+   "name": "Маникюр",
+   "team": "",
+   "captain": "",
+   "followers": 714,
+   "checked": "2026-12-02",
+   "igName": "МАНИКЮР| ПЕДИКЮР| КРАСНОДАР |ГМР",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/varuta_nail.jpg",
+   "sph": "beauty",
+   "sub": "Ногти, брови, ресницы",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "oksana_proestet",
+   "cases": 1,
+   "niche": "косметолог",
+   "name": "Оксана",
+   "team": "",
+   "captain": "",
+   "followers": 8958,
+   "checked": "2026-12-02",
+   "igName": "Оксана • косметолог-эстетист • Орёл",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/oksana_proestet.jpg",
+   "sph": "beauty",
+   "sub": "Косметологи и уход",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "travel_s_nadey",
+   "cases": 1,
+   "niche": "турагент",
+   "name": "Надежда",
+   "team": "",
+   "captain": "",
+   "followers": 260,
+   "checked": "2026-12-02",
+   "igName": "Надежда Шпилевская",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/travel_s_nadey.jpg",
+   "sph": "travel",
+   "sub": "Гиды и туры",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "alena.min.travel",
+   "cases": 1,
+   "niche": "путешествия",
+   "name": "Алена",
+   "team": "",
+   "captain": "",
+   "followers": 16000,
+   "checked": "2026-12-02",
+   "igName": "Алена Мин | Про Путешествия",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/alena.min.travel.jpg",
+   "sph": "travel",
+   "sub": "Путешествия",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "alenavolosh.pm",
+   "cases": 1,
+   "niche": "перманент",
+   "name": "Алена",
+   "team": "",
+   "captain": "",
+   "followers": 1530,
+   "checked": "2026-12-02",
+   "igName": "Алена Волощенко| Перманент|Барнаул|Косметолог",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/alenavolosh.pm.jpg",
+   "sph": "beauty",
+   "sub": "Ногти, брови, ресницы",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "elmirasafina_",
+   "cases": 1,
+   "niche": "нейропсихолог",
+   "name": "Эльмира",
+   "team": "",
+   "captain": "",
+   "followers": 6608,
+   "checked": "2026-12-02",
+   "igName": "Нейропсихолог• Эльмира Сафина",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/elmirasafina_.jpg",
+   "sph": "mind",
+   "sub": "Психологи",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "olga_nefedova92",
+   "cases": 1,
+   "niche": "лимфодренаж",
+   "name": "Ольга",
+   "team": "",
+   "captain": "",
+   "followers": 8367,
+   "checked": "2026-12-02",
+   "igName": "ОЛЬГА | ТВОЙ МАСТЕР ПО ЛИМФЕ",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/olga_nefedova92.jpg",
+   "sph": "health",
+   "sub": "Массаж и тело",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "kostareva.svetlana_",
+   "cases": 2,
+   "niche": "подолог",
+   "name": "Светлана",
+   "team": "",
+   "captain": "",
+   "followers": 7370,
+   "checked": "2026-12-02",
+   "igName": "Светлана Костарева | Подолог | Фруктовый педикюр Обучение",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/kostareva.svetlana_.jpg",
+   "sph": "health",
+   "sub": "Врачи и здоровье",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "elena.dom_fazenda.ekat",
+   "cases": 1,
+   "niche": "дома посуточно",
+   "name": "Елена",
+   "team": "",
+   "captain": "",
+   "followers": 4158,
+   "checked": "2026-12-02",
+   "igName": "Елена | дом посуточно | Екатеринбург",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/elena.dom_fazenda.ekat.jpg",
+   "sph": "home",
+   "sub": "Недвижимость",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "anzheli_mamiy",
+   "cases": 1,
+   "niche": "модельер",
+   "name": "Анжели",
+   "team": "",
+   "captain": "",
+   "followers": 13000,
+   "checked": "2026-12-02",
+   "igName": "Анжели Мамий| модельер",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/anzheli_mamiy.jpg",
+   "sph": "handmade",
+   "sub": "Шитьё и ателье",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "iraprochina",
+   "cases": 1,
+   "niche": "Китай маркетплейсы",
+   "name": "Ирина",
+   "team": "",
+   "captain": "",
+   "followers": 11000,
+   "checked": "2026-12-02",
+   "igName": "ИРА | МАРКЕТПЛЕЙСЫ КИТАЯ Pinduoduo • Taobao • 1688 • Poizon",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/iraprochina.jpg",
+   "sph": "expert",
+   "sub": "Бизнес и предприниматели",
+   "src": "банк кейсов"
+  },
+  {
+   "handle": "annyshel",
+   "cases": 1,
+   "niche": "лайф",
+   "name": "Анна",
+   "team": "",
+   "captain": "",
+   "followers": 8110,
+   "checked": "2026-12-02",
+   "igName": "АНЯ | LIFESTYLE & FAMILY",
+   "bio": "",
+   "link": "",
+   "photo": "photos/ig/annyshel.jpg",
+   "sph": "family",
+   "sub": "Лайфстайл",
+   "src": "банк кейсов"
   }
  ],
  "people": [
@@ -56591,6 +58641,918 @@
     "now": 23,
     "nowDate": "2026-12-01"
    }
+  }
+ ],
+ "razbory": [
+  {
+   "no": 1,
+   "date": "",
+   "niche": "Ламинирование ресниц",
+   "title": "ХВАТИТ РАСТЯГИВАТЬ: КАК НЕ УБИТЬ СВОИ ПРОСМОТРЫ ЗА 3 СЕКУНДЫ",
+   "text": "Долго заходишь в тему? Пролистывают! Показываешь, как мочишь спонжик? Пролистывают! Людям не нужны лишние подробности, им нужен результат и чёткое «как надо». Сказала «так делать нельзя» — бах, красный крестик на экран! Сказала «вот так правильно» — сразу переходи к делу. Убирай лишний шум, добавляй динамику и визуальные триггеры. Хочешь взлёт — делай контент, который не даёт заскучать! 🔥",
+   "link": "https://t.me/c/4312070440/908/909"
+  },
+  {
+   "no": 2,
+   "date": "",
+   "niche": "Сладкие букеты",
+   "title": "КРАСИВАЯ КАРТИНКА НЕ ПРОДАЁТ: КАК СДЕЛАТЬ КОНТЕНТ, КОТОРЫЙ ХОЧЕТСЯ ПОВТОРИТЬ",
+   "text": "Показать красивый букет — мало. Нужно удивить зрителя и дать ему пользу! Секунда на готовый результат, а дальше — чёткий процесс. Если ты снимаешь рецепт, человек должен понять, как это сделать самому, а не просто поглазеть на экран. И не забывай про продажи: коротко и ясно скажи, где тебя найти и как заказать. Больше пользы, меньше лишних слов — и тогда твой Директ будет завален заявками! 🔥",
+   "link": "https://t.me/c/4312070440/908/910"
+  },
+  {
+   "no": 3,
+   "date": "",
+   "niche": "Алёна лайфблог",
+   "title": "НЕ ДАЙ ЗРИТЕЛЮ ПРОЛИСТАТЬ: СЕКРЕТЫ КОНТЕНТА, КОТОРЫЙ «ПРИКЛЕИВАЕТ» ВЗГЛЯД!",
+   "text": "Зачем ускорять то, что должно быть понятным? Если ты говоришь про выбор керамогранита — покажи его! Гладкий против шершавого, картинки прямо на экран, чтобы хозяюшки сразу поняли: вот это они замучаются мыть. Не прячь свою харизму в конец ролика — выноси свою креативность и цифры в самое начало. Потратили кучу денег на ремонт? Напиши сумму крупно! Люди любят честность, детали и конкретику. Будь открытой с первых секунд — и охваты полетят вверх! 🔥",
+   "link": "https://t.me/c/4312070440/908/912"
+  },
+  {
+   "no": 4,
+   "date": "",
+   "niche": "Вязание",
+   "title": "ОДИН РОЛИК ЗАЛЕТЕЛ? СНИМАЙ ЕЩЁ 20 ВАРИАЦИЙ!",
+   "text": "Нащупала больную тему аудитории? Не останавливайся! Переснимай зашедший ролик в разных форматах: добавь диалог с подругой, поменяй заголовки, используй разные ракурсы. Помни про композицию: не оставляй пустое место над головой, используй его под важные надписи или уроки. И не забывай про субтитры — они должны быть крупными и понятными. Если тема работает, выжимай из неё максимум охватов и подписчиков! 🔥",
+   "link": "https://t.me/c/4312070440/908/913"
+  },
+  {
+   "no": 5,
+   "date": "",
+   "niche": "Маруся, украшения",
+   "title": "КАК ИСПОЛЬЗОВАТЬ МИРОВЫЕ БРЕНДЫ ДЛЯ СВОЕГО РОСТА!",
+   "text": "Хочешь взлететь быстро? Заходи через гигантов! Провокационные заголовки про известные бренды типа Cartier или Bulgari моментально цепляют взгляд. Скажи то, чего никто не ожидает, и люди останутся досмотреть. Не бойся быть дерзкой и неординарной в кадре — двигайся, используй сравнения, проявляй характер. С Айрой можно крутить такие сценарии бесконечно, превращая чужую известность в свои охваты! 🔥",
+   "link": "https://t.me/c/4312070440/908/914"
+  },
+  {
+   "no": 6,
+   "date": "",
+   "niche": "Продвижение и пиар",
+   "title": "КАК ПРИКЛЕИТЬСЯ К ЧУЖОМУ ХАЙПУ И ВЫРАСТИ В 5 РАЗ",
+   "text": "Зачем изобретать велосипед, когда можно зайти туда, где уже весело и много людей? Пример с Нутеллой и миссией НАСА доказывает: достаточно одного инфоповода, чтобы о тебе заговорили все. Если ты психолог или косметолог — бери то, что сейчас обсуждают в мире, и накладывай на свою экспертность. Не грузи людей сложными цифрами и терминами, говори просто и по делу. Главное — показать, как это работает здесь и сейчас, в твоих реалиях! 🔥",
+   "link": "https://t.me/c/4312070440/908/916"
+  },
+  {
+   "no": 7,
+   "date": "",
+   "niche": "танцы",
+   "title": "КАК ЗАСТАВИТЬ ЛЮДЕЙ ДОСМОТРЕТЬ ТВОЙ РОЛИК",
+   "text": "Хочешь удержать внимание? Добавляй цифры! Шаг 1, шаг 2 — это создаёт структуру и заставляет досмотреть до конца. Не бойся экспериментировать с монтажом и одеждой: если ты сливаешься с фоном, охваты упадут. Тестируй яркие цвета, проверяй свет и загоняй разные версии в пробный режим. Мы никогда не знаем заранее, какая именно деталь «выстрелит» и принесёт миллионы просмотров. Главное — постоянно пробовать и выделяться! 🔥",
+   "link": "https://t.me/c/4312070440/908/934"
+  },
+  {
+   "no": 8,
+   "date": "",
+   "niche": "Кондитер",
+   "title": "КАК ПРОДАТЬ ЧТО УГОДНО ЧЕРЕЗ СГУЩЁНКУ!",
+   "text": "Сгущёнку любят все, и это идеальный повод зацепить внимание. Психолог может рассказать про тягу к сладкому, косметолог — про чистую кожу, а строитель — про кайф от результата. Просто берёшь понятный всем продукт, делаешь его «крючком» и даёшь свою пользу. Переснимай этот ролик с разными заголовками, и охваты попрут сами собой! 🔥",
+   "link": "https://t.me/c/4312070440/908/917"
+  },
+  {
+   "no": 9,
+   "date": "",
+   "niche": "Недвижимость",
+   "title": "НЕ ГРУЗИ МОЗГ ЗРИТЕЛЯ: КАК НЕ СЛИТЬ ПРОДАЖУ ИЗ-ЗА ПЛОХОГО МОНТАЖА! 🚀",
+   "text": "У тебя есть всего пара секунд, чтобы зацепить клиента. Если ты продаёшь недвижку — заходи с цифр и конкретных выгод! Не заставляй людей читать по одному слову, выводи предложения целиком, чтобы их было удобно воспринимать. Создай чёткий фокус: кто ты, что предлагаешь и какой результат получит человек. Инвестиции? Жизнь у моря? Конкретная цена? Если нет чёткой цели и фокуса, ты просто тратишь время — и своё, и зрителя. Будь понятной, и заявки потекут рекой! 🔥",
+   "link": "https://t.me/c/4312070440/908/918"
+  },
+  {
+   "no": 10,
+   "date": "",
+   "niche": "Туризм",
+   "title": "ЛИБО ТЫ ДЕЛАЕШЬ КРУТО, ЛИБО СМОТРИШЬ НА 2 ЛАЙКА!",
+   "text": "Хотите заявок и продаж? Тогда забудьте про скучные ролики без лица! Вашему блогу нужны ВЫ: ваш голос, ваши эмоции и чёткая картинка. Не заставляйте зрителя гадать, что написано на пёстром фоне — делайте читабельно, добавляйте триггеры вроде флагов и бейте точно в цель. Если вам не нужен результат — продолжайте выкладывать \"тихий\" контент. Но если хотите взлёт в стратосферу — внедряйте базу прямо сейчас! 🔥",
+   "link": "https://t.me/c/4312070440/908/919"
+  },
+  {
+   "no": 11,
+   "date": "",
+   "niche": "Плетение из прутьев",
+   "title": "КАК СДЕЛАТЬ ИЗ ОДНОГО ПРОЦЕССА МИЛЛИОННЫЙ ХАЙП!",
+   "text": "Хочешь признания и очереди из заявок? Сталкивай смыслы! Раздели экран: сверху — классический качок, снизу — ты за своим делом. Напиши: «Это ваш фитнес? А это мой!». Не бойся снимать с 50 разных ракурсов — просто двигай телефон каждые 10 секунд. В итоге у тебя получится целый конструктор «Лего» из уникальных кадров, из которых можно собрать бесконечное количество крутых роликов. Используй свой труд по максимуму и забирай свои охваты! 🔥",
+   "link": "https://t.me/c/4312070440/908/920"
+  },
+  {
+   "no": 12,
+   "date": "",
+   "niche": "Исторический блог",
+   "title": "КАК НЕ УСЫПИТЬ ЗРИТЕЛЯ: СЕКРЕТЫ ДИНАМИЧНОГО МОНТАЖА ДЛЯ СЛОЖНЫХ ТЕМ!",
+   "text": "Рассказываешь про крепость, которой 2500 лет? Не дай зрителю заскучать на одном ракурсе! Меняй кадры каждые 2-3 секунды, используй зум, показывай детали, о которых говоришь. Сказала про чеканку монет — покажи монету! Упомянула дату — выведи её крупно в центре экрана, чтобы не перекрывалась интерфейсом. Используй карты, архивы, макросъёмку. Твоя задача — зацепить внимание и не отпускать его до последней секунды. Динамика решает всё! 🔥",
+   "link": "https://t.me/c/4312070440/908/921"
+  },
+  {
+   "no": 13,
+   "date": "",
+   "niche": "Виолета фотограф",
+   "title": "«Я ПЛОХО ПОЛУЧАЮСЬ НА ФОТО»: КАК ПЕРЕСТАТЬ ВРАТЬ СЕБЕ И НАЧАТЬ ЗАРАБАТЫВАТЬ!",
+   "text": "Забудь фразу «я нефотогенична»! Проблема не в камере, а в том, что ты не передаёшь эмоции и боишься кадра. Фильтры не спасут, если ты себе не нравишься. Хочешь миллионные охваты и очередь из клиентов? Давай аудитории глубину! Покажи живую эмоцию, поделись реальными лайфхаками по позированию, будь честной. Когда контент несёт истинную ценность и помогает человеку полюбить себя, цифры на счётчике начинают расти сами собой. Работай над смыслами — и результат не заставит ждать! 🔥",
+   "link": "https://t.me/c/4312070440/908/922"
+  },
+  {
+   "no": 14,
+   "date": "",
+   "niche": "Декоратор",
+   "title": "НЕ УСПЕЛА СНЯТЬ «ДО»? НЕЙРОСЕТИ СДЕЛАЮТ ВСЁ ЗА ТЕБЯ! 🚀",
+   "text": "Забыла снять начало процесса? Не беда! Сделай скриншот готового результата и попроси нейросеть убрать все детали — вот тебе и идеальный кадр «ДО». Используй эффект контраста, чтобы показать свою работу во всей красе. И не забывай про заголовки: чёрный текст на белой подложке — это твой гарант, что смысл не потеряется. Тестируй десятки вариантов, играй с динамикой и удивляй аудиторию технологичным подходом. Будущее уже здесь, используй его для своих охватов! 🔥",
+   "link": "https://t.me/c/4312070440/908/923"
+  },
+  {
+   "no": 15,
+   "date": "",
+   "niche": "Обзор магазинов",
+   "title": "ТЕБЯ ОБМАНЫВАЮТ В МАГАЗИНЕ: КАК НЕ ПЛАТИТЬ ЗА ВОДУ ПО ЦЕНЕ МЯСА",
+   "text": "Хочешь, чтобы твои ролики пересылали всем друзьям? Бей в боль! Покажи, как нас обманывают в мясных отделах. Используй тактильные кадры: жми мясо в руках, показывай лишнюю влагу с первой секунды. Давай реальную пользу: расскажи про тест с ямкой от пальца. Провокационные заголовки и честные обзоры — это твой путь к огромным охватам и лояльной аудитории. Не бойся заявлять о себе как о блогере по здоровью и открывай двери для крутых сотрудничеств! 🔥",
+   "link": "https://t.me/c/4312070440/908/924"
+  },
+  {
+   "no": 16,
+   "date": "",
+   "niche": "Юрист",
+   "title": "БЫВШИЙ ПРОДАЁТ МАШИНУ? КАК ЗАЦЕПИТЬ ЗРИТЕЛЯ С НУЛЕВОЙ СЕКУНДЫ!",
+   "text": "Хочешь, чтобы твои советы разлетались на репосты? Начинай с боли! Заголовок про «бывшего» и раздел имущества — это магнит для внимания. Используй сценарные форматы: пусть в кадре будет эмоция, подруга, реальное сообщение в мессенджере. И не забывай про статус: делай ролики на фоне суда через хромакей, подтверждай слова цифрами — например, «500 успешных кейсов». Когда люди видят и драму, и твою твёрдую экспертность, они становятся твоими самыми лояльными клиентами! 🔥",
+   "link": "https://t.me/c/4312070440/908/925"
+  },
+  {
+   "no": 17,
+   "date": "",
+   "niche": "Лайф и рецепты",
+   "title": "КАК ВЛЮБИТЬ В СЕБЯ АУДИТОРИЮ НАВСЕГДА: ГЛУБИННЫЕ СМЫСЛЫ ПРОТИВ МУСОРА!",
+   "text": "В мире бесконечного мусорного контента выживают только те, кто несёт ценность. Делаешь домашний квас? Расскажи не просто рецепт, а про 8 незаменимых аминокислот и живые ферменты! Говори о том, зачем ты ведёшь блог, делись своими принципами в середине или конце видео. И помни про техническую часть: меняй ракурсы, переставляй кадры местами — делай контент оригинальным для соцсетей. Когда твои ценности совпадают с ценностями зрителей, они остаются с тобой навсегда! 🔥",
+   "link": "https://t.me/c/4312070440/908/926"
+  },
+  {
+   "no": 18,
+   "date": "",
+   "niche": "Инвестиции",
+   "title": "ПОЧЕМУ ТВОИ УМНЫЕ ВИДЕО НЕ ПРИНОСЯТ ДЕНЕГ?",
+   "text": "Хватит выдавать сухую теорию! Если говоришь про деньги — показывай деньги, говоришь про биткоин — вставляй биткоин. Визуальные образы цепляют в разы сильнее слов. И самое главное: не бойся говорить, кто ты и чем занимаешься. Даже на 100 просмотрах можно делать продажи, если у тебя есть чёткий призыв к действию. Создавай образ профи, давай ценность и не забывай переводить зрителя в клиенты. Твой экспертный блог — это не хобби, а бизнес! 🔥",
+   "link": "https://t.me/c/4312070440/908/935"
+  },
+  {
+   "no": 19,
+   "date": "",
+   "niche": "Рецепты",
+   "title": "КАК ПРОДАТЬ РЕЦЕПТ ЗА 1 СЕКУНДУ: СЕКРЕТЫ «ВКУСНОГО» КАДРА",
+   "text": "Хочешь, чтобы твои рецепты сохраняли тысячи людей? Начинай с самого сочного! Разломи горячий сочник прямо перед камерой на нулевой секунде — пусть зритель почувствует этот аромат через экран. И не прячься за тарелкой! Ставь камеру перед собой, показывай свои эмоции и драйв. Люди приходят на рецепт, а остаются с тобой из-за твоей энергетики. Тестируй разные ракурсы, будь в кадре и делай так, чтобы тебя хотелось не только слушать, но и смотреть! 🔥",
+   "link": "https://t.me/c/4312070440/908/936"
+  },
+  {
+   "no": 20,
+   "date": "",
+   "niche": "Дизайнер",
+   "title": "КАК ПРОДАТЬ ДОРОГОЙ ДИЗАЙН ЧЕРЕЗ ДЕТАЛИ: ФОКУС НА ГЛАВНОМ!",
+   "text": "Хочешь, чтобы твои проекты заказывали? Покажи их так, чтобы их хотелось потрогать! Если говоришь про подвесной унитаз — делай на нём акцент, а не снимай общий план санузла. Рассказываешь про лёгкую уборку — покажи её в действии! И самое важное: люди покупают у людей. Добавь в кадр своё лицо, свою харизму и голос. Через хромакей или вживую — неважно, главное, чтобы зритель видел эксперта, которому можно доверить свой уют. Твоя энергетика продаёт лучше любых рендеров! 🔥",
+   "link": "https://t.me/c/4312070440/908/937"
+  },
+  {
+   "no": 21,
+   "date": "",
+   "niche": "Питомник котят",
+   "title": "КАК ПРОДАТЬ КОТЁНКА ЧЕРЕЗ ЕГО ХАРАКТЕР: СЕКРЕТЫ МИЛЛИОННЫХ ПРОСМОТРОВ",
+   "text": "Хочешь, чтобы твои видео с котятами набирали миллионы? Начинай с динамики! Покажи их игры и возню с первой секунды. Но главное — дай глубину. Расскажи, как по тому, как котёнок ест или охотится за миской, понять его будущий темперамент. Этот будет спокойным «ручным» котиком, а этот — активным охотником. Когда ты даёшь людям инструкцию по выбору верного друга, твой ролик становится бесценным. Продавай не картинку, а будущее счастье в доме! 🔥",
+   "link": "https://t.me/c/4312070440/908/938"
+  },
+  {
+   "no": 22,
+   "date": "",
+   "niche": "Гульназ,Бразилия",
+   "title": "КАК ПЕРЕСТАТЬ СНИМАТЬ «В ПУСТОТУ» И НАЧАТЬ ПРОДАВАТЬ?",
+   "text": "Хватит прятаться за фотостоками и скучными стенами! Твой контент должен «пахнуть» экспертностью и качеством. Если ты гид по Бразилии — будь в Бразилии, а не у белой стены. Если продаёшь дизайн — показывай детали так близко, чтобы их хотелось потрогать.\n\nГлавные секреты вирального ролика:\n1. Визуальный крючок в первую секунду (разлом сочника, динамика, макроплан).\n2. Живой фон вместо картинок из интернета.\n3. Твоё лицо и харизма в кадре — люди покупают у людей.\n4. Понятный призыв к действию. Даже 100 просмотров принесут деньги, если зритель знает, кто ты и чем поможешь.\n\nПродавай не продукт, а смыслы и результат. Твоя энергетика и честный, живой кадр — вот что делает тебя лидером рынка! 🔥",
+   "link": "https://t.me/c/4312070440/908/939"
+  },
+  {
+   "no": 23,
+   "date": "",
+   "niche": "Андрей,ремонт",
+   "title": "ПОЧЕМУ ТЫ ТЕРЯЕШЬ КЛИЕНТОВ НА РОВНОМ МЕСТЕ?",
+   "text": "Даже идеальный туториал не продаст, если в нём нет твоего лица! Показать, как правильно втапливать ленту в углы — это только 99% успеха. Твой личный бренд не качается, пока ты прячешься за логотипом.\n\nГлавные ошибки, на которых ты теряешь деньги:\n1. Отсутствие лица. Люди доверяют человеку, а не картинке. Замени лого на себя!\n2. Нет призыва к действию (CTA). Скажи в конце: «Делаю ремонт 20 лет без косяков — пиши мне».\n3. Сухая инструкция. Без твоей харизмы и голоса это просто бесплатный урок, а не продажа.\n\nСтань экспертом, к которому выстраивается очередь, а не просто «говорящей инструкцией»! 🔥",
+   "link": "https://t.me/c/4312070440/908/940"
+  },
+  {
+   "no": 24,
+   "date": "",
+   "niche": "Шитье",
+   "title": "МИЛЛИОНЫ ПРОСМОТРОВ — 0 ПРОДАЖ: КАК ЭТО ИСПРАВИТЬ? 🚀",
+   "text": "Ролик про пуговицу залетел, а денег нет? Значит, ты развлекаешь, а не продаёшь. Чтобы превратить лайки в клиентов, настрой базу:\n\n1. Шапка профиля: Убери воду. Напиши чётко: кто ты и какой осязаемый результат дашь (например: «Научу шить вещи с идеальной посадкой»).\n2. Динамичный монтаж: Не душни. Показала один узелок медленно — остальные два ускоряй. Зритель не должен скучать.\n3. Личный бренд: Руки в кадре — это ок, но покупают у лица. Покажи себя и свою энергию.\n4. Понятный продукт: Люди должны понимать, что именно у тебя можно купить прямо сейчас.\n\nХватит вести блог «для души», начни строить на этом бизнес! 🔥",
+   "link": "https://t.me/c/4312070440/908/941"
+  }
+ ],
+ "gifts": [
+  {
+   "no": 1,
+   "title": "Почему всем нужно вести блог",
+   "kind": "Видео",
+   "dur": "6:36",
+   "url": "https://go.airat-reels.com/igreels-pochemu",
+   "word": "почему"
+  },
+  {
+   "no": 2,
+   "title": "Монтаж",
+   "kind": "Видео",
+   "dur": "11:02",
+   "url": "https://go.airat-reels.com/igreels-montazh",
+   "word": "монтаж"
+  },
+  {
+   "no": 3,
+   "title": "Коллаж",
+   "kind": "Видео",
+   "dur": "5:57",
+   "url": "https://go.airat-reels.com/igreels-kollazh",
+   "word": "коллаж"
+  },
+  {
+   "no": 4,
+   "title": "Оборудование",
+   "kind": "Видео",
+   "dur": "12:15",
+   "url": "https://go.airat-reels.com/igreels-oborudovanie",
+   "word": "оборудование"
+  },
+  {
+   "no": 5,
+   "title": "Эстетичные видео",
+   "kind": "Видео",
+   "dur": "6:49",
+   "url": "https://go.airat-reels.com/igreels-estetika",
+   "word": "красота"
+  },
+  {
+   "no": 6,
+   "title": "Настройки телефона",
+   "kind": "Видео",
+   "dur": "4:44",
+   "url": "https://go.airat-reels.com/igreels-nastroyki",
+   "word": "настройка"
+  },
+  {
+   "no": 7,
+   "title": "3 видео за 10 минут",
+   "kind": "Видео",
+   "dur": "11:11",
+   "url": "https://go.airat-reels.com/igreels-10video",
+   "word": "10.0"
+  },
+  {
+   "no": 8,
+   "title": "Машина",
+   "kind": "Видео",
+   "dur": "4:58",
+   "url": "https://go.airat-reels.com/igreels-mashina",
+   "word": "машина"
+  },
+  {
+   "no": 9,
+   "title": "Еда",
+   "kind": "Видео",
+   "dur": "4:37",
+   "url": "https://go.airat-reels.com/igreels-eda",
+   "word": "еда"
+  },
+  {
+   "no": 10,
+   "title": "Держать телефон",
+   "kind": "Видео",
+   "dur": "4:06",
+   "url": "https://go.airat-reels.com/igreels-telefon",
+   "word": "телефон"
+  },
+  {
+   "no": 11,
+   "title": "Природа",
+   "kind": "Видео",
+   "dur": "5:17",
+   "url": "https://go.airat-reels.com/igreels-priroda",
+   "word": "природа"
+  },
+  {
+   "no": 12,
+   "title": "ASMR+3 части «Мини-штатива»",
+   "kind": "Видео",
+   "dur": "4:07+ 3 части урока",
+   "url": "https://go.airat-reels.com/igreels-asmr",
+   "word": "asmr"
+  },
+  {
+   "no": 13,
+   "title": "Курс, часть 1",
+   "kind": "Видео",
+   "dur": "10:33",
+   "url": "https://go.airat-reels.com/igreels-kurs1",
+   "word": "1"
+  },
+  {
+   "no": 14,
+   "title": "Курс, часть 2",
+   "kind": "Видео",
+   "dur": "7:23",
+   "url": "https://go.airat-reels.com/igreels-kurs2",
+   "word": "2"
+  },
+  {
+   "no": 15,
+   "title": "Курс, часть 4",
+   "kind": "Видео",
+   "dur": "7:43",
+   "url": "https://go.airat-reels.com/igreels-kurs4",
+   "word": "4"
+  },
+  {
+   "no": 16,
+   "title": "Курс, часть 5",
+   "kind": "Видео",
+   "dur": "9:24",
+   "url": "https://go.airat-reels.com/igreels-kurs5",
+   "word": "5"
+  },
+  {
+   "no": 17,
+   "title": "Курс, часть 6",
+   "kind": "Видео",
+   "dur": "6:12",
+   "url": "https://go.airat-reels.com/igreels-kurs6",
+   "word": "6"
+  },
+  {
+   "no": 18,
+   "title": "Гайд какие слова и темы могут привести к ограничениям вашего блога",
+   "kind": "Гайд",
+   "dur": "",
+   "url": "https://t.me/Airat_help_bot?start=guide",
+   "word": "запрещенка"
+  },
+  {
+   "no": 19,
+   "title": "Как снимать себя красиво",
+   "kind": "Подкаст",
+   "dur": "4:44",
+   "url": "https://go.airat-reels.com/igstories-snimatsebya",
+   "word": "888.0"
+  },
+  {
+   "no": 20,
+   "title": "Урок с апельсинами",
+   "kind": "Видео",
+   "dur": "10:39",
+   "url": "https://monstersreels.online/urok18",
+   "word": ""
+  },
+  {
+   "no": 21,
+   "title": "Урок по съемке в ночное время",
+   "kind": "Видео",
+   "dur": "1:42",
+   "url": "https://monstersreels.online/urok17",
+   "word": ""
+  },
+  {
+   "no": 22,
+   "title": "Как на телефон снимать красиво",
+   "kind": "Видео",
+   "dur": "2:59",
+   "url": "https://monstersreels.online/urok12",
+   "word": ""
+  },
+  {
+   "no": 23,
+   "title": "Как начать вести блог",
+   "kind": "Видео",
+   "dur": "3:41",
+   "url": "https://monstersreels.online/urok8",
+   "word": ""
+  },
+  {
+   "no": 24,
+   "title": "Запись эфира",
+   "kind": "Видео",
+   "dur": "03:11:22",
+   "url": "https://monstersreels.online/zapisefira1",
+   "word": ""
+  },
+  {
+   "no": 25,
+   "title": "Настройки аккаунта",
+   "kind": "Видео",
+   "dur": "2:22",
+   "url": "https://monstersreels.online/urok7",
+   "word": ""
+  },
+  {
+   "no": 26,
+   "title": "Как монтировать",
+   "kind": "Видео",
+   "dur": "12:33",
+   "url": "https://monstersreels.online/urok6",
+   "word": ""
+  },
+  {
+   "no": 27,
+   "title": "Настройки камеры",
+   "kind": "Видео",
+   "dur": "20:21",
+   "url": "https://monstersreels.online/urok4",
+   "word": ""
+  },
+  {
+   "no": 28,
+   "title": "Как Начать вести блог",
+   "kind": "Видео",
+   "dur": "2:28",
+   "url": "https://monstersreels.online/urok3",
+   "word": ""
+  },
+  {
+   "no": 29,
+   "title": "Урок по съемке",
+   "kind": "Видео",
+   "dur": "16:54",
+   "url": "https://monstersreels.online/urok2",
+   "word": ""
+  },
+  {
+   "no": 30,
+   "title": "Как собрать 3 видео в одном кадре в CapCut",
+   "kind": "Видео",
+   "dur": "8:45",
+   "url": "https://t.me/yellow_airat/1081",
+   "word": ""
+  },
+  {
+   "no": 31,
+   "title": "Базовые настройки камеры",
+   "kind": "Видео",
+   "dur": "4:13",
+   "url": "https://t.me/yellow_airat/1052",
+   "word": ""
+  },
+  {
+   "no": 32,
+   "title": "Нейросеть для монтажа (CAPTIONS)",
+   "kind": "Подкаст",
+   "dur": "5:39",
+   "url": "https://t.me/yellow_airat/1038",
+   "word": "нейросеть"
+  },
+  {
+   "no": 33,
+   "title": "Как набрать 10 000 подписчиков",
+   "kind": "Подкаст",
+   "dur": "10:36",
+   "url": "https://t.me/yellow_airat/1175",
+   "word": "333.0"
+  },
+  {
+   "no": 34,
+   "title": "Первая 1000 подписчиков",
+   "kind": "Подкаст",
+   "dur": "15:50",
+   "url": "https://t.me/yellow_airat/1082",
+   "word": "1000"
+  },
+  {
+   "no": 35,
+   "title": "Личный бренд нужен всем и каждому",
+   "kind": "Подкаст",
+   "dur": "8:08",
+   "url": "https://t.me/yellow_airat/1074",
+   "word": "бренд"
+  },
+  {
+   "no": 36,
+   "title": "Как набрать 5000 подписчиков",
+   "kind": "Подкаст",
+   "dur": "6:37",
+   "url": "https://t.me/yellow_airat/1069",
+   "word": "5000.0"
+  },
+  {
+   "no": 37,
+   "title": "Настройка для съёмки на улице",
+   "kind": "Подкаст",
+   "dur": "10:27",
+   "url": "https://t.me/yellow_airat/1067",
+   "word": "улица"
+  },
+  {
+   "no": 38,
+   "title": "Почему блог не растёт?",
+   "kind": "Подкаст",
+   "dur": "12.0",
+   "url": "https://t.me/yellow_airat/1062",
+   "word": "33.0"
+  },
+  {
+   "no": 39,
+   "title": "Как снимать киношно",
+   "kind": "Подкаст",
+   "dur": "2:28",
+   "url": "https://t.me/yellow_airat/1054",
+   "word": "222"
+  },
+  {
+   "no": 40,
+   "title": "На что я снимаю: камера или телефон",
+   "kind": "Подкаст",
+   "dur": "5.0",
+   "url": "https://t.me/yellow_airat/1122",
+   "word": "камера"
+  },
+  {
+   "no": 41,
+   "title": "Отдел заботы",
+   "kind": "Другое",
+   "dur": "",
+   "url": "https://t.me/shakurov_airat",
+   "word": "забота"
+  },
+  {
+   "no": 42,
+   "title": "Марафон, регистрация",
+   "kind": "Другое",
+   "dur": "",
+   "url": "https://go.airat-reels.ru/igstories",
+   "word": "марафон и 24 варианта с опечатками и латиницей"
+  },
+  {
+   "no": 43,
+   "title": "Обучение за 990₽ (пост-закреп)",
+   "kind": "Другое",
+   "dur": "",
+   "url": "https://go.airat-reels.ru/yellowairat",
+   "word": "хочу"
+  },
+  {
+   "no": 44,
+   "title": "Подборка треков",
+   "kind": "Другое",
+   "dur": "",
+   "url": "https://t.me/yellow_airat/1178",
+   "word": "музыка"
+  },
+  {
+   "no": 45,
+   "title": "Откуда брать креативные идеи для своих видео?",
+   "kind": "Видео",
+   "dur": "8:43",
+   "url": "https://youtu.be/gNiQGkBfl8c",
+   "word": ""
+  },
+  {
+   "no": 51,
+   "title": "Секретная таблица аналитики",
+   "kind": "Другое",
+   "dur": "",
+   "url": "https://docs.google.com/spreadsheets/d/1rAhuPJXZpwTBa5HejoidxqyHud6Q96AD3KDxKZU0Qc4/edit?usp=sharing",
+   "word": ""
+  },
+  {
+   "no": 52,
+   "title": "Распаковщик экспертности",
+   "kind": "Другое",
+   "dur": "",
+   "url": "https://chatgpt.com/g/g-6a2b343538cc81918509d9974fc47138-zheltyi-raspakovshchik-ekspertnosti",
+   "word": ""
+  },
+  {
+   "no": 55,
+   "title": "Подборка трендовой музыки для монтажа",
+   "kind": "Другое",
+   "dur": "",
+   "url": "https://music.yandex.ru/playlists/77b1374f-a63c-ac5b-b67a-0ea5654087aa?utm_medium=copy_link&ref_id=272a659e-69b1-49d9-bcf9-5ae95b53032b",
+   "word": ""
+  }
+ ],
+ "videos": [
+  {
+   "no": 172,
+   "src": "video/otzyv_172.mp4",
+   "poster": "video/otzyv_172.jpg",
+   "title": "Первый гайд принёс 100 000 ₽ за 20 дней",
+   "name": "Константин",
+   "niche": "стиль",
+   "h": "konstantinstyyle",
+   "kind": "money",
+   "badge": "100К ₽"
+  },
+  {
+   "no": 65,
+   "src": "video/otzyv_65.mp4",
+   "poster": "video/otzyv_65.jpg",
+   "title": "7 000 подписчиков — и продажа на 18 000 ₽",
+   "name": "Евгений",
+   "niche": "автоблогер",
+   "h": "avtorudakov",
+   "kind": "money",
+   "badge": "18К ₽"
+  },
+  {
+   "no": 72,
+   "src": "video/otzyv_72.mp4",
+   "poster": "video/otzyv_72.jpg",
+   "title": "250 000 просмотров — и 40 000 ₽ с продаж",
+   "name": "Татьяна",
+   "niche": "тренировки",
+   "h": "fitan_ya",
+   "kind": "money",
+   "badge": "40К ₽"
+  },
+  {
+   "no": 469,
+   "src": "video/otzyv_469.mp4",
+   "poster": "video/otzyv_469.jpg",
+   "title": "Первые 100 000 рублей в ВК: почему ты ещё не снимаешь Shorts?",
+   "name": "Наталья",
+   "niche": "блог в ВК",
+   "h": "natalia_stavropoltseva",
+   "kind": "money",
+   "badge": "100К ₽"
+  },
+  {
+   "no": 6,
+   "src": "video/otzyv_6.mp4",
+   "poster": "video/otzyv_6.jpg",
+   "title": "Сняла пробный Reels — получила 28 клиентов",
+   "name": "Дина",
+   "niche": "турагент",
+   "h": "dina__tur",
+   "kind": "money",
+   "badge": ""
+  },
+  {
+   "no": 357,
+   "src": "video/otzyv_357.mp4",
+   "poster": "video/otzyv_357.jpg",
+   "title": "Один ролик — и очередь из 150 клиентов!",
+   "name": "Елена",
+   "niche": "экскурсии в Испании",
+   "h": "elena.placeguide",
+   "kind": "money",
+   "badge": ""
+  },
+  {
+   "no": 62,
+   "src": "video/otzyv_62.mp4",
+   "poster": "video/otzyv_62.jpg",
+   "title": "14 рилсов — и первые 10 000 ₽ с блога",
+   "name": "Светлана",
+   "niche": "маникюр",
+   "h": "svetlana.nails.pro",
+   "kind": "money",
+   "badge": "10К ₽"
+  },
+  {
+   "no": 40,
+   "src": "video/otzyv_40.mp4",
+   "poster": "video/otzyv_40.jpg",
+   "title": "63 подписчика — а договор на 450 000 ₽",
+   "name": "Лариса",
+   "niche": "бухгалтерия",
+   "h": "la_kobeleva",
+   "kind": "money",
+   "badge": "450К ₽"
+  },
+  {
+   "no": 90,
+   "src": "video/otzyv_90.mp4",
+   "poster": "video/otzyv_90.jpg",
+   "title": "Блог дал такой поток клиентов, что пора масштабироваться",
+   "name": "Роман Ким",
+   "niche": "адвокат",
+   "h": "advokat_kim",
+   "kind": "money",
+   "badge": ""
+  },
+  {
+   "no": 474,
+   "src": "video/otzyv_474.mp4",
+   "poster": "video/otzyv_474.jpg",
+   "title": "Первая продажа из Instagram: мощный прорыв за неделю",
+   "name": "Илья",
+   "niche": "психолог",
+   "h": "ilia_mashkov_psy_",
+   "kind": "money",
+   "badge": ""
+  },
+  {
+   "no": 265,
+   "src": "video/otzyv_265.mp4",
+   "poster": "video/otzyv_265.jpg",
+   "title": "Всего неделя на обучении — и 30 000 ₽ за один день",
+   "name": "Лариса",
+   "niche": "бренд одежды, Воронеж",
+   "h": "lari_brand_vrn",
+   "kind": "money",
+   "badge": "30К ₽"
+  },
+  {
+   "no": 427,
+   "src": "video/otzyv_427.mp4",
+   "poster": "video/otzyv_427.jpg",
+   "title": "Стабильность: 1,5 млн оборота и 2 млн просмотров",
+   "name": "Регина",
+   "niche": "окна",
+   "h": "ard_okno",
+   "kind": "money",
+   "badge": "2 млн"
+  },
+  {
+   "no": 253,
+   "src": "video/otzyv_253.mp4",
+   "poster": "video/otzyv_253.jpg",
+   "title": "Оплатила путешествие для двоих полностью с блога",
+   "name": "Кристина",
+   "niche": "немецкий",
+   "h": "kristine.modefee",
+   "kind": "money",
+   "badge": ""
+  },
+  {
+   "no": 37,
+   "src": "video/otzyv_37.mp4",
+   "poster": "video/otzyv_37.jpg",
+   "title": "Мне 17 — и я уже заработал на ноутбук",
+   "name": "Матвей",
+   "niche": "кондитер",
+   "h": "matvei_cake",
+   "kind": "money",
+   "badge": ""
+  },
+  {
+   "no": 459,
+   "src": "video/otzyv_459.mp4",
+   "poster": "video/otzyv_459.jpg",
+   "title": "Первый клиент из Австралии: моя победа и выход на международный уровень",
+   "name": "Маруся",
+   "niche": "украшения",
+   "h": "marysa_minchenkova",
+   "kind": "money",
+   "badge": ""
+  },
+  {
+   "no": 268,
+   "src": "video/otzyv_268.mp4",
+   "poster": "video/otzyv_268.jpg",
+   "title": "12 000 подписчиков — и наконец-то запустила свой продукт",
+   "name": "Светлана",
+   "niche": "мыловар",
+   "h": "svetlanausovich_soap",
+   "kind": "money",
+   "badge": "+12К"
+  },
+  {
+   "no": 53,
+   "src": "video/otzyv_53.mp4",
+   "poster": "video/otzyv_53.jpg",
+   "title": "30-й рилс залетел — и первые 50 продаж",
+   "name": "Наталья",
+   "niche": "вязанные игрушки",
+   "h": "natakorzcrochet",
+   "kind": "money",
+   "badge": ""
+  },
+  {
+   "no": 417,
+   "src": "video/otzyv_417.mp4",
+   "poster": "video/otzyv_417.jpg",
+   "title": "С 0 до 647 000 подписчиков за год",
+   "name": "Аксана",
+   "niche": "косметолог",
+   "h": "aksana.cosmetolog",
+   "kind": "growth",
+   "badge": "+647К"
+  },
+  {
+   "no": 328,
+   "src": "video/otzyv_328.mp4",
+   "poster": "video/otzyv_328.jpg",
+   "title": "С 276 до 320 000 подписчиков — за год в Жёлтом клубе",
+   "name": "Наталья",
+   "niche": "массаж",
+   "h": "fomina_massag_omsk",
+   "kind": "growth",
+   "badge": "+320К"
+  },
+  {
+   "no": 110,
+   "src": "video/otzyv_110.mp4",
+   "poster": "video/otzyv_110.jpg",
+   "title": "+20 000 подписчиков за сутки — ролик на миллион",
+   "name": "Ольга",
+   "niche": "косметолог",
+   "h": "zamova_olga_kzn",
+   "kind": "growth",
+   "badge": "+20К"
+  },
+  {
+   "no": 11,
+   "src": "video/otzyv_11.mp4",
+   "poster": "video/otzyv_11.jpg",
+   "title": "Год назад — полный ноль. Сейчас — 200+ записей на свой марафон",
+   "name": "Мари",
+   "niche": "фотограф, капитан",
+   "h": "primak_live_book",
+   "kind": "growth",
+   "badge": ""
+  },
+  {
+   "no": 432,
+   "src": "video/otzyv_432.mp4",
+   "poster": "video/otzyv_432.jpg",
+   "title": "От стеснения до 180 000 подписчиков и съёмок на ТВ!",
+   "name": "Василий",
+   "niche": "мужское воспитание",
+   "h": "pi_vaso",
+   "kind": "growth",
+   "badge": "+180К"
+  },
+  {
+   "no": 372,
+   "src": "video/otzyv_372.mp4",
+   "poster": "video/otzyv_372.jpg",
+   "title": "В 63 года — 7 миллионов просмотров и 60 000 подписчиков",
+   "name": "«Мадам в доме»",
+   "niche": "дом и стройка",
+   "h": "madam_v_dome",
+   "kind": "growth",
+   "badge": "7 млн"
+  },
+  {
+   "no": 186,
+   "src": "video/otzyv_186.mp4",
+   "poster": "video/otzyv_186.jpg",
+   "title": "С 374 до 50 000 подписчиков",
+   "name": "Марина",
+   "niche": "декор для дома",
+   "h": "marina_decorio",
+   "kind": "growth",
+   "badge": "+50К"
+  },
+  {
+   "no": 466,
+   "src": "video/otzyv_466.mp4",
+   "poster": "video/otzyv_466.jpg",
+   "title": "Как один ролик принёс 14 000 подписчиков и 2 миллиона просмотров",
+   "name": "Анна",
+   "niche": "фотограф",
+   "h": "akarelina_photo",
+   "kind": "growth",
+   "badge": "2 млн"
+  },
+  {
+   "no": 333,
+   "src": "video/otzyv_333.mp4",
+   "poster": "video/otzyv_333.jpg",
+   "title": "За 3 месяца — 68 000 в ВК и первые серьёзные деньги",
+   "name": "Артём",
+   "niche": "строительство",
+   "h": "pricep_rb",
+   "kind": "growth",
+   "badge": ""
+  },
+  {
+   "no": 429,
+   "src": "video/otzyv_429.mp4",
+   "poster": "video/otzyv_429.jpg",
+   "title": "Запуск «Девичника»: 100 заявок и море благодарности!",
+   "name": "Гузель",
+   "niche": "женский блог",
+   "h": "guzel_koroleva_",
+   "kind": "growth",
+   "badge": ""
+  },
+  {
+   "no": 291,
+   "src": "video/otzyv_291.mp4",
+   "poster": "video/otzyv_291.jpg",
+   "title": "Пришла с нулём идей — а теперь у меня 13 тысяч подписчиков",
+   "name": "Кристина",
+   "niche": "здоровье",
+   "h": "kris_bykristi_",
+   "kind": "growth",
+   "badge": ""
+  },
+  {
+   "no": 351,
+   "src": "video/otzyv_351.mp4",
+   "poster": "video/otzyv_351.jpg",
+   "title": "Просто сняла на фронталку — и ролик улетел на 100 000!",
+   "name": "Наталья",
+   "niche": "бьюти",
+   "h": "nasua.korekozmetik",
+   "kind": "growth",
+   "badge": ""
+  },
+  {
+   "no": 456,
+   "src": "video/otzyv_456.mp4",
+   "poster": "video/otzyv_456.jpg",
+   "title": "3000 подписчиков за 2 дня: цель в 100 000 стала реальностью",
+   "name": "Татьяна",
+   "niche": "красота и здоровье 70+",
+   "h": "tnikulina_life",
+   "kind": "growth",
+   "badge": "+3К"
   }
  ]
 }

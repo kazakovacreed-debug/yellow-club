@@ -52,7 +52,7 @@ def load(bid):
 
 # ---------- фильтр данных для внешней версии ----------
 ACC_KEEP = ["handle", "niche", "name", "followers", "igName", "bio", "photo", "sph", "sub", "followersEst", "gone"]
-CASE_KEEP = ["id", "sourceGroup", "instagram", "categories", "badge", "niche", "name"]
+CASE_KEEP = ["id", "sourceGroup", "instagram", "categories", "badge", "niche", "name", "platforms", "video"]
 MIL_KEEP = CASE_KEEP + ["text", "reels", "quote", "sphere"]
 
 
@@ -66,6 +66,8 @@ def public_data(d, rev, wall):
     d["stats"] = st
     cases = []
     for c in d["cases"]:
+        if c.get("draft"):         # кейсы «на доработке» — только во внутренней
+            continue
         mil = c.get("sourceGroup") == "Рилсы-миллионники"
         keep = MIL_KEEP if mil else CASE_KEEP
         x = {k: c[k] for k in keep if k in c}
@@ -78,6 +80,7 @@ def public_data(d, rev, wall):
             continue
         cases.append(x)
     d["cases"] = cases
+    d["razbory"] = [{k: v for k, v in r.items() if k != "link"} for r in d.get("razbory", [])]
     d["accounts"] = [{k: a[k] for k in ACC_KEEP if k in a} for a in d["accounts"] if a.get("photo")]
     teams = len({v.get("tm") for v in wall if v.get("ph") and v.get("tm")})
     d["wallTeams"] = teams
