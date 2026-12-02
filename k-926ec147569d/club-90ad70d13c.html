@@ -897,13 +897,7 @@ html.pick-open{overflow:hidden}
 </div></section>
 
 
-<section id="razbory-s" class="sec-next"><div class="wrap">
-  <div class="eyebrow rv">Разборы Айрата</div>
-  <h2 class="rv">как мы <em>разбираем ролики</em></h2>
-  <p class="lead rv" id="rz-lead"></p>
-  <div class="rz-grid" id="rz-grid"></div>
-  <div class="more"><button class="btn" id="rz-more">Показать все разборы</button></div>
-</div></section>
+
 
 <section id="how-s"><div class="wrap">
   <div class="offer-head">
@@ -923,7 +917,7 @@ html.pick-open{overflow:hidden}
 
 
 <nav class="m-nav" id="m-nav" aria-label="Разделы">
-  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><a href="#video-s">Видео</a><a href="#how-s">Отзывы</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a><a href="#razbory-s">Разборы</a>
+  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><a href="#video-s">Видео</a><a href="#how-s">Отзывы</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a>
 </nav>
 
 <div class="rv-view" id="rv-view" hidden><div class="rv-top"><img id="rv-ava" alt=""><b id="rv-name"></b><button type="button" id="rv-x" aria-label="Закрыть">×</button></div><div class="rv-dots" id="rv-dots"></div><div class="rv-strip" id="rv-strip"></div><button type="button" class="rv-nav p" id="rv-p" aria-label="Назад">‹</button><button type="button" class="rv-nav n" id="rv-n" aria-label="Дальше">›</button><a class="btn rv-go" id="rv-go" target="_blank" rel="noopener">Смотреть в Instagram</a></div>
@@ -1423,22 +1417,7 @@ $('#vid-dlg').addEventListener('click', (e) => { if (e.target.id === 'vid-dlg') 
     draw();
   }
 }
-{
-  const R = D.razbory || [];
-  if (!R.length) $('#razbory-s').hidden = true;
-  else {
-    let all = false;
-    $('#rz-lead').textContent = `Каждое воскресенье Айрат разбирает ролики участников в прямом эфире: что убрать, что показать первым, как сделать, чтобы досмотрели. Вот ${R.length} разборов по разным нишам.`;
-    const draw = () => {
-      $('#rz-grid').innerHTML = R.slice(0, all ? R.length : 6).map((r, i) => `<article class="rz"><div class="rz-n">${esc(r.niche)}</div><h3>${esc(r.title.toLowerCase())}</h3><p class="cut" id="rz-t${i}">${esc(r.text)}</p>
-        <div class="rz-f"><button type="button" data-rz="${i}">Читать целиком</button>${LINKS && r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">Видео разбора</a>` : ''}</div></article>`).join('');
-      $('#rz-more').hidden = all || R.length <= 6;
-    };
-    $('#rz-grid').addEventListener('click', (e) => { const b = e.target.closest('[data-rz]'); if (!b) return; const p = $('#rz-t' + b.dataset.rz); const open = p.classList.toggle('cut'); b.textContent = open ? 'Читать целиком' : 'Свернуть'; });
-    $('#rz-more').addEventListener('click', () => { all = true; draw(); });
-    draw();
-  }
-}
+
 /* ---------- Рилсы-миллионники ---------- */
 const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
 {
