@@ -1419,7 +1419,7 @@ $('#vid-dlg').addEventListener('click', (e) => { if (e.target.id === 'vid-dlg') 
   const sec = $('#video-s');
   if (!VIDS.length) sec.hidden = true;
   else {
-    const st = { f: 'all', shown: 8 };
+    const st = { f: 'all', shown: 10 };
     const F = [['all', 'Все'], ['money', 'Про деньги'], ['growth', 'Про рост']];
     $('#vid-lead').textContent = `${VIDS.length} коротких видео: участники сами рассказывают, что изменилось — заказы, клиенты, подписчики. Нажми — видео откроется здесь же.`;
     $('#vid-chips').innerHTML = F.map(([k, l]) => `<button class="v-chip" data-vf="${k}" aria-pressed="${k === 'all'}">${l} · ${k === 'all' ? VIDS.length : VIDS.filter((v) => v.kind === k).length}</button>`).join('');
@@ -1430,8 +1430,8 @@ $('#vid-dlg').addEventListener('click', (e) => { if (e.target.id === 'vid-dlg') 
         <span class="vc-b"><span class="vc-t">${esc(v.title)}</span><span class="vc-n">${esc([v.name, v.niche].filter(Boolean).join(' · '))}</span></span></button>`).join('');
       $('#vid-more').hidden = L.length <= st.shown;
     };
-    $('#vid-chips').addEventListener('click', (e) => { const b = e.target.closest('[data-vf]'); if (!b) return; st.f = b.dataset.vf; st.shown = 8; $('#vid-chips').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); draw(); });
-    $('#vid-more').addEventListener('click', () => { st.shown += 8; draw(); });
+    $('#vid-chips').addEventListener('click', (e) => { const b = e.target.closest('[data-vf]'); if (!b) return; st.f = b.dataset.vf; st.shown = 10; $('#vid-chips').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); draw(); });
+    $('#vid-more').addEventListener('click', () => { st.shown += 10; draw(); });
     draw();
   }
 }
@@ -1459,8 +1459,8 @@ $('#vid-dlg').addEventListener('click', (e) => { if (e.target.id === 'vid-dlg') 
     $('#gift-lead').textContent = `${G.length} коротких видеоуроков от Айрата — забирай бесплатно: монтаж, идеи, сторис, продажи из блога.`;
     const ic = (t) => /монтаж|edit/i.test(t) ? '✂️' : /сторис/i.test(t) ? '📲' : /прода|деньг|клиент/i.test(t) ? '💰' : /идеи|сценар|контент/i.test(t) ? '💡' : '🎁';
     const draw = () => {
-      $('#gift-grid').innerHTML = G.slice(0, all ? G.length : 9).map((g) => `<a class="gift" href="${esc(g.url)}" target="_blank" rel="noopener"><span class="g-i">${ic(g.title)}</span><span><b>${esc(g.title)}</b><small>${esc([g.kind, g.dur].filter(Boolean).join(' · '))} · забрать бесплатно</small></span></a>`).join('');
-      $('#gift-more').hidden = all || G.length <= 9;
+      $('#gift-grid').innerHTML = G.slice(0, all ? G.length : 8).map((g) => `<a class="gift" href="${esc(g.url)}" target="_blank" rel="noopener"><span class="g-i">${ic(g.title)}</span><span><b>${esc(g.title)}</b><small>${esc([g.kind, g.dur].filter(Boolean).join(' · '))} · забрать бесплатно</small></span></a>`).join('');
+      $('#gift-more').hidden = all || G.length <= 8;
     };
     $('#gift-more').addEventListener('click', () => { all = true; draw(); });
     draw();
