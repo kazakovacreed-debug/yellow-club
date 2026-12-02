@@ -751,14 +751,6 @@ html.pick-open{overflow:hidden}
 .vid-dlg .vd-x{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:22px;cursor:pointer}
 .plats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .plats span{font:700 12px var(--text);padding:5px 10px;border-radius:99px;background:var(--y3);color:var(--ink)}
-.rz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:24px;align-items:start}
-.rz{background:var(--card);border-radius:24px;padding:20px;box-shadow:var(--sh)}
-.rz .rz-n{font:700 11px/1 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--purple)}
-.rz h3{font:900 17px/1.2 var(--display);text-transform:lowercase;margin:10px 0}
-.rz p{margin:0;color:var(--ink2);font-size:15px}
-.rz p.cut{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.rz .rz-f{display:flex;gap:14px;align-items:center;margin-top:12px;font-size:13px}
-.rz .rz-f button{border:0;background:none;padding:0;color:var(--red);font:700 13px var(--text);cursor:pointer}
 </style>
 </head>
 <body>
@@ -876,29 +868,10 @@ html.pick-open{overflow:hidden}
 </div></section>
 
 
-<section id="razbory-s" class="sec-next"><div class="wrap">
-  <div class="eyebrow rv">Разборы Айрата</div>
-  <h2 class="rv">как мы <em>разбираем ролики</em></h2>
-  <p class="lead rv" id="rz-lead"></p>
-  <div class="rz-grid" id="rz-grid"></div>
-  <div class="more"><button class="btn" id="rz-more">Показать все разборы</button></div>
-</div></section>
-
-
 <section id="how-s"><div class="wrap">
+
+
   <div class="offer-head">
-    <div class="eyebrow rv">Как проходит неделя</div>
-    <h2 class="rv">7 дней, <em>которые запускают блог</em></h2>
-  </div>
-  <div class="steps rv">
-    <div><b>Воскресенье — старт</b><p>Стартовый эфир, знакомство с командой и цель на неделю.</p></div>
-    <div><b>Каждый день — уроки</b><p>Короткие уроки и задание: идея, съёмка, монтаж, публикация.</p></div>
-    <div><b>Снимаешь с командой</b><p>Капитан и команда дают обратную связь на твои ролики.</p></div>
-    <div><b>Суббота — финал</b><p>Финальный эфир и возможность остаться в Жёлтом клубе.</p></div>
-  </div>
-
-
-  <div class="offer-head" style="margin-top:56px">
     <div class="eyebrow rv">Отзывы с марафона</div>
     <h2 class="rv">за 7 дней люди <em>запускают блог</em></h2>
     <p class="lead rv">Первые ролики, первые просмотры и подписчики, понятный план — вот что участники пишут после недели марафона. Нажми на кружок.</p>
@@ -936,7 +909,7 @@ html.pick-open{overflow:hidden}
 </div></section>
 
 <nav class="m-nav" id="m-nav" aria-label="Разделы">
-  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><a href="#video-s">Видео</a><a href="#how-s">Отзывы</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a><a href="#razbory-s">Разборы</a><a class="buy" href="#join-s" data-join="меню">990 ₽</a>
+  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><a href="#video-s">Видео</a><a href="#how-s">Отзывы</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a><a class="buy" href="#join-s" data-join="меню">990 ₽</a>
 </nav>
 <div class="m-bar" id="m-bar"><span>Марафон Жёлтого · <b>990 ₽</b></span><a class="btn btn-join" href="#join-s" data-join="липкая-кнопка">Хочу →</a></div>
 <div class="rv-view" id="rv-view" hidden><div class="rv-top"><img id="rv-ava" alt=""><b id="rv-name"></b><button type="button" id="rv-x" aria-label="Закрыть">×</button></div><div class="rv-dots" id="rv-dots"></div><div class="rv-strip" id="rv-strip"></div><button type="button" class="rv-nav p" id="rv-p" aria-label="Назад">‹</button><button type="button" class="rv-nav n" id="rv-n" aria-label="Дальше">›</button></div>
@@ -1460,23 +1433,6 @@ $('#vid-dlg').addEventListener('click', (e) => { if (e.target.id === 'vid-dlg') 
     draw();
   }
 }
-{
-  const R = D.razbory || [];
-  if (!R.length) $('#razbory-s').hidden = true;
-  else {
-    let all = false;
-    $('#rz-lead').textContent = `Каждое воскресенье Айрат разбирает ролики участников в прямом эфире: что убрать, что показать первым, как сделать, чтобы досмотрели. Вот ${R.length} разборов по разным нишам.`;
-    const draw = () => {
-      $('#rz-grid').innerHTML = R.slice(0, all ? R.length : 6).map((r, i) => `<article class="rz"><div class="rz-n">${esc(r.niche)}</div><h3>${esc(r.title.toLowerCase())}</h3><p class="cut" id="rz-t${i}">${esc(r.text)}</p>
-        <div class="rz-f"><button type="button" data-rz="${i}">Читать целиком</button>${LINKS && r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">Видео разбора</a>` : ''}</div></article>`).join('');
-      $('#rz-more').hidden = all || R.length <= 6;
-    };
-    $('#rz-grid').addEventListener('click', (e) => { const b = e.target.closest('[data-rz]'); if (!b) return; const p = $('#rz-t' + b.dataset.rz); const open = p.classList.toggle('cut'); b.textContent = open ? 'Читать целиком' : 'Свернуть'; });
-    $('#rz-more').addEventListener('click', () => { all = true; draw(); });
-    draw();
-  }
-}
-
 /* ---------- Рилсы-миллионники ---------- */
 const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
 {
