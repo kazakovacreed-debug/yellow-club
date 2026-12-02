@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Скрины профилей «было» из архива чатов Айрата → паспорт кейсов.
 
-    python3 tools/add_archive_shots.py <папка архива>
+    python3 tools/add_archive_shots.py <папка архива> [База_ДО_ПОСЛЕ.xlsx]
 
 В папке архива: photos/ (распакованные tg_photos_*.zip), ocr/ (текст каждого скрина, tesseract rus+eng),
 raw/tg_part*.json (переписка — из неё дата сообщения со скрином).
@@ -11,7 +11,7 @@ raw/tg_part*.json (переписка — из неё дата сообщени�
   • из нескольких скринов человека берёт тот, где подписчиков меньше всего (самый ранний «было»);
   • вырезает шапку профиля → photos/before/<ник>.jpg;
   • у участника паспорта без скрина ставит скрин и цифру с него; нового участника добавляет
-    (только во внутреннюю версию: public=false), если «сейчас» больше «было» хотя бы вдвое.
+    (на внешний сайт — только с согласием из анкеты бота, иначе public=false), если «сейчас» больше «было» хотя бы вдвое.
 Участников, у которых скрин уже есть, не трогает.
 """
 import json, re, sys, glob, os, subprocess, datetime
@@ -20,8 +20,9 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCH = Path(sys.argv[1])
+BASE = Path(sys.argv[2]) if len(sys.argv) > 2 else None  # База_ДО_ПОСЛЕ.xlsx: согласие на публикацию из анкет бота
 # скрины, которые не годятся: коллаж из нескольких скринов, скрин внутри скрина, чужой профиль
-SKIP = {'elena.placeguide', 'irina_matemat', 'marinelasaiapin', 'olga.bogdanova.design', 'oliya_expert', 'vyazanie_arm', 'fateeva_magic'}
+SKIP = {'elena.placeguide', 'irina_matemat', 'marinelasaiapin', 'olga.bogdanova.design', 'oliya_expert', 'vyazanie_arm', 'fateeva_magic', 'natadecoradora'}
 PASS = ROOT / 'data' / 'passport.json'
 DATA = ROOT / 'data' / 'data.json'
 
@@ -107,19 +108,36 @@ def main():
     D = json.loads(DATA.read_text(encoding='utf-8'))
     items = {r['handle'].lower(): r for r in P['items']}
     acc = {a['handle'].lower(): a for a in D['accounts'] if not a.get('gone')}
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from add_apify import sphere
+    for f in glob.glob(str(ROOT / 'data' / 'apify_ig_*.json')):  # аккаунты, проверенные через Apify
+        for a in json.load(open(f)):
+            if a['handle'].lower() not in acc:
+                sph, sub = sphere(a.get('igName'), a.get('bio'))
+                acc[a['handle'].lower()] = {**a, 'sph': sph, 'sub': sub, 'photo': None, 'fromApify': True}
     handles = sorted({*items, *acc}, key=len, reverse=True)
     handles = [h for h in handles if len(h) >= 5]
     dates = msg_dates()
     cand = {}
     for f in glob.glob(str(ARCH / 'ocr' / '*.txt')):
-        t = open(f).read(); tl = t.lower()
+        t = open(f).read()
         n = followers(t)
         if n is None: continue
+        # ник профиля — в шапке скрина (до строки «публикации / подписчики»); ниже идут описание и «Подписаны: …» с чужими никами
+        lines = [l for l in t.lower().split('\n') if l.strip()]
+        cut = next((i for i, l in enumerate(lines) if re.search(r'публикац|подписчик|posts|followers', l)), len(lines))
+        tl = '\n'.join(lines[:cut + 1])
         hit = next((h for h in handles if re.search(r'(?<![a-z0-9._])' + re.escape(h) + r'(?![a-z0-9_])', tl)), None)
         if not hit:  # ник с ошибкой распознавания: l/1/i/|, o/0, без точек и подчёркиваний
             toks = {fz(x) for x in re.findall(r'[a-z0-9._|]{5,}', tl)}
             hit = next((h for h in handles if len(h) >= 7 and fz(h) in toks), None)
         if hit: cand.setdefault(hit, []).append((n, Path(f).stem))
+    consent = set()
+    if BASE:
+        import openpyxl
+        ws = openpyxl.load_workbook(BASE, read_only=True)['ДО-ПОСЛЕ']
+        rows = ws.iter_rows(values_only=True); H = next(rows); ci, cc = H.index('Instagram'), H.index('Согласие на публикацию')
+        consent = {str(r[ci] or '').lstrip('@').lower() for r in rows if r[cc] == 'да'}
     added = upd = skipped = 0
     (ROOT / 'photos' / 'before').mkdir(exist_ok=True)
     dated = 0
@@ -148,7 +166,8 @@ def main():
         else:
             P['items'].append({'handle': a['handle'], 'start': date, 'after': None, 'afterDate': None, 'now': now, 'nowDate': nowDate,
                                'niche': a.get('niche'), 'result': None, 'name': a.get('igName') or a.get('name'), 'photo': a.get('photo'),
-                               'sph': a.get('sph'), 'sub': a.get('sub'), 'public': False, **shot})
+                               'sph': a.get('sph'), 'sub': a.get('sub'), 'public': h in consent,
+                               **({'igName': a.get('igName'), 'bio': a.get('bio')} if a.get('fromApify') else {}), **shot})
             added += 1
     P['meta']['screens'] = sum(1 for r in P['items'] if r.get('beforeImg'))
     P['meta']['total'] = len(P['items'])

@@ -1596,7 +1596,7 @@ const mln = (v) => (v / 1e6).toFixed(1).replace('.', ',') + ' млн';
     // «сейчас» без скрина — шапка профиля из снимка Instagram (аватар, имя, описание, подписчики)
     const nowShot = (r) => {
       const a = ACC.find((x) => x.handle.toLowerCase() === r.handle.toLowerCase()) || {};
-      const shot = igShot({ ...a, handle: r.handle, photo: r.photo || a.photo, igName: a.igName || r.name, followers: r.cur });
+      const shot = igShot({ ...a, handle: r.handle, photo: r.photo || a.photo, igName: a.igName || r.igName || r.name, bio: a.bio || r.bio, followers: r.cur });
       return `<figure class="pp-fig pp-fig-ig">${shot}<figcaption><b>сейчас: ${esc(kfmt(r.cur))}</b> · ${esc(dRu(r.curDate))}</figcaption></figure>`;
     };
     const col = (src, t, n, d, k) => `<figure class="pp-fig">${src ? `<img src="${esc(src)}" alt="">` : `<div class="pp-fig-n">${esc(kfmt(n))}<small>подписчиков</small></div>`}<figcaption><b>${t}: ${esc(k ? kfmt(n) : fmt(n))}</b> · ${esc(dRu(d))}</figcaption></figure>`;
