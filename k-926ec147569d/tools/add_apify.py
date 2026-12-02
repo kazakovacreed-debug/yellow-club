@@ -16,7 +16,7 @@ import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
 # ники, которые выделились из анкеты с ошибкой (ссылка на ролик, обрывок ника) — чужие аккаунты
-BAD = {'reel', 'reels', 'olga_', '_100k', 'stories', 'explore'}
+BAD = {'reel', 'reels', 'olga_', '_100k', 'li', 'stories', 'explore'}
 PASS = ROOT / 'data' / 'passport.json'
 
 SUBS = [  # (слова в нише/имени/описании, сфера, подсфера) — первое совпадение
@@ -76,7 +76,7 @@ def main(src, base):
     ig = {}
     for r in raw:
         h = (r.get('username') or '').lower()
-        if not h or r.get('error') or r.get('followersCount') is None:
+        if not h or h in BAD or r.get('error') or r.get('followersCount') is None:
             continue
         ig[h] = {'handle': r['username'], 'followers': r['followersCount'], 'checked': today,
                  'igName': r.get('fullName') or '', 'bio': r.get('biography') or '', 'private': bool(r.get('private'))}
@@ -107,14 +107,14 @@ def main(src, base):
         if a['followers'] < max(b, 1) * 2 or a['followers'] < 500:
             low += 1
             continue
-        # «было» со слов: рост больше ×20 за пару месяцев — чаще опечатка в анкете
+        # «было» со слов: рост больше ×20 за пару месяцев — на сайте, но с пометкой «проверить» во внутренней версии
         odd = a['followers'] > max(b, 1) * 20
         niche = row[col['Ниша']] or ''
         sph, sub = sphere(niche, a['igName'], a['bio'])
         P['items'].append({'handle': a['handle'], 'before': int(b), 'start': str(bd)[:10], 'after': None, 'afterDate': None,
                            'now': a['followers'], 'nowDate': today, 'kind': 'анкета бота', 'said': True, 'niche': niche,
                            'result': None, 'name': a['igName'] or row[col['Имя']], 'photo': None, 'igName': a['igName'],
-                           'bio': a['bio'], 'sph': sph, 'sub': sub, 'public': not odd, 'beforeImg': None, 'afterImg': None,
+                           'bio': a['bio'], 'sph': sph, 'sub': sub, 'public': True, 'beforeImg': None, 'afterImg': None,
                            **({'note': 'проверить: «было» со слов, рост слишком большой — возможна опечатка в анкете'} if odd else {})})
         have.add(h)
         added += 1
@@ -123,7 +123,7 @@ def main(src, base):
     P['meta']['said'] = sum(1 for i in P['items'] if i.get('said'))
     P['meta']['apify'] = f'{today}: Instagram через Apify — {len(ig)} профилей, добавлено из анкет бота {added}'
     PASS.write_text(json.dumps(P, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'профилей из Apify: {len(ig)}; добавлено в паспорт: {added} (из них только во внутреннюю, проверить: {odd_n}); рост меньше ×2 или меньше 500 подписчиков: {low}')
+    print(f'профилей из Apify: {len(ig)}; добавлено в паспорт: {added} (из них с пометкой «проверить»: {odd_n}); рост меньше ×2 или меньше 500 подписчиков: {low}')
 
 
 if __name__ == '__main__':

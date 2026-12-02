@@ -133,7 +133,7 @@ def airat():
 
 
 def subs_total():
-    """Счётчик подписчиков клуба: все уникальные аккаунты участников (кейсы + паспорт) + Айрат.
+    """Счётчик подписчиков клуба: все уникальные аккаунты участников (кейсы + паспорт + проверенные через Apify) + Айрат.
     Пересчитывается при каждой сборке — растёт сам, когда добавляются кейсы или обновляются цифры."""
     d = load("data")
     p = json.loads(PASSPORT.read_text(encoding="utf-8")) if PASSPORT.exists() else {"items": []}
@@ -145,6 +145,11 @@ def subs_total():
         h = i["handle"].lower()
         if i.get("now") is not None and (h not in f or (i.get("nowDate") or "") > f[h][1]):
             f[h] = (i["now"], i.get("nowDate") or "")
+    for fn in sorted(ROOT.glob("data/apify_ig_*.json")):  # участники из анкет и архива чатов, проверенные через Apify
+        for a in json.loads(fn.read_text(encoding="utf-8")):
+            h = a["handle"].lower()
+            if a.get("followers") is not None and (h not in f or (a.get("checked") or "") > f[h][1]):
+                f[h] = (a["followers"], a.get("checked") or "")
     f.pop("airat_shakurov", None)
     members = sum(v[0] for v in f.values())
     ds = sorted(v[1] for v in f.values() if v[1])
