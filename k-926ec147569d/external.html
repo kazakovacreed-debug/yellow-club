@@ -848,6 +848,7 @@ html.pick-open{overflow:hidden}
     <div><b>Суббота — финал</b><p>Финальный эфир и возможность остаться в Жёлтом клубе.</p></div>
   </div>
 
+
   <div class="offer-head" style="margin-top:56px">
     <div class="eyebrow rv">Отзывы с марафона</div>
     <h2 class="rv">за 7 дней люди <em>запускают блог</em></h2>
@@ -872,6 +873,7 @@ html.pick-open{overflow:hidden}
     <details><summary>…нет времени?</summary><p>Задания рассчитаны на обычную жизнь: снимать можно на телефон, по дороге и дома. Команда помогает не бросить.</p></details>
     <details><summary>…боюсь камеры?</summary><p>Это самый частый страх на старте. В команде все проходят его вместе — и многие уже через неделю снимают каждый день.</p></details>
   </div>
+
 </div></section>
 
 <section id="join-s"><div class="wrap">
@@ -1530,6 +1532,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
 })();
 </script>
 
+
 <script>
 /* ===== Марафон 990 ₽: как на view.airat-reels.ru/marafon — выбор мессенджера → бот @Airat_help_bot =====
    Оплата идёт внутри бота: бот получает TG/MAX ID до оплаты и после оплаты выдаёт чат потока.
@@ -1591,6 +1594,7 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
 })();
 </script>
 
+
 <script>
 /* отзывы с марафона: кружки как сторис */
 (function () {
@@ -1622,7 +1626,7 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
   if ('IntersectionObserver' in window && join) new IntersectionObserver((es) => { joinVis = es[0].isIntersecting; upd(); }, { threshold: 0.1 }).observe(join);
   const upd = () => {
     const past = mission ? mission.getBoundingClientRect().bottom < 60 : scrollY > 600;
-    bar.classList.toggle('show', past && !joinVis); nav.classList.toggle('show', past);
+    bar && bar.classList.toggle('show', past && !joinVis); nav.classList.toggle('show', past);
   };
   addEventListener('scroll', upd, { passive: true }); upd();
   // подсветка текущего раздела в меню

@@ -766,7 +766,7 @@ html.pick-open{overflow:hidden}
       <p class="st-msg">большинство пришли <em>с нуля</em> — и выросли вместе с Жёлтым</p>
       <span class="st-note">Подписчики участников — из Instagram на {{subs.dates}}, у Айрата — на {{subs.airatDate}}. Счётчик пересчитывается сам при каждой сборке сайта</span>
     </div>
-    <div class="mission-cta"><a class="btn btn-join" href="#join-s" data-join="1-миссия">Хочу вести свой блог</a><button class="btn ghost" data-go="cases-s">Смотреть кейсы</button></div>
+    <div class="mission-cta"><button class="btn ghost" data-go="cases-s">Смотреть кейсы</button></div>
   </div>
 </section>
 
@@ -787,7 +787,7 @@ html.pick-open{overflow:hidden}
   <div class="eyebrow rv">Сегментация · сферы жизни</div>
   <h2 class="rv">в каких <em>сферах</em> растём</h2>
     <div class="bubbles" id="bubbles"></div>
-  <div class="join-cta rv"><p>Найди свою сферу — и расти в ней вместе с нами</p><a class="btn btn-join" href="#join-s" data-join="2-сферы">Погнали вместе</a></div>
+  <!--@if external--><div class="join-cta rv"><p>Найди свою сферу — и расти в ней вместе с нами</p><a class="btn btn-join" href="#join-s" data-join="2-сферы">Погнали вместе</a></div><!--@endif-->
 </div></section>
 
 
@@ -798,7 +798,7 @@ html.pick-open{overflow:hidden}
   <p class="lead rv" id="mil-lead"></p>
   <ol class="mil" id="mil"></ol>
   <div class="more"><button class="btn" id="more-mil">Показать всех</button></div>
-  <div class="join-cta rv"><p>Каждый из них начинал с первого ролика. Хочешь свой миллионник?</p><a class="btn btn-join" href="#join-s" data-join="3-миллионники">Хочу свой миллионник</a></div>
+  <!--@if external--><div class="join-cta rv"><p>Каждый из них начинал с первого ролика. Хочешь свой миллионник?</p><a class="btn btn-join" href="#join-s" data-join="3-миллионники">Хочу свой миллионник</a></div><!--@endif-->
 </div></section>
 
 <section id="passport-s" class="sec-next"><div class="wrap">
@@ -814,7 +814,7 @@ html.pick-open{overflow:hidden}
   <div class="pp-grid" id="pp-grid"></div>
   <div class="more"><button class="btn" id="pp-more">Показать ещё</button></div>
   <p class="note" id="pp-note"></p>
-  <div class="join-cta rv"><p>Каждый из них начинал с первого ролика. Твой паспорт — следующий</p><a class="btn btn-join" href="#join-s" data-join="8-паспорт">Хочу так же</a></div>
+  <!--@if external--><div class="join-cta rv"><p>Каждый из них начинал с первого ролика. Твой паспорт — следующий</p><a class="btn btn-join" href="#join-s" data-join="8-паспорт">Хочу так же</a></div><!--@endif-->
 </div></section>
 
 <!--@if internal-->
@@ -841,7 +841,7 @@ html.pick-open{overflow:hidden}
     </div>
     <p class="goal-src">5 300 историй без повторов: архив чатов Айрата с 2021 года — 1 980 учеников с кейсами, база кейсов — 1 297, анкеты с Instagram-аккаунтами учеников — 2 340. Подсчёт на 01.12.2026.</p>
 
-  <div class="join-cta rv dark"><p>Стань следующей счастливой историей на пути к миллиону</p><a class="btn btn-join" href="#join-s" data-join="4-путь-к-миллиону">Стать историей</a></div>
+  <!--@if external--><div class="join-cta rv dark"><p>Стань следующей счастливой историей на пути к миллиону</p><a class="btn btn-join" href="#join-s" data-join="4-путь-к-миллиону">Стать историей</a></div><!--@endif-->
 </div></section>
 
 <section id="cases-s"><div class="wrap">
@@ -855,7 +855,7 @@ html.pick-open{overflow:hidden}
   </div>
   <div class="tiers" id="tiers"></div>
   <p class="note" id="tiers-note"></p>
-  <div class="join-cta rv"><p>Хочешь такие же результаты? Расти вместе с нами</p><a class="btn btn-join" href="#join-s" data-join="5-кейсы">Расти вместе с Жёлтым</a></div>
+  <!--@if external--><div class="join-cta rv"><p>Хочешь такие же результаты? Расти вместе с нами</p><a class="btn btn-join" href="#join-s" data-join="5-кейсы">Расти вместе с Жёлтым</a></div><!--@endif-->
 </div></section>
 
 
@@ -884,6 +884,7 @@ html.pick-open{overflow:hidden}
     <div><b>Суббота — финал</b><p>Финальный эфир и возможность остаться в Жёлтом клубе.</p></div>
   </div>
 
+<!--@if external-->
   <div class="offer-head" style="margin-top:56px">
     <div class="eyebrow rv">Отзывы с марафона</div>
     <h2 class="rv">за 7 дней люди <em>запускают блог</em></h2>
@@ -908,9 +909,10 @@ html.pick-open{overflow:hidden}
     <details><summary>…нет времени?</summary><p>Задания рассчитаны на обычную жизнь: снимать можно на телефон, по дороге и дома. Команда помогает не бросить.</p></details>
     <details><summary>…боюсь камеры?</summary><p>Это самый частый страх на старте. В команде все проходят его вместе — и многие уже через неделю снимают каждый день.</p></details>
   </div>
+<!--@endif-->
 </div></section>
 
-<section id="join-s"><div class="wrap">
+<!--@if external--><section id="join-s"><div class="wrap">
   <div class="join-box rv">
     <div class="eyebrow">Марафон · старт в воскресенье</div>
     <h2>расти вместе <em>с жёлтым</em></h2>
@@ -918,18 +920,18 @@ html.pick-open{overflow:hidden}
     <div data-jf="6-форма-внизу"></div>
     <p class="join-note">Истории на этой странице — реальные результаты участников клуба. У каждого свой путь, и он начинается с первого ролика.</p>
   </div>
-</div></section>
+</div></section><!--@endif-->
 
 <nav class="m-nav" id="m-nav" aria-label="Разделы">
-  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><a href="#how-s">Отзывы</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a><a class="buy" href="#join-s" data-join="меню">990 ₽</a>
+  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><a href="#how-s">Отзывы</a><a href="#cases-s">Кейсы</a><a href="#voices-s">Благодарности</a><!--@if external--><a class="buy" href="#join-s" data-join="меню">990 ₽</a><!--@endif-->
 </nav>
-<div class="m-bar" id="m-bar"><span>Марафон Жёлтого · <b>990 ₽</b></span><a class="btn btn-join" href="#join-s" data-join="липкая-кнопка">Хочу →</a></div>
+<!--@if external--><div class="m-bar" id="m-bar"><span>Марафон Жёлтого · <b>990 ₽</b></span><a class="btn btn-join" href="#join-s" data-join="липкая-кнопка">Хочу →</a></div><!--@endif-->
 <div class="rv-view" id="rv-view" hidden><div class="rv-top"><img id="rv-ava" alt=""><b id="rv-name"></b><button type="button" id="rv-x" aria-label="Закрыть">×</button></div><div class="rv-dots" id="rv-dots"></div><div class="rv-strip" id="rv-strip"></div><button type="button" class="rv-nav p" id="rv-p" aria-label="Назад">‹</button><button type="button" class="rv-nav n" id="rv-n" aria-label="Дальше">›</button><!--@if internal--><a class="btn rv-go" id="rv-go" target="_blank" rel="noopener">Смотреть в Instagram</a><!--@endif--></div>
 
-<dialog id="join-dlg" aria-label="Марафон за 990 ₽"><div class="join-box">
+<!--@if external--><dialog id="join-dlg" aria-label="Марафон за 990 ₽"><div class="join-box">
   <button class="x" type="button" aria-label="Закрыть" data-close>×</button>
   <div data-jf="попап"></div>
-</div></dialog>
+</div></dialog><!--@endif-->
 <footer class="wrap foot"><span>Расти вместе с <b>жёлтым</b></span><span>версия {{version}}</span><span id="updated"></span></footer>
 <footer class="legal"><div class="wrap">
   <div>
@@ -1566,6 +1568,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
 })();
 </script>
 
+<!--@if external-->
 <script>
 /* ===== Марафон 990 ₽: как на view.airat-reels.ru/marafon — выбор мессенджера → бот @Airat_help_bot =====
    Оплата идёт внутри бота: бот получает TG/MAX ID до оплаты и после оплаты выдаёт чат потока.
@@ -1626,6 +1629,7 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
   });
 })();
 </script>
+<!--@endif-->
 
 <script>
 /* отзывы с марафона: кружки как сторис */
@@ -1658,7 +1662,7 @@ const goal = (name, params) => { try { if (YM_ID && window.ym) ym(YM_ID, 'reachG
   if ('IntersectionObserver' in window && join) new IntersectionObserver((es) => { joinVis = es[0].isIntersecting; upd(); }, { threshold: 0.1 }).observe(join);
   const upd = () => {
     const past = mission ? mission.getBoundingClientRect().bottom < 60 : scrollY > 600;
-    bar.classList.toggle('show', past && !joinVis); nav.classList.toggle('show', past);
+    bar && bar.classList.toggle('show', past && !joinVis); nav.classList.toggle('show', past);
   };
   addEventListener('scroll', upd, { passive: true }); upd();
   // подсветка текущего раздела в меню
