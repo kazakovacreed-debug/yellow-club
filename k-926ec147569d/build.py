@@ -38,7 +38,47 @@ MARK = "{{{{json:{id}}}}}"  # {{json:data}}
 
 # Во внешней версии таких строк быть не должно (проверка после сборки)
 FORBIDDEN_EXTERNAL = ['"captain"', '"mentor"', '"team"', '"cp"', '"tm"', '"tree"', "t.me/c/",
-                      "капитан не определён", "капитанский чат", "капитанском чат"]
+                      "капитан не определён", "капитанский чат", "капитанском чат",
+                      "цифру не проверяли", "ШАБЛОН ДЛЯ СБОРА", "не знаю где ссылку"]
+
+
+# ---------- чистка текстов от сырых сообщений чата (обе версии) ----------
+# Анкеты кейса («1. Имя Фамилия 38 лет 2. Телеграм …»), шаблоны и служебные пометки — это не отзывы:
+# в цитатах и на стене их не показываем, в кейсах прячем заголовок и текст (сам кейс остаётся).
+RAW = re.compile(r"ШАБЛОН ДЛЯ СБОРА|шаблон для кейса|⚠️|не хватает (текста|статистики)|нужно собрать|не знаю где ссылку"
+                 r"|не знаю за кем|имя,? (и )?фамилия|ник (в )?(telegram|тг|телег|инст)|телеграмм? ?:|инстаграм ?:"
+                 r"|обновление кейса|есть по этому кружку", re.I)
+RAW_CS = re.compile(r"(^|[\s(])1[.)] ?[А-ЯЁ][а-яё]+ [А-ЯЁ][а-яё]+|[А-ЯЁ][а-яё]+ [А-ЯЁ][а-яё]+,? \d{2} ?(год|лет|г\.)")
+# чужие ники и ссылки из сообщений; свои аккаунты клуба оставляем
+HANDLE = re.compile(r"@(?!marafon_zholty\b|airatshakurov\b|airat_shakurov\b)[A-Za-z0-9_][A-Za-z0-9_.]{2,}|https?://\S+|t\.me/\S+")
+
+
+def is_raw(t):
+    return bool(t) and bool(RAW.search(t) or RAW_CS.search(t))
+
+
+def clean(t):
+    return re.sub(r"\s{2,}", " ", HANDLE.sub("", t)).strip() if t else t
+
+
+def scrub(d, rev, wall):
+    """Убрать из текстов анкеты, служебные пометки, чужие ники и ссылки. Исходные data/*.json не меняются."""
+    d = dict(d)
+    rev = {h: [clean(q) for q in qs if not is_raw(q)] for h, qs in rev.items()}
+    rev = {h: qs for h, qs in rev.items() if qs}
+    wall = [dict(v, t=clean(v["t"])) for v in wall if not is_raw(v.get("t"))]
+    d["marathonReviews"] = [dict(r, t=clean(r["t"])) for r in d.get("marathonReviews", [])]
+    cases = []
+    for c in d["cases"]:
+        c = dict(c)
+        if not str(c.get("id", "")).startswith("channel-"):   # посты канала кейсов уже оформлены
+            if is_raw(c.get("title")) or is_raw(c.get("text")):
+                c["title"], c["text"] = "", ""
+        if isinstance(c.get("quote"), dict):
+            c["quote"] = dict(c["quote"], t=clean(c["quote"].get("t")))
+        cases.append(c)
+    d["cases"] = cases
+    return d, rev, wall
 
 
 def minify(obj):
@@ -71,6 +111,8 @@ def public_data(d, rev, wall):
         mil = c.get("sourceGroup") == "Рилсы-миллионники"
         keep = MIL_KEEP if mil else CASE_KEEP
         x = {k: c[k] for k in keep if k in c}
+        if mil and x.get("text"):
+            x["text"] = x["text"].split("⚠️")[0].strip()   # служебная пометка «цифру не проверяли» — только во внутренней
         if mil and "quote" in x:
             q = dict(x["quote"])
             q.pop("src", None)
@@ -110,7 +152,8 @@ def fill(html, datasets):
 
 def build_source():
     html = TEMPLATE.read_text(encoding="utf-8")
-    return fill(html, {b: load(b) for b in BLOCKS})
+    d, rev, wall = scrub(load("data"), load("rev-data"), load("wall-data"))
+    return fill(html, {"data": d, "rev-data": rev, "wall-data": wall})
 
 
 PASSPORT = ROOT / "data" / "passport.json"   # паспорт кейсов «до → после» (tools/passport_from_base.py)
@@ -166,9 +209,21 @@ def subs_total():
             "airatF": sp(AIRAT[0]), "airatDate": ru(AIRAT[1]), "dates": dates}
 
 
+def lint_reviews(mr):
+    """Отзывы марафона (кружки на внешней): имя — человек или бренд, а не слово из шапки профиля; без «🔥!» в заголовке."""
+    bad = []
+    for r in mr:
+        n, ni, t = r.get("name") or "", r.get("niche") or "", r.get("title") or ""
+        if not n or re.match(r"(и|по|для|в) ", ni) or re.search(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]\s*!$|\?!$|»!$", t) \
+                or is_raw(r.get("t")):
+            bad.append(r.get("h"))
+    if bad:
+        sys.exit(f"Отзывы марафона: поправь имя/нишу/заголовок в data/data.json → marathonReviews: {bad}")
+
+
 def build_variant(cfg):
     html = cut_variants(SITE.read_text(encoding="utf-8"), cfg["variant"])
-    d, rev, wall = load("data"), load("rev-data"), load("wall-data")
+    d, rev, wall = scrub(load("data"), load("rev-data"), load("wall-data"))
     if cfg.get("publicData"):
         d, rev, wall = public_data(d, rev, wall)
     html = html.replace("{{cfg}}", minify({k: cfg[k] for k in ("variant", "links", "version", "botUtm")}))
@@ -179,6 +234,7 @@ def build_variant(cfg):
     # стена благодарностей во внешней версии не выводится
     d = dict(d)
     mr = d.pop("marathonReviews", [])
+    lint_reviews(mr)
     d.pop("razbory", None)
     d.pop("gifts", None)
     if cfg["variant"] == "external":
