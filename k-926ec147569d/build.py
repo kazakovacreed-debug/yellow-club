@@ -53,8 +53,8 @@ RAW_CS = re.compile(r"(^|[\s(])1[.)] ?[А-ЯЁ][а-яё]+ [А-ЯЁ][а-яё]+|[�
 HANDLE = re.compile(r"@(?!marafon_zholty\b|airatshakurov\b|airat_shakurov\b)[A-Za-z0-9_][A-Za-z0-9_.]{2,}|https?://\S+|t\.me/\S+")
 
 
-# в описаниях профилей не показываем номера карт, реквизиты и телефоны — строку с ними убираем целиком
-CONTACT = re.compile(r"(?:\d[ -]?){16}|💳|реквизит|\+ ?7[\s(-]*\d{3}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}"
+# в описаниях профилей не показываем почту, номера карт, реквизиты и телефоны — строку с ними убираем целиком
+CONTACT = re.compile(r"[\w.+-]+@[\w-]+\.[a-z]{2,}|(?:\d[ -]?){16}|💳|реквизит|\+ ?7[\s(-]*\d{3}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}"
                      r"|(?<!\d)8[\s(-]*9\d{2}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}|\+7\d{10}|\+7[\s-]?\d{3}[\s-]?\d{3}[\s-]?\d{4}", re.I)
 
 
@@ -182,6 +182,7 @@ def passport(public):
     items = p["items"]
     if public:  # внешняя: только публичные аккаунты, которые есть на сайте; без служебных полей
         items = [{k: v for k, v in it.items() if k not in ("kind", "result")} for it in items if it.get("public")]
+    items = [dict(it, bio=clean_bio(it["bio"])) if it.get("bio") else it for it in items]
     return {"meta": p["meta"], "items": items}
 
 
