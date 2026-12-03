@@ -39,7 +39,7 @@ MARK = "{{{{json:{id}}}}}"  # {{json:data}}
 # Во внешней версии таких строк быть не должно (проверка после сборки)
 FORBIDDEN_EXTERNAL = ['"captain"', '"mentor"', '"team"', '"cp"', '"tm"', '"tree"', "t.me/c/",
                       "капитан не определён", "капитанский чат", "капитанском чат",
-                      "цифру не проверяли", "ШАБЛОН ДЛЯ СБОРА", "не знаю где ссылку"]
+                      "цифру не проверяли", "ШАБЛОН ДЛЯ СБОРА", "не знаю где ссылку", "2202 2092"]
 
 
 # ---------- чистка текстов от сырых сообщений чата (обе версии) ----------
@@ -51,6 +51,23 @@ RAW = re.compile(r"ШАБЛОН ДЛЯ СБОРА|шаблон для кейса
 RAW_CS = re.compile(r"(^|[\s(])1[.)] ?[А-ЯЁ][а-яё]+ [А-ЯЁ][а-яё]+|[А-ЯЁ][а-яё]+ [А-ЯЁ][а-яё]+,? \d{2} ?(год|лет|г\.)")
 # чужие ники и ссылки из сообщений; свои аккаунты клуба оставляем
 HANDLE = re.compile(r"@(?!marafon_zholty\b|airatshakurov\b|airat_shakurov\b)[A-Za-z0-9_][A-Za-z0-9_.]{2,}|https?://\S+|t\.me/\S+")
+
+
+# в описаниях профилей не показываем номера карт, реквизиты и телефоны — строку с ними убираем целиком
+CONTACT = re.compile(r"(?:\d[ -]?){16}|💳|реквизит|\+ ?7[\s(-]*\d{3}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}"
+                     r"|(?<!\d)8[\s(-]*9\d{2}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}|\+7\d{10}|\+7[\s-]?\d{3}[\s-]?\d{3}[\s-]?\d{4}", re.I)
+
+
+def clean_bio(b):
+    if not b:
+        return b
+    lines = []
+    for ln in b.split("\n"):
+        if re.search(r"реквизит", ln, re.I):   # дальше обычно карта, получатель и телефон
+            break
+        if not CONTACT.search(ln):
+            lines.append(ln)
+    return "\n".join(ln for ln in lines if ln.strip(" :•📞☎️📲📱🤳")).strip()
 
 
 def is_raw(t):
@@ -68,6 +85,7 @@ def scrub(d, rev, wall):
     rev = {h: qs for h, qs in rev.items() if qs}
     wall = [dict(v, t=clean(v["t"])) for v in wall if not is_raw(v.get("t"))]
     d["marathonReviews"] = [dict(r, t=clean(r["t"])) for r in d.get("marathonReviews", [])]
+    d["accounts"] = [dict(a, bio=clean_bio(a["bio"])) if a.get("bio") else a for a in d.get("accounts", [])]
     cases = []
     for c in d["cases"]:
         c = dict(c)
