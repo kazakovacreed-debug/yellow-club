@@ -115,6 +115,17 @@ input[type=date],input[type=month]{min-height:48px}
 .f>span.wn input{flex:1}
 .tune h2{font-size:20px}
 .wn em{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:var(--y);color:#0B0838;display:grid;place-items:center;font-weight:900}
+.login .srch{font-size:17px;padding:14px 16px;margin-top:6px}
+.plist{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-height:56vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.pi{display:flex;gap:12px;align-items:center;background:var(--bg);border:2px solid transparent;border-radius:16px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.pi .ava{width:44px;height:44px}
+.pi b{display:block;font-weight:800}
+.pi small{color:var(--mut)}
+.pi.sel{border-color:var(--y);background:var(--soft)}
+.nick{display:flex;align-items:center;gap:0;margin-top:8px}
+.nick span{background:var(--soft);border:1.5px solid var(--line);border-right:0;border-radius:14px 0 0 14px;padding:12px 12px;font-weight:800}
+.nick input{border-radius:0 14px 14px 0}
+.lerr{color:var(--err);font-size:14px;font-weight:600;margin-top:8px}
 .send{position:fixed;left:0;right:0;bottom:0;padding:22px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);z-index:6}
 .send .in{max-width:720px;margin:0 auto}
 .btn{width:100%;border:0;border-radius:18px;background:var(--grad);color:#fff;font:inherit;font-weight:900;font-size:17px;padding:16px;cursor:pointer;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 12px 24px -14px rgba(224,71,91,.8)}
@@ -172,13 +183,16 @@ const AREAS=['Деньги','Блог и подписчики','Продукт �
 const MIN_D=10;
 const DPH=['Квартира у моря','Путешествие в Японию','Машина мечты','Своя студия или офис','Месяц на Бали с семьёй','Дом за городом','Тело мечты к лету','Учёба у топового наставника','Подарок родителям','Выступить на большой сцене'];
 const blankD=()=>({t:'',date:'',cost:'',img:''});
-let key='',me=null,state=null,shareId='';
+let key='',me=null,state=null,shareId='',AUTH={};
 
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
 function avaHTML(p){return `<div class="ava">${esc(p.ini||(p.n||'?')[0])}${p.tg?`<img src="https://t.me/i/userpic/320/${esc(p.tg)}.jpg" alt="" onerror="this.remove()" onload="if(this.naturalWidth<50)this.remove()">`:''}</div>`}
 function blank(){return{wins:['','',''],dreams:Array.from({length:MIN_D},blankD),now:'',on:'',m:'',mDate:'',y:'',want:'',fol:me.fol||'',fg:'',fgDate:'',goals:[{area:'',what:'',from:'',to:'',unit:'',date:'',step:'',help:''}]}}
-const LS=()=>'vl-'+key;
+const LS=()=>'vl-'+(me?me.h:key);
+const authQ=()=>Object.entries(AUTH).map(([a,b])=>a+'='+encodeURIComponent(b)).join('&');
+function getTok(){try{return localStorage.getItem('vl-tok')||''}catch(e){return ''}}
+function setTok(t){try{t?localStorage.setItem('vl-tok',t):localStorage.removeItem('vl-tok')}catch(e){}}
 function saveLocal(){try{localStorage.setItem(LS(),JSON.stringify(state))}catch(e){}}
 function loadLocal(){try{return JSON.parse(localStorage.getItem(LS())||'null')}catch(e){return null}}
 
@@ -186,10 +200,14 @@ async function init(){
   const q=new URLSearchParams(location.search);
   if(q.get('v'))return viewBoard(q.get('v'));
   key=q.get('k')||'';
-  if(key){const h=await sha(key);me=PEOPLE.find(p=>p.h===h)}
-  if(!me){$('#app').innerHTML='<div class="gate"><h1 class="gt" style="font-size:34px">Мой виш-лист 2027</h1><p>Открой свою личную ссылку — её прислали в Telegram.</p></div>';return}
+  if(key){const h=await sha(key);me=PEOPLE.find(p=>p.h===h);if(me)AUTH={k:key}}
+  if(!me){const t=getTok();if(t){me=PEOPLE.find(p=>p.h===t.split('.')[0]);if(me)AUTH={t}}}
+  if(!me)return loginScreen();
+  return start();
+}
+async function start(){
   state=loadLocal();
-  try{const j=await (await fetch(ENDPOINT+'?k='+encodeURIComponent(key))).json();shareId=j.s||'';if(j.data&&(!state||!state._local))state=j.data}catch(e){}
+  try{const j=await (await fetch(ENDPOINT+'?'+authQ())).json();if(j.error==='bad key'&&AUTH.t){setTok('');me=null;AUTH={};return loginScreen()}shareId=j.s||'';if(j.data&&(!state||!state._local))state=j.data}catch(e){}
   state=Object.assign(blank(),state||{});
   if(!state.goals||!state.goals.length)state.goals=blank().goals;
   while(state.dreams.length<MIN_D)state.dreams.push(blankD());
@@ -237,7 +255,7 @@ function render(){
   $('#app').innerHTML=`
   <div class="hero"><div class="badge">YELLOW<br>CLUB<br>💛</div>
    <h1 class="gt">Мой виш-лист 2027</h1>
-   <div class="me">${avaHTML(me)}<div><b>${esc(me.n)}</b><span>${esc(me.r)} · ${esc(me.t)}</span></div></div></div>
+   <div class="me">${avaHTML(me)}<div><b>${esc(me.n)}</b><span>${esc(me.r)} · ${esc(me.t)}</span>${AUTH.t?'<a href="#" id="lo" style="display:block;font-size:13px;color:var(--mut);margin-top:2px">Это не я — выйти</a>':''}</div></div></div>
   <div class="manifest">
    <p class="big">Мы рождены, чтобы быть <em>счастливыми</em></p>
    <p>Всё, что мы делаем в Жёлтом — рилсы, команды, запуски, — мы делаем ради одного: чтобы наши желания сбывались.</p>
@@ -287,7 +305,7 @@ function touch(){state._local=1;saveLocal();progress();const s=$('#sv');if(s)s.t
 
 function setPic(i,url,load){const el=document.querySelector(`[data-pic="${i}"]`);if(!el)return;el.classList.toggle('load',!!load);if(url){el.querySelector('img')?.remove();el.querySelector('.ph')?.remove();el.insertAdjacentHTML('beforeend',`<img src="${esc(url)}" alt="">`);el.closest('.imgf').classList.remove('bad')}}
 function picErr(i,msg){setPic(i,'',false);const f=document.querySelector(`[data-f="d${i}.img"]`);if(!f)return;f.classList.add('bad');f.querySelector(':scope>.msg').textContent=msg}
-async function api(body){const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({k:key},body))});return r.json()}
+async function api(body){const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({},AUTH,body))});return r.json()}
 async function addPin(i,url){
   url=(url||'').trim();if(!url)return;
   if(!/^https?:\/\//.test(url)){picErr(i,'Это не похоже на ссылку. В Pinterest: «Поделиться» → «Копировать ссылку».');return}
@@ -323,6 +341,7 @@ function bind(){
   $('#addg')?.addEventListener('click',()=>{state.goals.push(blank().goals[0]);touch();render();document.querySelector('.goal:last-child')?.scrollIntoView({block:'center'})});
   $('#addd')?.addEventListener('click',()=>{state.dreams.push(blankD());touch();render();document.querySelector('.dream:last-child')?.scrollIntoView({block:'center'})});
   $('#go').addEventListener('click',submit);
+  $('#lo')?.addEventListener('click',e=>{e.preventDefault();setTok('');try{localStorage.removeItem(LS())}catch(_){}location.reload()});
   $('#pb')?.addEventListener('click',togglePlay);
 }
 function calc(){const el=$('#mc');if(!el)return;const now=num(state.now),m=num(state.m);if(now&&m){el.style.display='block';const x=m/now;el.textContent=x>=1?`🚀 Рост в ${(Math.round(x*10)/10).toString().replace('.',',')} раза: с ${fmt(now)} до ${fmt(m)} ₽ в месяц`:'Цель меньше, чем сейчас — проверь цифры'}else el.style.display='none'}
@@ -460,6 +479,35 @@ function togglePlay(){
   if(!AU){AU=new Audio('assets/nastroy-airat.mp3');AU.preload='auto';AU.addEventListener('ended',()=>{$('#pi').textContent='↺';$('#pt').textContent='Готово 💛 Теперь запиши, что почувствовал(а)';setRing(1);setTimeout(()=>ambientStop(4),3500)})}
   if(AU.paused){ambientStart();setTimeout(()=>AU&&AU.play().catch(()=>{}),AU.currentTime>0?300:2500);$('#pi').textContent='❚❚';cancelAnimationFrame(raf);tick()}
   else{AU.pause();ambientStop(1);$('#pi').textContent='▶';$('#pt').textContent='На паузе — нажми, чтобы продолжить'}
+}
+function loginScreen(){
+  const list=PEOPLE.filter(p=>p.r!=='Команда клуба');
+  $('#app').innerHTML=`<div class="hero"><div class="badge">YELLOW<br>CLUB<br>💛</div><h1 class="gt">Мой виш-лист 2027</h1></div>
+  <div class="manifest"><p class="big">Мы рождены, чтобы быть <em>счастливыми</em></p><p>Соберём твою карту мечт на 2027 год — с целями, датами и картинками. Найди себя в списке и подтверди ник в Telegram — так твоя карточка будет только твоей.</p></div>
+  <section class="login"><h2><span class="n">1</span>Найди себя</h2>
+   <input class="srch" id="q" placeholder="Начни вводить имя или команду" autocomplete="off">
+   <div class="plist" id="pl"></div></section>
+  <section class="login" id="step2" hidden><h2><span class="n">2</span>Подтверди ник</h2>
+   <p class="why">Твой ник в Telegram: Настройки → Имя пользователя.</p>
+   <div class="nick"><span>@</span><input id="nk" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nickname"></div>
+   <div class="lerr" id="le"></div>
+   <button class="btn" id="lg" type="button" style="margin-top:14px">Открыть мой виш-лист ✨</button></section>`;
+  let sel=null;
+  const draw=q=>{q=q.trim().toLowerCase();$('#pl').innerHTML=list.filter(p=>!q||(p.n+' '+p.t).toLowerCase().includes(q)).map(p=>`<button type="button" class="pi${sel===p?' sel':''}" data-h="${p.h}">${avaHTML(p)}<div><b>${esc(p.n)}</b><small>${esc(p.r)} · ${esc(p.t)}</small></div></button>`).join('')||'<p class="why">Никого не нашли. Напиши Насте @kazakova_tg</p>'};
+  draw('');
+  $('#q').addEventListener('input',e=>draw(e.target.value));
+  $('#pl').addEventListener('click',e=>{const b=e.target.closest('.pi');if(!b)return;sel=list.find(p=>p.h===b.dataset.h);draw($('#q').value);
+    $('#step2').hidden=false;$('#le').textContent='';
+    if(!sel.tg){$('#le').innerHTML='У нас нет твоего ника в Telegram. Напиши Насте <b>@kazakova_tg</b> — пришлём личную ссылку 💛';$('#lg').hidden=true}else $('#lg').hidden=false;
+    $('#step2').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('#nk').focus(),350)});
+  const go=async()=>{if(!sel)return;const nk=$('#nk').value.replace(/^@/,'').trim();if(!nk){$('#le').textContent='Впиши свой ник';return}
+    const b=$('#lg');b.disabled=true;b.textContent='Проверяю…';
+    try{const j=await (await fetch(ENDPOINT+'?login='+sel.h+'&tg='+encodeURIComponent(nk))).json();
+      if(j.t){setTok(j.t);me=sel;AUTH={t:j.t};scrollTo(0,0);return start()}
+      $('#le').innerHTML='Ник не совпал с нашим списком. Проверь в Telegram → Настройки. Если ник недавно менялся — напиши Насте <b>@kazakova_tg</b>'}
+    catch(e){$('#le').textContent='Нет связи. Попробуй ещё раз через минуту'}
+    b.disabled=false;b.textContent='Открыть мой виш-лист ✨'};
+  $('#lg').addEventListener('click',go);$('#nk').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
 }
 init();
 </script>
