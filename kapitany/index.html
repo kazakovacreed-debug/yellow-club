@@ -939,6 +939,9 @@ FEED['Елена Матвеева']='mateevalenok';IGW['Елена Матвее�
 const SIL={"Алёна Антипова":[65,38],"Динара Хисметова":[58,26],"Оксана Козелко":[61,31],"Иван Коновалов":[55,22],"Екатерина Далбашы":[42,23],"Ольга Панишева":[70,36],"Ольга Саханкова":[40,20],"Ирина Калашникова":[46,20],"Татьяна Сокол":[58,23],"Кристина Еске":[90,60],"Таня Хайретдинова":[43,23],"Мари Примак":[63,41],"Светлана Данилова":[40,21],"Аксана Алиева":[55,33],"Алина":[28,14],"Анастасия Цветкова":[39,27],"Анетта":[40,28],"Анна":[55,38],"Анна Лопатухина":[39,22],"Вероника Рожко":[40,30],"Евгений Рудаков":[30,23],"Елена Матвеева":[50,29],"Зафира Байшураева":[32,25],"Илья Гончаров":[27,13],"Ирина Алферова":[35,24],"Карина Демерчян":[54,27],"Марина Попова":[43,20],"Матвей Начинов":[55,37],"Мила Раевская":[47,29],"Наталья Швирикасова":[76,43],"Регина Валиева":[52,29],"Роман Ким":[50,34],"Таисия Дейнега":[42,18],"Юлия Жбанова":[29,12],"Юлия Комиссарова":[41,28],"Александр Овчаренко":[35,27],"Алеся Чирш":[82,58],"Анна Карелина":[32,13],"Вика Пашкова":[39,26],"Ильмира Тулбаева":[28,18],"Ксения Левакова":[29,18],"Елена":[57,36]};
 /* 05.12: Регина Валиева — основной Instagram @regina_dietolog (на 5.12, рилсы с 28.11) */
 FEED['Регина Валиева']='regina_dietolog';IGW['Регина Валиева']=[5370,18,1500000];BEST['Регина Валиева']=['DgaMBI-Im6w','regina_dietolog',1500000];delete GROW['Регина Валиева'];
+/* 05.12: кто предупредил Настю в личке, что не будет на созвоне (Telegram, 04–05.12) */
+const ABS={'Ирина Алферова':'не будет на созвоне — предупредила','Юлия Жбанова':'не будет на созвоне — предупредила: отпуск, посмотрит запись','Наталья Раскольникова':'не будет на созвоне — предупредила: командировка'};
+const absT=n=>ABS[n]?` <span class="abs">(${ABS[n]})</span>`:'';
 /* Рейтинги наставников по показателям: полоски, фото, раскрытие с текстом (по ОС Айрата 27.11) */
 (function(){
  document.querySelector('.howto')?.remove();
@@ -1021,13 +1024,14 @@ FEED['Регина Валиева']='regina_dietolog';IGW['Регина Вали
    return `<div class="blk"><div class="bh">📅 За неделю 28.11–05.12</div><p>Должны были решить <b>${w[0]}</b>: приняли решение идти дальше к цели <b>${w[1]}</b>, слились <b>${w[2]}</b>${w[3]?`, ещё решают ${w[3]}`:''}.</p><p style="color:var(--muted);font-size:13px">Декабрь на 05.12: срок у ${w[4]}, идут дальше ${w[5]}, слились ${w[6]}, ещё решают ${w[7]}. Неделя считана по декабрьскому сроку (хвост ноября 28–30.11 — в прошлом отчёте).</p></div>`+grp(`✅ Приняли решение идти дальше к цели — декабрь (${f('P').length})`,f('P'),'act')+grp(`❌ Слились — декабрь (${f('S').length})`,f('S'),'nact')+grp(`⏳ Ещё решают (${f('W').length+f('Z').length})`,[...f('W'),...f('Z')],'')+ig;}
   return ig;};
  function draw(k){const m=M.find(x=>x.k===k);const L=[...P].sort((a,b)=>{const x=m.v(a),y=m.v(b);if(x==null)return y==null?0:1;if(y==null)return -1;return m.asc?x-y:y-x});const mx=Math.max(1,...L.map(p=>m.v(p)||0));
-  rl.innerHTML=`<p class="dsc">${m.d} ${k==='vids'?'':'Нажмите на человека — откроется подробно.'}</p>`+L.map((p,i)=>`<div class="rr${k==='vids'?' nc':''}" data-i="${P.indexOf(p)}"><div class="pos">${i+1}</div>${p.ava}<div class="who"><b>${p.n}</b><span>${p.team}</span></div><div class="bar"><i style="width:${Math.round(100*(m.v(p)||0)/mx)}%"></i></div><div class="val">${m.f(p)}</div></div><div class="rd${k==='cases'&&i===0?' open':''}">${det(p,k)}</div>`).join('');
+  rl.innerHTML=`<p class="dsc">${m.d} ${k==='vids'?'':'Нажмите на человека — откроется подробно.'}</p>`+L.map((p,i)=>`<div class="rr${k==='vids'?' nc':''}" data-i="${P.indexOf(p)}"><div class="pos">${i+1}</div>${p.ava}<div class="who"><b>${p.n}</b>${absT(p.n)}<span>${p.team}</span></div><div class="bar"><i style="width:${Math.round(100*(m.v(p)||0)/mx)}%"></i></div><div class="val">${m.f(p)}</div></div><div class="rd${k==='cases'&&i===0?' open':''}">${det(p,k)}</div>`).join('');
   box.querySelectorAll('.mx button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));}
  box.querySelector('.mx').addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.k);});
  rl.addEventListener('click',e=>{const r=e.target.closest('.rr');if(!r||r.classList.contains('nc'))return;const d=r.nextElementSibling;d.classList.toggle('open');d.querySelectorAll('.emb:empty').forEach(x=>{x.innerHTML=`<iframe src="https://www.instagram.com/reel/${x.dataset.code}/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe>`;});});
  draw('cases');};
  const ids=pid=>[...document.querySelectorAll('#'+pid+' article.card')].map(a=>a.id.slice(2).replace(/-/g,' '));
  const capN=ids('p-captains'),ivN=ids('p-ivan');
+ document.querySelectorAll('article.card').forEach(c=>{const n=c.id.slice(2).replace(/-/g,' ');const nm=c.querySelector('.nm');if(ABS[n]&&nm&&!nm.querySelector('.abs')){const rk=nm.querySelector('.rk');const sp=document.createElement('span');sp.className='abs';sp.textContent=' ('+ABS[n]+')';rk?nm.insertBefore(sp,rk):nm.appendChild(sp);}});
  build('p-mentors',MENT);build('p-captains',capN);build('p-ivan',ivN);
 })();
 const IDS=["mentors","captains","ivan"];
