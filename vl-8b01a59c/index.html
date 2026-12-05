@@ -352,9 +352,11 @@ function shareBtns(){
 }
 function showBoard(p,dreams,own){
   const link=BASE+'?v='+shareId;
-  $('#app').innerHTML=`${own?'<p style="text-align:center;font-weight:800;margin:6px 0 10px">💛 Сохранено! Вот твоя карта мечт</p>':''}${posterHTML(p,dreams)}${own&&shareId?shareBtns():''}
+  $('#app').innerHTML=`${own?'<p style="text-align:center;font-weight:800;margin:6px 0 10px">💛 Сохранено! Вот твоя карта мечт</p>':''}${posterHTML(p,dreams)}
+  <button type="button" class="btn dlb" id="dl" style="margin-top:14px">📥 Скачать картинкой</button>${own&&shareId?shareBtns():''}
   ${own?'<div class="links"><button type="button" id="ed">✏️ Изменить ответы</button></div>':''}`;
   scrollTo(0,0);
+  $('#dl').addEventListener('click',()=>downloadCollage(p,dreams));
   if(!own)return;
   $('#ed').addEventListener('click',()=>{render();scrollTo(0,0)});
   document.querySelectorAll('.sb').forEach(a=>a.addEventListener('click',()=>{const c=a.dataset.copy;if(c){navigator.clipboard?.writeText(c).catch(()=>{});toast('Текст со ссылкой скопирован — вставь в чат')}}));
@@ -366,6 +368,49 @@ async function viewBoard(v){
     showBoard(j.p,j.dreams||[],false);document.title=j.p.n+' — виш-лист 2027';
     $('#app').insertAdjacentHTML('beforeend','<p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">Виш-лист собран в Жёлтом клубе 💛</p>')}
   catch(e){$('#app').innerHTML='<div class="gate"><h1 class="gt" style="font-size:30px">Виш-лист 2027</h1><p>Карта мечт пока не собрана или ссылка неверная.</p></div>'}
+}
+/* ---------- коллаж «Фокус на целях 2027» для скачивания ---------- */
+function loadImg(u){return new Promise(ok=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u})}
+function cover(ctx,img,x,y,w,h){const r=Math.max(w/img.width,h/img.height),sw=w/r,sh=h/r;ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h)}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function wrap(ctx,t,maxW,maxL){const w=String(t).split(/\s+/),L=[];let c='';for(const x of w){const n=c?c+' '+x:x;if(ctx.measureText(n).width>maxW&&c){L.push(c);c=x}else c=n}if(c)L.push(c);if(L.length>maxL){L.length=maxL;L[maxL-1]=L[maxL-1].replace(/\s*\S*$/,'')+'…'}return L}
+async function makeCollage(p,dreams){
+  try{await document.fonts.load('900 40px Inter');await document.fonts.load('800 20px Inter');await document.fonts.load('600 20px Inter')}catch(e){}
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#F8EEEB';x.fillRect(0,0,W,H);
+  let g=x.createRadialGradient(W*.92,-80,0,W*.92,-80,900);g.addColorStop(0,'#F6D9E8');g.addColorStop(1,'rgba(246,217,232,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(-80,0,0,-80,0,800);g.addColorStop(0,'#FBE3CF');g.addColorStop(1,'rgba(251,227,207,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const tg=x.createLinearGradient(60,0,W-60,0);tg.addColorStop(0,'#0B0838');tg.addColorStop(.45,'#7A2390');tg.addColorStop(.75,'#E0565A');tg.addColorStop(1,'#F2643A');
+  x.fillStyle=tg;x.textBaseline='alphabetic';let fs=110;do{x.font='900 '+fs+'px Inter, sans-serif';fs-=2}while(x.measureText('ФОКУС НА ЦЕЛЯХ').width>W-120&&fs>40);x.fillText('ФОКУС НА ЦЕЛЯХ',60,190);
+  x.font='900 200px Inter, sans-serif';x.fillText('2027',60,380);
+  x.save();x.translate(W-160,305);x.rotate(.14);x.fillStyle='#FFD21F';x.beginPath();x.arc(0,0,92,0,7);x.fill();x.fillStyle='#0B0838';x.textAlign='center';x.font='900 26px Inter, sans-serif';x.fillText('YELLOW',0,-12);x.fillText('CLUB',0,20);x.font='26px sans-serif';x.fillText('💛',0,54);x.restore();
+  const av=p.tg?await loadImg('https://wsrv.nl/?url=t.me/i/userpic/320/'+p.tg+'.jpg&w=240'):null;
+  x.save();x.beginPath();x.arc(120,480,56,0,7);x.closePath();x.fillStyle='#FFD21F';x.fill();x.beginPath();x.arc(120,480,50,0,7);x.clip();
+  if(av&&av.width>=50)cover(x,av,70,430,100,100);else{const ag=x.createLinearGradient(70,430,170,530);ag.addColorStop(0,'#F28C28');ag.addColorStop(1,'#6E2A9C');x.fillStyle=ag;x.fillRect(70,430,100,100);x.fillStyle='#fff';x.font='900 38px Inter, sans-serif';x.textAlign='center';x.fillText(p.ini||p.n[0],120,494)}
+  x.restore();x.textAlign='left';x.fillStyle='#1C1B22';x.font='800 44px Inter, sans-serif';x.fillText(p.n,200,472);x.fillStyle='#7A7480';x.font='600 28px Inter, sans-serif';x.fillText(p.r+' · '+p.t,200,514);
+  const ds=dreams.filter(dreamOk).slice().sort((a,b)=>a.date.localeCompare(b.date)).slice(0,12);
+  const cols=3,gap=18,top=580,bottom=1700,tw=(W-120-gap*(cols-1))/cols,rows=Math.max(1,Math.ceil(ds.length/cols)),th=Math.min(tw*1.25,(bottom-top-gap*(rows-1))/rows);
+  const imgs=await Promise.all(ds.map(d=>loadImg(d.img)));
+  const lastN=ds.length%cols||cols,lastStart=ds.length-lastN;
+  ds.forEach((d,i)=>{const inLast=i>=lastStart,tw2=inLast?(W-120-gap*(lastN-1))/lastN:tw,cx=60+(inLast?(i-lastStart)*(tw2+gap):(i%cols)*(tw+gap)),cy=top+Math.floor(i/cols)*(th+gap);const tw_=tw2;
+    x.save();rr(x,cx,cy,tw_,th,26);x.clip();const bg=x.createLinearGradient(cx,cy,cx+tw_,cy+th);bg.addColorStop(0,'#F28C28');bg.addColorStop(.55,'#E0475B');bg.addColorStop(1,'#6E2A9C');x.fillStyle=bg;x.fillRect(cx,cy,tw_,th);
+    if(imgs[i])cover(x,imgs[i],cx,cy,tw_,th);
+    const sh=x.createLinearGradient(0,cy+th*.4,0,cy+th);sh.addColorStop(0,'rgba(11,8,56,0)');sh.addColorStop(1,'rgba(11,8,56,.92)');x.fillStyle=sh;x.fillRect(cx,cy,tw_,th);
+    x.fillStyle='#fff';x.font='800 27px Inter, sans-serif';const L=wrap(x,d.t,tw_-28,2);const by=cy+th-18-(num(d.cost)?34:0);L.reverse().forEach((l,k)=>x.fillText(l,cx+14,by-k*32));
+    if(num(d.cost)){x.font='600 23px Inter, sans-serif';x.fillStyle='rgba(255,255,255,.9)';x.fillText(rub(num(d.cost))+' ₽',cx+14,cy+th-18)}
+    x.font='900 20px Inter, sans-serif';const dt=fmtMs(d.date).toUpperCase(),dw=x.measureText(dt).width+22;rr(x,cx+12,cy+12,dw,34,17);x.fillStyle='#FFD21F';x.fill();x.fillStyle='#0B0838';x.fillText(dt,cx+23,cy+36);
+    x.restore()});
+  x.fillStyle='#FFD21F';x.fillRect(0,1740,W,180);x.fillStyle='#0B0838';x.textAlign='center';x.font='900 76px Inter, sans-serif';x.fillText('ДОСТИГАЯ МЕЧТЫ',W/2,1835);x.font='800 28px Inter, sans-serif';x.fillText('ВМЕСТЕ С ЖЁЛТЫМ КЛУБОМ 💛',W/2,1885);
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));
+}
+async function downloadCollage(p,dreams){
+  const b=$('#dl');b.disabled=true;b.textContent='Собираю картинку…';
+  try{const blob=await makeCollage(p,dreams);if(!blob)throw 0;const name='Фокус на целях 2027 — '+p.n+'.jpg';const file=new File([blob],name,{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){await navigator.share({files:[file],title:'Фокус на целях 2027'}).catch(()=>{})}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+    toast('Картинка готова 💛')}
+  catch(e){toast('Не получилось собрать картинку, попробуй ещё раз')}
+  b.disabled=false;b.textContent='📥 Скачать картинкой';
 }
 init();
 </script>
