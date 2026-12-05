@@ -201,7 +201,7 @@ async function init(){
   if(q.get('v'))return viewBoard(q.get('v'));
   key=q.get('k')||'';
   if(key){const h=await sha(key);me=PEOPLE.find(p=>p.h===h);if(me)AUTH={k:key}}
-  if(!me){const t=getTok();if(t){me=PEOPLE.find(p=>p.h===t.split('.')[0]);if(me)AUTH={t}}}
+  if(!me){const t=getTok();if(t){const p=PEOPLE.find(p=>p.h===t.split('.')[0]);if(p)return confirmMe(p,t)}}
   if(!me)return loginScreen();
   return start();
 }
@@ -474,6 +474,15 @@ function togglePlay(){
   if(!AU){AU=new Audio('assets/nastroy-airat.mp3');AU.preload='auto';AU.addEventListener('ended',()=>{$('#pi').textContent='↺';$('#pt').textContent='Готово 💛 Теперь запиши, что почувствовал(а)';setRing(1);setTimeout(()=>ambientStop(4),3500)})}
   if(AU.paused){ambientStart();setTimeout(()=>AU&&AU.play().catch(()=>{}),AU.currentTime>0?300:2500);$('#pi').textContent='❚❚';cancelAnimationFrame(raf);tick()}
   else{AU.pause();ambientStop(1);$('#pi').textContent='▶';$('#pt').textContent='На паузе — нажми, чтобы продолжить'}
+}
+function confirmMe(p,t){
+  $('#app').innerHTML=`<div class="hero"><h1 class="gt">Мой виш-лист 2027</h1></div>
+  <section style="text-align:center;padding:28px 18px"><div style="display:flex;justify-content:center;margin-bottom:12px"><div style="transform:scale(1.6);margin:14px">${avaHTML(p)}</div></div>
+   <h2 style="font-size:22px;justify-content:center">Это ты?</h2><p style="font-size:18px;font-weight:800;margin:8px 0 2px">${esc(p.n)}</p><p class="why" style="margin:0 0 18px">${esc(p.r)} · ${esc(p.t)}</p>
+   <button class="btn" id="yes" type="button">Да, это я ✨</button>
+   <button type="button" id="no" style="margin-top:12px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px;font:inherit;font-weight:800;cursor:pointer">Нет, войти другим человеком</button></section>`;
+  $('#yes').onclick=()=>{me=p;AUTH={t};start()};
+  $('#no').onclick=()=>{setTok('');loginScreen()};
 }
 function loginScreen(){
   const list=PEOPLE.slice();
