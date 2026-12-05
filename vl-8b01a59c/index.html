@@ -100,6 +100,21 @@ input[type=date],input[type=month]{min-height:48px}
 .dream .body{padding:0 12px 14px}
 .dream .f{margin-top:10px}
 .dream .dd{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tune .lead2{font-size:17px;font-weight:600;margin:6px 0 14px}
+.player{display:flex;gap:14px;align-items:center;background:var(--man);color:#fff;border-radius:22px;padding:14px;position:relative;overflow:hidden}
+.player:before{content:'';position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--grad);opacity:.5;filter:blur(30px)}
+.pbtn{position:relative;flex:none;width:76px;height:76px;border-radius:50%;border:0;padding:0;cursor:pointer;background:center/cover;box-shadow:0 0 0 4px var(--y)}
+.pbtn i{position:absolute;inset:0;border-radius:50%;background:rgba(11,8,56,.45);display:grid;place-items:center;font-style:normal;font-size:28px;color:#fff}
+.pbtn svg{position:absolute;inset:-8px;width:92px;height:92px;transform:rotate(-90deg)}
+.pinfo{position:relative}
+.pinfo b{display:block;font-size:17px;font-weight:800}
+.pinfo span{font-size:13px;opacity:.8}
+.wins{margin-top:6px}
+.wins .f{margin-top:10px}
+.f>span.wn{display:flex;gap:10px;align-items:center;margin:0}
+.f>span.wn input{flex:1}
+.tune h2{font-size:20px}
+.wn em{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:var(--y);color:#0B0838;display:grid;place-items:center;font-weight:900}
 .send{position:fixed;left:0;right:0;bottom:0;padding:22px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);z-index:6}
 .send .in{max-width:720px;margin:0 auto}
 .btn{width:100%;border:0;border-radius:18px;background:var(--grad);color:#fff;font:inherit;font-weight:900;font-size:17px;padding:16px;cursor:pointer;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 12px 24px -14px rgba(224,71,91,.8)}
@@ -162,7 +177,7 @@ let key='',me=null,state=null,shareId='';
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
 function avaHTML(p){return `<div class="ava">${esc(p.ini||(p.n||'?')[0])}${p.tg?`<img src="https://t.me/i/userpic/320/${esc(p.tg)}.jpg" alt="" onerror="this.remove()" onload="if(this.naturalWidth<50)this.remove()">`:''}</div>`}
-function blank(){return{dreams:Array.from({length:MIN_D},blankD),now:'',on:'',m:'',mDate:'',y:'',want:'',fol:me.fol||'',fg:'',fgDate:'',goals:[{area:'',what:'',from:'',to:'',unit:'',date:'',step:'',help:''}]}}
+function blank(){return{wins:['','',''],dreams:Array.from({length:MIN_D},blankD),now:'',on:'',m:'',mDate:'',y:'',want:'',fol:me.fol||'',fg:'',fgDate:'',goals:[{area:'',what:'',from:'',to:'',unit:'',date:'',step:'',help:''}]}}
 const LS=()=>'vl-'+key;
 function saveLocal(){try{localStorage.setItem(LS(),JSON.stringify(state))}catch(e){}}
 function loadLocal(){try{return JSON.parse(localStorage.getItem(LS())||'null')}catch(e){return null}}
@@ -232,6 +247,13 @@ function render(){
   </div>
   <div class="bar"><div class="t"><i id="pg"></i></div><div class="l"><span id="pgl">Заполнено 0%</span><span id="sv"></span></div></div>
   <form id="f" novalidate>
+  <section class="tune"><h2><span class="n">✦</span>Немного настроимся</h2>
+   <p class="lead2">Чтобы точно вспомнить, о чём ты мечтаешь 💛</p>
+   <div class="player"><button type="button" class="pbtn" id="pb" aria-label="Слушать настрой" style="background-image:url(assets/airat.jpg)"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="42" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/><circle id="pr" cx="46" cy="46" r="42" fill="none" stroke="#FFD21F" stroke-width="4" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/></svg><i id="pi">▶</i></button>
+   <div class="pinfo"><b>Настрой от Айрата</b><span id="pt">1 минута · надень наушники 🎧</span></div></div>
+   <div class="wins"><p class="why" style="margin-top:16px"><b style="color:var(--ink)">3 твои победы 2026 года.</b> Что получилось, чем гордишься? Это видишь только ты — в общую таблицу не попадает.</p>
+   ${[0,1,2].map(i=>`<label class="f" data-f="w${i}"><span class="wn"><em>${i+1}</em><input data-k="w${i}" value="${esc((state.wins||[])[i]||'')}" placeholder="${['Запустила свою команду','Первые 10 000 подписчиков','Перестала бояться камеры'][i]}"></span></label>`).join('')}</div>
+  </section>
   <section><h2><span class="n">1</span>Карта мечт <span class="dcount" id="dc"></span></h2>
    <p class="why">Минимум 10 мечт. У каждой — картинка, когда и сколько стоит (если мечта не про деньги — поставь 0). Хочешь больше — жми «Ещё мечта».</p>
    <p class="how"><b>Картинка из Pinterest:</b> открой пин → «Поделиться» → «Копировать ссылку» → вставь в поле под картинкой. Или сохрани картинку на телефон и нажми «📷 Фото».</p>
@@ -259,8 +281,8 @@ function render(){
   bind();progress();calc();
 }
 
-function setPath(path,val){const m=path.match(/^([gd])(\d+)\.(\w+)$/);if(m)(m[1]==='g'?state.goals:state.dreams)[+m[2]][m[3]]=val;else state[path]=val}
-function getPath(path){const m=path.match(/^([gd])(\d+)\.(\w+)$/);return m?(m[1]==='g'?state.goals:state.dreams)[+m[2]]?.[m[3]]:state[path]}
+function setPath(path,val){const w=path.match(/^w(\d)$/);if(w){state.wins=state.wins||['','',''];state.wins[+w[1]]=val;return}const m=path.match(/^([gd])(\d+)\.(\w+)$/);if(m)(m[1]==='g'?state.goals:state.dreams)[+m[2]][m[3]]=val;else state[path]=val}
+function getPath(path){const w=path.match(/^w(\d)$/);if(w)return (state.wins||[])[+w[1]];const m=path.match(/^([gd])(\d+)\.(\w+)$/);return m?(m[1]==='g'?state.goals:state.dreams)[+m[2]]?.[m[3]]:state[path]}
 function touch(){state._local=1;saveLocal();progress();const s=$('#sv');if(s)s.textContent='черновик сохранён ✓'}
 
 function setPic(i,url,load){const el=document.querySelector(`[data-pic="${i}"]`);if(!el)return;el.classList.toggle('load',!!load);if(url){el.querySelector('img')?.remove();el.querySelector('.ph')?.remove();el.insertAdjacentHTML('beforeend',`<img src="${esc(url)}" alt="">`);el.closest('.imgf').classList.remove('bad')}}
@@ -301,6 +323,7 @@ function bind(){
   $('#addg')?.addEventListener('click',()=>{state.goals.push(blank().goals[0]);touch();render();document.querySelector('.goal:last-child')?.scrollIntoView({block:'center'})});
   $('#addd')?.addEventListener('click',()=>{state.dreams.push(blankD());touch();render();document.querySelector('.dream:last-child')?.scrollIntoView({block:'center'})});
   $('#go').addEventListener('click',submit);
+  $('#pb')?.addEventListener('click',togglePlay);
 }
 function calc(){const el=$('#mc');if(!el)return;const now=num(state.now),m=num(state.m);if(now&&m){el.style.display='block';const x=m/now;el.textContent=x>=1?`🚀 Рост в ${(Math.round(x*10)/10).toString().replace('.',',')} раза: с ${fmt(now)} до ${fmt(m)} ₽ в месяц`:'Цель меньше, чем сейчас — проверь цифры'}else el.style.display='none'}
 
@@ -410,6 +433,33 @@ async function downloadCollage(p,dreams){
     toast('Картинка готова 💛')}
   catch(e){toast('Не получилось собрать картинку, попробуй ещё раз')}
   b.disabled=false;b.textContent='📥 Скачать картинкой';
+}
+/* ---------- настрой: голос Айрата + спокойный фон (Web Audio) ---------- */
+let AU=null,AC=null,AMB=null,raf=0;
+function ambientStart(){
+  AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();
+  const t0=AC.currentTime,out=AC.createGain();out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(.16,t0+3);
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;
+  const dl=AC.createDelay(2);dl.delayTime.value=.42;const fb=AC.createGain();fb.gain.value=.38;dl.connect(fb);fb.connect(dl);
+  lp.connect(out);lp.connect(dl);dl.connect(out);out.connect(AC.destination);
+  const F=n=>440*Math.pow(2,(n-69)/12);
+  const CH=[[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,59,66]];
+  const nodes=[];let t=t0;
+  for(let k=0;k<12;k++){const ch=CH[k%4];ch.forEach(n=>{['sine','triangle'].forEach((w,j)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=w;o.frequency.value=F(n)*(j?1.003:1);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(j?.018:.03,t+2.5);g.gain.setValueAtTime(j?.018:.03,t+6);g.gain.linearRampToValueAtTime(0,t+8.6);
+      o.connect(g);g.connect(lp);o.start(t);o.stop(t+8.8);nodes.push(o)})});t+=8}
+  const PENT=[72,74,76,79,81,84,86,88];let ct=t0+2;
+  while(ct<t0+96){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=F(PENT[Math.floor(Math.random()*PENT.length)]);
+    g.gain.setValueAtTime(0,ct);g.gain.linearRampToValueAtTime(.045,ct+.02);g.gain.exponentialRampToValueAtTime(.0005,ct+3.2);o.connect(g);g.connect(lp);o.start(ct);o.stop(ct+3.4);nodes.push(o);ct+=2+Math.random()*2.5}
+  AMB={out,nodes};
+}
+function ambientStop(fade){if(!AMB||!AC)return;const t=AC.currentTime,g=AMB.out.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+(fade||1.5));const a=AMB;setTimeout(()=>{a.nodes.forEach(n=>{try{n.stop()}catch(e){}});a.out.disconnect()},(fade||1.5)*1000+200);AMB=null}
+function setRing(p){const r=$('#pr');if(r)r.style.strokeDashoffset=264*(1-p)}
+function tick(){if(!AU)return;setRing(AU.duration?AU.currentTime/AU.duration:0);const left=Math.max(0,Math.ceil((AU.duration||60)-AU.currentTime));const pt=$('#pt');if(pt&&!AU.paused)pt.textContent='Слушаем… осталось '+left+' сек';raf=requestAnimationFrame(tick)}
+function togglePlay(){
+  if(!AU){AU=new Audio('assets/nastroy-airat.mp3');AU.preload='auto';AU.addEventListener('ended',()=>{$('#pi').textContent='↺';$('#pt').textContent='Готово 💛 Теперь запиши, что почувствовал(а)';setRing(1);setTimeout(()=>ambientStop(4),3500)})}
+  if(AU.paused){ambientStart();setTimeout(()=>AU&&AU.play().catch(()=>{}),AU.currentTime>0?300:2500);$('#pi').textContent='❚❚';cancelAnimationFrame(raf);tick()}
+  else{AU.pause();ambientStop(1);$('#pi').textContent='▶';$('#pt').textContent='На паузе — нажми, чтобы продолжить'}
 }
 init();
 </script>
