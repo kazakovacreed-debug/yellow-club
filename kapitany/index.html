@@ -944,6 +944,10 @@ const ABS={'Ирина Алферова':'не будет на созвоне �
 const absT=n=>ABS[n]?` <span class="abs">(${ABS[n]})</span>`:'';
 /* 05.12: Александр Овчаренко — Instagram @mtm54_kuhni (на 5.12, рилсы с 28.11) */
 FEED['Александр Овчаренко']='mtm54_kuhni';IGW['Александр Овчаренко']=[13326,6,24900];BEST['Александр Овчаренко']=['DgdGwOWNTVk','mtm54_kuhni',24900];delete GROW['Александр Овчаренко'];
+/* 05.12 09:00: Алёна Антипова — лента @stylist_aalena переснята, рилсы с 28.11 по 5.12 */
+IGW['Алёна Антипова']=[IGW['Алёна Антипова'][0],21,4442];BEST['Алёна Антипова']=['DgiFb4IB6mJ','stylist_aalena',4442];
+/* дата снимка ленты по аккаунту (остальные — 1.12) */
+const FDATE={'stylist_aalena':'5.12','tati.sokol.zumba':'5.12','fitan_ya':'5.12','mateevalenok':'5.12','regina_dietolog':'5.12','mtm54_kuhni':'5.12'};
 /* Рейтинги наставников по показателям: полоски, фото, раскрытие с текстом (по ОС Айрата 27.11) */
 (function(){
  document.querySelector('.howto')?.remove();
@@ -1017,7 +1021,7 @@ FEED['Александр Овчаренко']='mtm54_kuhni';IGW['Алексан�
   if(k==='cases') return cs(p)+ig;
   if(k==='fol'){const g=GROW[p.n];let gt='';if(g){const d=g[1]-g[0];gt=g[2]?`${d>0?'+':''}${d.toLocaleString('ru-RU')} подписчиков с 27.11`:`≈ ${d>=0?'+':'−'}${K2(Math.abs(d))} с 27.11 (у больших аккаунтов Instagram показывает число с округлением)`;}
    return `<div class="blk"><div class="bh">👥 Подписчики</div><p><b>${K(p.fol)}</b> сейчас (05.12). ${gt||'Прирост посчитаем со следующего отчёта: точка отсчёта — 27.11.'}</p><p style="color:var(--muted);font-size:13px">Instagram не показывает историю подписчиков, поэтому точный прирост за неделю будем считать по субботним срезам.</p></div>`+ig;}
-  if(k==='reels'){const u=FEED[p.n];return `<div class="blk"><div class="bh">🎬 ${p.reelsT} Reels с 28.11 по 05.12 · лента (снимок 1.12)</div>${u?`<a href="https://www.instagram.com/${u}/reels/" target="_blank" rel="noopener"><img class="feed" src="assets/feeds/${u}.jpg" alt="Лента @${u}" loading="lazy"></a><p style="font-size:13px;color:var(--muted)">Нажмите на ленту — откроется @${u} в Instagram.</p>`:'<p>Instagram капитана не нашли.</p>'}</div>`+ig;}
+  if(k==='reels'){const u=FEED[p.n];return `<div class="blk"><div class="bh">🎬 ${p.reelsT} Reels с 28.11 по 05.12 · лента (снимок ${FDATE[FEED[p.n]]||'1.12'})</div>${u?`<a href="https://www.instagram.com/${u}/reels/" target="_blank" rel="noopener"><img class="feed" src="assets/feeds/${u}.jpg?d=${FDATE[u]||1}" alt="Лента @${u}" loading="lazy"></a><p style="font-size:13px;color:var(--muted)">Нажмите на ленту — откроется @${u} в Instagram.</p>`:'<p>Instagram капитана не нашли.</p>'}</div>`+ig;}
   if(k==='best'){const b=BEST[p.n];if(!b)return `<div class="blk"><div class="bh">🔥 Лучший Reels</div><p>${IGW[p.n]&&IGW[p.n][1]==='н/д'?'Instagram недоступен — нет данных.':'С 28.11 новых Reels не было.'}</p></div>`+ig;
    return `<div class="blk"><div class="bh">🔥 Лучший Reels недели${b[2]?` — ${K(b[2])} просмотров`:' (просмотры скрыты)'}</div><div class="emb" data-code="${b[0]}"></div><p><a href="https://www.instagram.com/reel/${b[0]}/" target="_blank" rel="noopener">Открыть в Instagram @${b[1]} →</a></p></div>`+ig;}
   if(k==='norm'){const A=ACT[p.n]||[[],[]];return `<div class="blk"><div class="bh">🏃 Активность: ${p.norm} из ${p.part} выполняют норму по видео (админка, 30 дней)</div><p style="font-size:13px;color:var(--muted)">Ниже — все участники команды из админки по баллам бота-счётчика роликов. Нажмите на ник — откроется Telegram.</p></div>`+grp(`✅ Активные — есть баллы (${A[0].length})`,A[0].map(([n,b])=>tg(n,b+' баллов')),'act')+grp(`💤 Неактивные — 0 баллов (${A[1].length})`,A[1].map(n=>tg(n,'')),'nact')+ig;}
