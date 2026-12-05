@@ -120,9 +120,8 @@ input[type=date],input[type=month]{min-height:48px}
 .bc .tx{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 10px;background:linear-gradient(transparent,rgba(11,8,56,.9));color:#fff;font-size:12px}
 .bc .tx b{display:block;font-size:14px;line-height:1.2;margin-bottom:3px;font-weight:800}
 .bc .dt{position:absolute;left:8px;top:8px;background:var(--y);color:#0B0838;font-size:11px;font-weight:900;padding:3px 8px;border-radius:999px;text-transform:uppercase}
-.slogan{background:var(--y);color:#0B0838;text-align:center;padding:18px 12px 16px}
-.slogan b{display:block;font-size:clamp(26px,7vw,40px);font-weight:900;text-transform:uppercase;line-height:1}
-.slogan span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.slogan{padding:6px 18px 22px;text-align:center}
+.slogan b{display:block;background:var(--y);color:#0B0838;border-radius:999px;padding:18px 16px;font-size:clamp(24px,6.5vw,36px);font-weight:900;text-transform:uppercase;line-height:1;box-shadow:0 12px 24px -12px rgba(200,150,0,.8)}
 .share{margin:18px 0 0;background:var(--card);border-radius:24px;padding:18px 16px}
 .share h2{font-size:22px}
 .share .why{color:var(--mut);font-size:14px;margin:6px 0 10px}
@@ -336,7 +335,7 @@ function posterHTML(p,dreams){
    <div class="me">${avaHTML(p)}<div><b>${esc(p.n)}</b><span>${esc(p.r)} · ${esc(p.t)}</span></div></div></div>
    <div class="sum"><div><b>${ds.length}</b>мечт</div><div><b>${total?rub(total):'—'}</b>₽ на мечты</div><div><b>${ds.length?esc(fmtMs(ds[ds.length-1].date)):'—'}</b>финиш</div></div>
    <div class="board">${ds.map(d=>`<div class="bc"><div class="i" style="background-image:url('${esc(d.img)}')"></div><span class="dt">${esc(fmtMs(d.date))}</span><div class="tx"><b>${esc(d.t)}</b>${num(d.cost)?fmt(num(d.cost))+' ₽':'бесценно 💛'}</div></div>`).join('')}</div>
-   <div class="slogan"><b>Достигая мечты</b><span>вместе с Жёлтым клубом 💛</span></div></div>`;
+   <div class="slogan"><b>Достигай мечты</b></div></div>`;
 }
 function shareBtns(){
   const link=BASE+'?v='+shareId,first=me.n.split(' ')[0];
@@ -400,7 +399,7 @@ async function makeCollage(p,dreams){
     if(num(d.cost)){x.font='600 23px Inter, sans-serif';x.fillStyle='rgba(255,255,255,.9)';x.fillText(rub(num(d.cost))+' ₽',cx+14,cy+th-18)}
     x.font='900 20px Inter, sans-serif';const dt=fmtMs(d.date).toUpperCase(),dw=x.measureText(dt).width+22;rr(x,cx+12,cy+12,dw,34,17);x.fillStyle='#FFD21F';x.fill();x.fillStyle='#0B0838';x.fillText(dt,cx+23,cy+36);
     x.restore()});
-  x.fillStyle='#FFD21F';x.fillRect(0,1740,W,180);x.fillStyle='#0B0838';x.textAlign='center';x.font='900 76px Inter, sans-serif';x.fillText('ДОСТИГАЯ МЕЧТЫ',W/2,1835);x.font='800 28px Inter, sans-serif';x.fillText('ВМЕСТЕ С ЖЁЛТЫМ КЛУБОМ 💛',W/2,1885);
+  x.save();x.shadowColor='rgba(200,150,0,.45)';x.shadowBlur=30;x.shadowOffsetY=12;rr(x,60,1745,W-120,130,65);x.fillStyle='#FFD21F';x.fill();x.restore();x.fillStyle='#0B0838';x.textAlign='center';x.textBaseline='middle';x.font='900 72px Inter, sans-serif';x.fillText('ДОСТИГАЙ МЕЧТЫ',W/2,1812);x.textBaseline='alphabetic';
   return new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));
 }
 async function downloadCollage(p,dreams){
