@@ -29,7 +29,7 @@ h1,h2{font-weight:900;text-transform:uppercase;margin:0}
 .gt{background:var(--title);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero{position:relative;padding:8px 0 4px}
 .badge{position:absolute;right:0;top:0;width:74px;height:74px;border-radius:50%;background:var(--y);display:grid;place-items:center;text-align:center;font-weight:900;font-size:11px;line-height:1.05;color:#0B0838;box-shadow:0 10px 24px -12px rgba(200,150,0,.7);transform:rotate(8deg)}
-.hero h1{font-size:clamp(34px,9vw,58px);line-height:1.04;padding:62px 0 6px;letter-spacing:-.01em}
+.hero h1{font-size:clamp(34px,9vw,58px);line-height:1.04;padding:18px 0 6px;letter-spacing:-.01em}
 .me{display:flex;gap:12px;align-items:center;margin-top:10px}
 .ava{width:58px;height:58px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:900;flex:none;overflow:hidden;position:relative;box-shadow:0 0 0 3px var(--y)}
 .ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -135,7 +135,7 @@ input[type=date],input[type=month]{min-height:48px}
 .poster{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(11,8,56,.5);margin-top:10px}
 .poster .top{padding:22px 18px 8px;position:relative}
 .poster .badge{top:16px;right:16px;width:62px;height:62px;font-size:10px}
-.poster h1{font-size:clamp(28px,8vw,46px);line-height:1.04;padding-right:72px}
+.poster h1{font-size:clamp(28px,8vw,46px);line-height:1.04}
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 18px 4px}
 .sum div{background:var(--bg);border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;color:var(--mut)}
 .sum b{display:block;font-size:18px;color:var(--ink);font-weight:900}
@@ -253,15 +253,10 @@ function goalHTML(g,i){
 
 function render(){
   $('#app').innerHTML=`
-  <div class="hero"><div class="badge">YELLOW<br>CLUB<br>💛</div>
+  <div class="hero">
    <h1 class="gt">Мой виш-лист 2027</h1>
    <div class="me">${avaHTML(me)}<div><b>${esc(me.n)}</b><span>${esc(me.r)} · ${esc(me.t)}</span>${AUTH.t?'<a href="#" id="lo" style="display:block;font-size:13px;color:var(--mut);margin-top:2px">Это не я — выйти</a>':''}</div></div></div>
-  <div class="manifest">
-   <p class="big">Мы рождены, чтобы быть <em>счастливыми</em></p>
-   <p>Всё, что мы делаем в Жёлтом — рилсы, команды, запуски, — мы делаем ради одного: чтобы наши желания сбывались.</p>
-   <p>Что сделает тебя счастливым? Пиши самое crazy — мы не осуждаем. Кем хочешь стать, где оказаться, как выглядеть, что купить, кого обнять — всё сюда.</p>
-   <div class="tags"><span>🏝 где жить</span><span>✈️ куда поехать</span><span>💎 что купить</span><span>💪 каким стать</span><span>❤️ с кем быть</span><span>🚀 чего достичь</span></div>
-   <p class="sm">Пиши в своём темпе — всё сохраняется само. В конце соберём твою карту мечт, которой можно поделиться.</p>
+  <div class="manifest"><p class="big" style="margin:0">Мы рождены, чтобы быть <em>счастливыми</em></p>
   </div>
   <div class="bar"><div class="t"><i id="pg"></i></div><div class="l"><span id="pgl">Заполнено 0%</span><span id="sv"></span></div></div>
   <form id="f" novalidate>
@@ -372,7 +367,7 @@ async function submit(){
 function posterHTML(p,dreams){
   const ds=dreams.filter(dreamOk).slice().sort((a,b)=>a.date.localeCompare(b.date));
   const total=ds.reduce((x,d)=>x+num(d.cost),0);
-  return `<div class="poster" id="poster"><div class="top"><div class="badge">YELLOW<br>CLUB<br>💛</div>
+  return `<div class="poster" id="poster"><div class="top">
    <h1 class="gt">Мой идеальный виш-лист 2027</h1>
    <div class="me">${avaHTML(p)}<div><b>${esc(p.n)}</b><span>${esc(p.r)} · ${esc(p.t)}</span></div></div></div>
    <div class="sum"><div><b>${ds.length}</b>мечт</div><div><b>${total?rub(total):'—'}</b>₽ на мечты</div><div><b>${ds.length?esc(fmtMs(ds[ds.length-1].date)):'—'}</b>финиш</div></div>
@@ -424,7 +419,7 @@ async function makeCollage(p,dreams){
   const tg=x.createLinearGradient(60,0,W-60,0);tg.addColorStop(0,'#0B0838');tg.addColorStop(.45,'#7A2390');tg.addColorStop(.75,'#E0565A');tg.addColorStop(1,'#F2643A');
   x.fillStyle=tg;x.textBaseline='alphabetic';let fs=110;do{x.font='900 '+fs+'px Inter, sans-serif';fs-=2}while(x.measureText('ФОКУС НА ЦЕЛЯХ').width>W-120&&fs>40);x.fillText('ФОКУС НА ЦЕЛЯХ',60,190);
   x.font='900 200px Inter, sans-serif';x.fillText('2027',60,380);
-  x.save();x.translate(W-160,305);x.rotate(.14);x.fillStyle='#FFD21F';x.beginPath();x.arc(0,0,92,0,7);x.fill();x.fillStyle='#0B0838';x.textAlign='center';x.font='900 26px Inter, sans-serif';x.fillText('YELLOW',0,-12);x.fillText('CLUB',0,20);x.font='26px sans-serif';x.fillText('💛',0,54);x.restore();
+  
   const av=p.tg?await loadImg('https://wsrv.nl/?url=t.me/i/userpic/320/'+p.tg+'.jpg&w=240'):null;
   x.save();x.beginPath();x.arc(120,480,56,0,7);x.closePath();x.fillStyle='#FFD21F';x.fill();x.beginPath();x.arc(120,480,50,0,7);x.clip();
   if(av&&av.width>=50)cover(x,av,70,430,100,100);else{const ag=x.createLinearGradient(70,430,170,530);ag.addColorStop(0,'#F28C28');ag.addColorStop(1,'#6E2A9C');x.fillStyle=ag;x.fillRect(70,430,100,100);x.fillStyle='#fff';x.font='900 38px Inter, sans-serif';x.textAlign='center';x.fillText(p.ini||p.n[0],120,494)}
@@ -482,9 +477,9 @@ function togglePlay(){
 }
 function loginScreen(){
   const list=PEOPLE.slice();
-  $('#app').innerHTML=`<div class="hero"><div class="badge">YELLOW<br>CLUB<br>💛</div><h1 class="gt">Мой виш-лист 2027</h1></div>
-  <div class="manifest"><p class="big">Мы рождены, чтобы быть <em>счастливыми</em></p><p>Соберём твою карту мечт на 2027 год — с целями, датами и картинками. Найди себя в списке и подтверди ник в Telegram — так твоя карточка будет только твоей.</p></div>
-  <section class="login"><h2><span class="n">1</span>Найди себя</h2>
+  $('#app').innerHTML=`<div class="hero"><h1 class="gt">Мой виш-лист 2027</h1></div>
+  <div class="manifest"><p class="big" style="margin:0">Мы рождены, чтобы быть <em>счастливыми</em></p></div>
+  <section class="login"><h2><span class="n">1</span>Найди себя</h2><p class="why">И подтверди ник в Telegram — так карточка будет только твоей.</p>
    <input class="srch" id="q" placeholder="Начни вводить имя или команду" autocomplete="off">
    <div class="plist" id="pl"></div></section>
   <section class="login" id="step2" hidden><h2><span class="n">2</span>Подтверди ник</h2>
