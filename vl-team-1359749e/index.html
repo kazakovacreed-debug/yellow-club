@@ -228,7 +228,11 @@ async function start(){
   try{const j=await (await fetch(ENDPOINT+'?'+authQ())).json();
     if(j.error==='bad key'&&AUTH.t){setTok('');me=null;AUTH={};return loginScreen()}
     shareId=j.s||'';
-    if(j.data&&!state._local&&!document.querySelector('#f')?.dataset.touched){const y=scrollY;state=j.data;norm();render();scrollTo(0,y)}
+    const lt=hadLocal?String(state._ts||''):'',dt=j.draft&&j.draft.data?String(j.draft.at||''):'',st=j.data?String(j.updated||''):'';
+    let pick=null;
+    if(dt&&dt>lt&&dt>st)pick=Object.assign(j.draft.data,{_local:1,_ts:dt});
+    else if(st&&!(hadLocal&&state._local&&lt>=st)&&!(dt&&dt>st&&lt>=dt))pick=j.data;
+    if(pick&&!document.querySelector('#f')?.dataset.touched){const y=scrollY;state=pick;norm();saveLocal();render();scrollTo(0,y);if(pick._local){const s3=$('#sv');if(s3)s3.textContent='черновик восстановлен ✓'}}
     const s2=$('#sv');if(s2&&s2.textContent==='загружаю твои ответы…')s2.textContent='';
   }catch(e){const s2=$('#sv');if(s2)s2.textContent=''}
 }
@@ -315,7 +319,14 @@ function render(){
 
 function setPath(path,val){const w=path.match(/^w(\d)$/);if(w){state.wins=state.wins||['','',''];state.wins[+w[1]]=val;return}const m=path.match(/^([gd])(\d+)\.(\w+)$/);if(m)(m[1]==='g'?state.goals:state.dreams)[+m[2]][m[3]]=val;else state[path]=val}
 function getPath(path){const w=path.match(/^w(\d)$/);if(w)return (state.wins||[])[+w[1]];const m=path.match(/^([gd])(\d+)\.(\w+)$/);return m?(m[1]==='g'?state.goals:state.dreams)[+m[2]]?.[m[3]]:state[path]}
-function touch(){const f=$('#f');if(f)f.dataset.touched=1;state._local=1;saveLocal();progress();const s=$('#sv');if(s)s.textContent='черновик сохранён ✓'}
+let DT=0,DQ=0;
+function pushDraft(keep){clearTimeout(DT);if(!DQ||!AUTH||(!AUTH.k&&!AUTH.t))return;DQ=0;const data=Object.assign({},state);delete data._local;delete data._ts;
+  const body=JSON.stringify(Object.assign({},AUTH,{act:'draft',at:state._ts,data}));
+  const sv=t=>{const s=$('#sv');if(s)s.textContent=t};
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:!!keep&&body.length<60000}).then(r=>r.json()).then(j=>{if(j.ok&&!DQ)sv('сохранено ✓')}).catch(()=>{DQ=1;sv('сохранено на телефоне ✓');clearTimeout(DT);DT=setTimeout(()=>pushDraft(),15000)})}
+function touch(){const f=$('#f');if(f)f.dataset.touched=1;state._local=1;state._ts=new Date().toISOString();saveLocal();progress();const s=$('#sv');if(s)s.textContent='сохраняю…';DQ=1;clearTimeout(DT);DT=setTimeout(()=>pushDraft(),1500)}
+addEventListener('pagehide',()=>pushDraft(1));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')pushDraft(1)});
 
 function setPic(i,url,load){const el=document.querySelector(`[data-pic="${i}"]`);if(!el)return;el.classList.toggle('load',!!load);if(url){el.querySelector('img')?.remove();el.querySelector('.ph')?.remove();el.insertAdjacentHTML('beforeend',`<img src="${esc(url)}" alt="">`);el.closest('.imgf').classList.remove('bad')}}
 function picErr(i,msg){setPic(i,'',false);const f=document.querySelector(`[data-f="d${i}.img"]`);if(!f)return;f.classList.add('bad');f.querySelector(':scope>.msg').textContent=msg}
@@ -378,7 +389,7 @@ async function submit(){
   const first=validate();
   if(first){first.scrollIntoView({behavior:'smooth',block:'center'});const n=state.dreams.filter(dreamOk).length;$('#er').textContent=n<MIN_D?`Мечт готово ${n} из ${MIN_D} — осталось чуть-чуть 💛`:'Осталось заполнить отмеченные поля';return}
   const b=$('#go');b.disabled=true;b.textContent='Собираю карту…';$('#er').textContent='';
-  const data=Object.assign({},state);delete data._local;
+  const data=Object.assign({},state);delete data._local;delete data._ts;clearTimeout(DT);DQ=0;
   try{const j=await api({data});if(!j.ok)throw 0;shareId=j.s||shareId;state._local=0;saveLocal();showBoard(me,state.dreams,true)}
   catch(e){b.disabled=false;b.textContent='Собрать мою карту мечт ✨';$('#er').textContent='Не получилось отправить. Всё сохранено на телефоне — попробуй через минуту.'}
 }
