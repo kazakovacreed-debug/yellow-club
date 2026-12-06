@@ -125,6 +125,16 @@ input[type=date],input[type=month]{min-height:48px}
 .nick{display:flex;align-items:center;gap:0;margin-top:8px}
 .nick span{background:var(--soft);border:1.5px solid var(--line);border-right:0;border-radius:14px 0 0 14px;padding:12px 12px;font-weight:800}
 .nick input{border-radius:0 14px 14px 0}
+.tgbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:18px;padding:17px;background:#2AABEE;color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(42,171,238,.35);text-decoration:none}
+.tgbtn svg{width:24px;height:24px;flex:none}
+.tgsteps{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.tgsteps li{display:flex;gap:10px;align-items:center;font-size:15px}
+.tgsteps li b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px}
+.tgwait{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:14px;font-weight:700;color:var(--mut)}
+.spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:#2AABEE;border-radius:50%;animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.tgwait[hidden]{display:none}
+.alt{display:block;margin:16px auto 0;background:none;border:0;color:var(--mut);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
 .lerr{color:var(--err);font-size:14px;font-weight:600;margin-top:8px}
 .send{position:fixed;left:0;right:0;bottom:0;padding:22px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);z-index:6}
 .send .in{max-width:720px;margin:0 auto}
@@ -171,6 +181,7 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycbxubicSppRtLLjtSGhRyCHGm
 const PEOPLE=[{"h": "eefade63824591de377c0a41", "n": "Женя", "r": "Менеджер", "t": "«Жёлтый клуб»", "fol": 0, "tg": "", "ini": "Ж"}, {"h": "57b6963e1ca1ad258da1bafe", "n": "Сандра", "r": "Менеджер", "t": "«Жёлтый клуб»", "fol": 0, "tg": "", "ini": "С"}, {"h": "f409aded056385544f932d34", "n": "Арина", "r": "Менеджер", "t": "«Жёлтый клуб»", "fol": 0, "tg": "", "ini": "А"}];
 const STAFF=true;
 const TEAMCHAT='https://t.me/c/3841484076/999999';
+const BOT='yellow_wishlist_bot';
 const AIRAT=''; /* ник Айрата в Telegram без @; пусто — откроется выбор чата */
 const BASE=location.origin+location.pathname;
 const $=(s,r=document)=>r.querySelector(s);
@@ -202,6 +213,8 @@ function loadLocal(){try{return JSON.parse(localStorage.getItem(LS())||'null')}c
 async function init(){
   const q=new URLSearchParams(location.search);
   if(q.get('v'))return viewBoard(q.get('v'));
+  const ht=(location.hash.match(/[#&]t=([0-9a-f]{24}\.[0-9a-f]{32})/)||[])[1];
+  if(ht){setTok(ht);history.replaceState(null,'',location.pathname+location.search);const p=PEOPLE.find(p=>p.h===ht.split('.')[0]);if(p){me=p;AUTH={t:ht};return start()}}
   key=q.get('k')||'';
   if(key){const h=await sha(key);me=PEOPLE.find(p=>p.h===h);if(me)AUTH={k:key}}
   if(!me){const t=getTok();if(t){const p=PEOPLE.find(p=>p.h===t.split('.')[0]);if(p)return confirmMe(p,t)}}
@@ -496,7 +509,33 @@ function confirmMe(p,t){
   $('#yes').onclick=()=>{me=p;AUTH={t};start()};
   $('#no').onclick=()=>{setTok('');loginScreen()};
 }
+let POLL=null;
+function stopPoll(){if(POLL){clearTimeout(POLL.t);document.removeEventListener('visibilitychange',POLL.v);POLL=null}}
 function loginScreen(){
+  stopPoll();
+  const TG='<svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.3l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.6 2.6c.9-.3 1.7.2 1.3 1.7z"/></svg>';
+  $('#app').innerHTML=`<div class="hero"><h1 class="gt">Мой виш-лист 2027</h1></div>
+  <div class="manifest"><p class="big" style="margin:0">Мы рождены, чтобы быть <em>счастливыми</em></p></div>
+  <section class="login"><h2>Вход в один клик</h2><p class="why">Подтверди себя через Telegram — так карточка будет только твоей.</p>
+   <a class="tgbtn" id="tgb" href="#" target="_blank" rel="noopener">${TG}Войти через Telegram</a>
+   <ul class="tgsteps"><li><b>1</b>Откроется наш бот в Telegram</li><li><b>2</b>Нажми «Старт» (или «Запустить»)</li><li><b>3</b>Вернись сюда — карточка откроется сама</li></ul>
+   <div class="tgwait" id="tw" hidden><span class="spin"></span>Жду подтверждение из Telegram…</div>
+   <div class="lerr" id="te" style="text-align:center"></div>
+   <button class="alt" id="alt" type="button">Нет Telegram на этом устройстве? Войти по нику</button></section>`;
+  const n=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const url='https://t.me/'+BOT+'?start='+n;
+  $('#tgb').href=url;
+  const check=async()=>{if(!POLL)return;
+    try{const j=await (await fetch(ENDPOINT+'?poll='+n)).json();if(!POLL)return;
+      if(j.t){stopPoll();setTok(j.t);me=PEOPLE.find(p=>p.h===j.t.split('.')[0]);if(me){AUTH={t:j.t};scrollTo(0,0);return start()}}
+      if(j.e){$('#tw').hidden=true;$('#te').innerHTML=j.e==='nomatch'?'Не нашли @'+esc(j.u)+' в нашем списке. Напиши Насте <b>@kazakova_tg</b> — добавим 💛':'В Telegram не задано имя пользователя. Задай его (Настройки → Имя пользователя) и нажми кнопку ещё раз.';stopPoll();return}
+    }catch(e){}
+    if(POLL){POLL.k++;POLL.t=setTimeout(check,POLL.k>120?8000:2500)}};
+  $('#tgb').addEventListener('click',()=>{$('#te').textContent='';$('#tw').hidden=false;
+    if(!POLL){POLL={k:0,v:()=>{if(document.visibilityState==='visible'&&POLL){clearTimeout(POLL.t);check()}}};document.addEventListener('visibilitychange',POLL.v);POLL.t=setTimeout(check,3000)}});
+  $('#alt').onclick=()=>{stopPoll();nickScreen()};
+}
+function nickScreen(){
   const list=PEOPLE.slice();
   $('#app').innerHTML=`<div class="hero"><h1 class="gt">Мой виш-лист 2027</h1></div>
   <div class="manifest"><p class="big" style="margin:0">Мы рождены, чтобы быть <em>счастливыми</em></p></div>
@@ -507,7 +546,9 @@ function loginScreen(){
    <p class="why">Твой ник в Telegram: Настройки → Имя пользователя.</p>
    <div class="nick"><span>@</span><input id="nk" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nickname"></div>
    <div class="lerr" id="le"></div>
-   <button class="btn" id="lg" type="button" style="margin-top:14px">Открыть мой виш-лист ✨</button></section>`;
+   <button class="btn" id="lg" type="button" style="margin-top:14px">Открыть мой виш-лист ✨</button></section>
+  <button class="alt" id="back" type="button">← Войти через Telegram</button>`;
+  $('#back').onclick=()=>loginScreen();
   let sel=null;
   const draw=q=>{q=q.trim().toLowerCase();$('#pl').innerHTML=list.filter(p=>!q||(p.n+' '+p.t).toLowerCase().includes(q)).map(p=>`<button type="button" class="pi${sel===p?' sel':''}" data-h="${p.h}">${avaHTML(p)}<div><b>${esc(p.n)}</b><small>${esc(p.r)} · ${esc(p.t)}</small></div></button>`).join('')||'<p class="why">Никого не нашли. Напиши Насте @kazakova_tg</p>'};
   draw('');
