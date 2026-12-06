@@ -17,11 +17,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Есть ли пароль страницы
+        id: pw
+        run: echo "ok=${{ secrets.MAYAK_PW != '' }}" >> "$GITHUB_OUTPUT"
+      - if: steps.pw.outputs.ok != 'true'
+        run: echo "::notice::Добавь секрет MAYAK_PW (Settings → Secrets → Actions), тогда робот начнёт обновлять Маяк"
       - uses: actions/checkout@v4
+        if: steps.pw.outputs.ok == 'true'
       - uses: actions/setup-node@v4
+        if: steps.pw.outputs.ok == 'true'
         with:
           node-version: 22
       - name: Забрать цифры из источников
+        if: steps.pw.outputs.ok == 'true'
         working-directory: mayak
         env:
           MAYAK_PW: ${{ secrets.MAYAK_PW }}
@@ -32,11 +40,13 @@ jobs:
           ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
         run: node src/collect.mjs
       - name: Собрать страницу
+        if: steps.pw.outputs.ok == 'true'
         working-directory: mayak
         env:
           MAYAK_PW: ${{ secrets.MAYAK_PW }}
         run: node src/build.mjs
       - name: Сохранить, если что-то изменилось
+        if: steps.pw.outputs.ok == 'true'
         run: |
           git add mayak/data mk-f10440b722/index.html
           if git diff --cached --quiet; then echo "без изменений"; exit 0; fi
