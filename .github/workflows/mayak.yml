@@ -1,0 +1,44 @@
+name: Маяк — живые данные
+
+on:
+  schedule:
+    - cron: '17 * * * *'      # каждый час в :17
+  workflow_dispatch: {}        # кнопка «Run workflow» — обновить прямо сейчас
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mayak
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Забрать цифры из источников
+        working-directory: mayak
+        env:
+          MAYAK_PW: ${{ secrets.MAYAK_PW }}
+          SHEETS_URL: ${{ secrets.SHEETS_URL }}
+          SHEETS_KEY: ${{ secrets.SHEETS_KEY }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          ADMIN_URL: ${{ secrets.ADMIN_URL }}
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+        run: node src/collect.mjs
+      - name: Собрать страницу
+        working-directory: mayak
+        env:
+          MAYAK_PW: ${{ secrets.MAYAK_PW }}
+        run: node src/build.mjs
+      - name: Сохранить, если что-то изменилось
+        run: |
+          git add mayak/data mk-f10440b722/index.html
+          if git diff --cached --quiet; then echo "без изменений"; exit 0; fi
+          git -c user.name="mayak-bot" -c user.email="mayak-bot@users.noreply.github.com" commit -q -m "Маяк: живые данные $(TZ=Europe/Moscow date '+%d.%m %H:%M')"
+          git push -q

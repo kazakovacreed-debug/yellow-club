@@ -1,0 +1,15 @@
+{
+  "name": "mayak",
+  "private": true,
+  "type": "module",
+  "description": "Маяк — навигатор Жёлтого клуба: сборка страницы и живые данные",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "collect": "node src/collect.mjs",
+    "build": "node src/build.mjs",
+    "update": "node src/collect.mjs && node src/build.mjs",
+    "open": "node src/vault.mjs open",
+    "seal": "node src/vault.mjs seal",
+    "test": "node src/test.mjs"
+  }
+}
