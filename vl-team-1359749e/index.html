@@ -201,7 +201,7 @@ let key='',me=null,state=null,shareId='',AUTH={};
 
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
-function avaHTML(p){return `<div class="ava">${esc(p.ini||(p.n||'?')[0])}${p.tg?`<img src="https://t.me/i/userpic/320/${esc(p.tg)}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" onload="if(this.naturalWidth<50)this.remove()">`:''}</div>`}
+function avaHTML(p){return `<div class="ava">${esc(p.ini||(p.n||'?')[0])}${p.tg?`<img src="https://t.me/i/userpic/320/${esc(p.tg.split('|')[0])}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" onload="if(this.naturalWidth<50)this.remove()">`:''}</div>`}
 function blank(){return{wins:['','',''],dreams:Array.from({length:MIN_D},blankD),now:'',on:'',m:'',mDate:'',y:'',want:'',fol:me.fol||'',fg:'',fgDate:'',goals:[{area:'',what:'',from:'',to:'',unit:'',date:'',step:'',help:''}]}}
 const LS=()=>'vl-'+(me?me.h:key);
 const authQ=()=>Object.entries(AUTH).map(([a,b])=>a+'='+encodeURIComponent(b)).join('&');
@@ -456,7 +456,7 @@ async function makeCollage(p,dreams){
   x.fillStyle=tg;x.textBaseline='alphabetic';let fs=110;do{x.font='900 '+fs+'px Inter, sans-serif';fs-=2}while(x.measureText('ФОКУС НА ЦЕЛЯХ').width>W-120&&fs>40);x.fillText('ФОКУС НА ЦЕЛЯХ',60,190);
   x.font='900 200px Inter, sans-serif';x.fillText('2027',60,380);
   
-  const av=p.tg?await loadImg('https://wsrv.nl/?url=t.me/i/userpic/320/'+p.tg+'.jpg&w=240'):null;
+  const av=p.tg?await loadImg('https://wsrv.nl/?url=t.me/i/userpic/320/'+p.tg.split('|')[0]+'.jpg&w=240'):null;
   x.save();x.beginPath();x.arc(120,480,56,0,7);x.closePath();x.fillStyle='#FFD21F';x.fill();x.beginPath();x.arc(120,480,50,0,7);x.clip();
   if(av&&av.width>=50)cover(x,av,70,430,100,100);else{const ag=x.createLinearGradient(70,430,170,530);ag.addColorStop(0,'#F28C28');ag.addColorStop(1,'#6E2A9C');x.fillStyle=ag;x.fillRect(70,430,100,100);x.fillStyle='#fff';x.font='900 38px Inter, sans-serif';x.textAlign='center';x.fillText(p.ini||p.n[0],120,494)}
   x.restore();x.textAlign='left';x.fillStyle='#1C1B22';x.font='800 44px Inter, sans-serif';x.fillText(p.n,200,472);x.fillStyle='#7A7480';x.font='600 28px Inter, sans-serif';x.fillText(p.r+' · '+p.t,200,514);
