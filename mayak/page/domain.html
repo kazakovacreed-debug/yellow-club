@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>МАЯК · навигатор Жёлтого клуба</title><meta name="description" content="Маяк: навигатор Жёлтого клуба. Как устроен клуб, команды и капитаны, регата недели, путь роста и все сервисы клуба."><meta property="og:title" content="МАЯК · навигатор Жёлтого клуба"><meta property="og:description" content="Как устроен Жёлтый клуб: команды, капитаны, регата недели и путь роста.">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#FFD21F,#F59E0B 45%,#7B2A9E);font-family:Inter,system-ui,sans-serif}
+form{background:#fff;padding:30px 28px;border-radius:24px;width:min(92vw,380px);box-shadow:0 20px 60px rgba(20,10,51,.3);text-align:center}
+h1{margin:0 0 6px;font-size:28px;color:#140A33}p{margin:0 0 16px;color:#5a4f7a}input{width:100%;box-sizing:border-box;padding:12px 14px;border:2px solid #140A33;border-radius:12px;font-size:16px}
+button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:12px;background:#140A33;color:#FFD21F;font-weight:800;font-size:16px;cursor:pointer}#e{color:#E11D2E;min-height:20px;margin-top:8px}.song{display:block;width:100%;margin-top:6px;padding:10px;border:0;border-radius:12px;background:#FFF3C4;color:#7B2A9E;font-weight:800;font-size:14px;cursor:pointer}.kick{display:inline-block;background:#140A33;color:#FFD21F;font:800 11px Unbounded,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:99px;margin-bottom:10px}h1.brand{font-family:Unbounded,Inter,sans-serif;font-weight:900;font-size:48px;line-height:1;text-transform:none;letter-spacing:.08em;margin:4px 0 2px;background:linear-gradient(90deg,#140A33 0%,#5B1E85 45%,#C2456E 72%,#F26A3D 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.d{font-size:15px;line-height:1.5;color:#3A3150;margin:10px 0 14px}.h{font-weight:700;color:#140A33;margin:0 0 10px}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"></head>
+<body><form id="f"><div class="kick">Жёлтый клуб</div><h1 class="brand">МАЯК</h1><p class="d"><b>МАЯК</b> это навигатор Жёлтого клуба. Здесь видно, как устроен клуб: команды и капитаны, регата недели, путь от участника до наставника и все боты и сайты клуба.</p><p class="h">Введите пароль, чтобы войти</p><input id="p" type="password" autocomplete="current-password" autofocus placeholder="Пароль"><button>Войти</button><div id="e"></div><button type="button" id="mus" hidden></button></form>
+<script>
+const SEA=(()=>{let ctx=null,master=null,gullT=0,on=false;
+function noiseBuf(c,sec){const b=c.createBuffer(2,c.sampleRate*sec,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+0.02*w)/1.02;d[i]=l*3.5}}return b}
+function wave(c,out,rate,depth,base,pan){const src=c.createBufferSource();src.buffer=noiseBuf(c,6);src.loop=true;
+ const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=base;f.Q.value=.5;
+ const g=c.createGain();g.gain.value=.35;
+ const lfo=c.createOscillator();lfo.frequency.value=rate;const lg=c.createGain();lg.gain.value=depth;lfo.connect(lg);lg.connect(g.gain);
+ const lf2=c.createGain();lf2.gain.value=base*.8;lfo.connect(lf2);lf2.connect(f.frequency);
+ const p=c.createStereoPanner?c.createStereoPanner():null;src.connect(f);f.connect(g);if(p){p.pan.value=pan;g.connect(p);p.connect(out)}else g.connect(out);
+ src.start();lfo.start(c.currentTime+Math.random()*3)}
+function gull(){if(!ctx||!on)return;const c=ctx,t=c.currentTime+.05,n=2+Math.floor(Math.random()*3),pan=Math.random()*1.6-.8,base=1500+Math.random()*700;
+ for(let k=0;k<n;k++){const t0=t+k*(.28+Math.random()*.12),d=.22+Math.random()*.1;
+  const o=c.createOscillator();o.type='triangle';o.frequency.setValueAtTime(base*1.25,t0);o.frequency.exponentialRampToValueAtTime(base*1.5,t0+d*.25);o.frequency.exponentialRampToValueAtTime(base*.8,t0+d);
+  const v=c.createOscillator();v.frequency.value=28;const vg=c.createGain();vg.gain.value=60;v.connect(vg);vg.connect(o.frequency);
+  const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=base*1.3;bp.Q.value=2;
+  const g=c.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.05,t0+.03);g.gain.exponentialRampToValueAtTime(.001,t0+d);
+  const p=c.createStereoPanner?c.createStereoPanner():null;o.connect(bp);bp.connect(g);if(p){p.pan.value=pan;g.connect(p);p.connect(master)}else g.connect(master);
+  o.start(t0);v.start(t0);o.stop(t0+d+.05);v.stop(t0+d+.05)}
+ gullT=setTimeout(gull,5000+Math.random()*9000)}
+let musT=0,mbus=null,mstep=0;
+const mhz=m=>440*Math.pow(2,(m-69)/12);
+function mInit(){mbus=ctx.createGain();mbus.gain.value=.8;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;
+ const dl=ctx.createDelay(1.5);dl.delayTime.value=.13;const fb=ctx.createGain();fb.gain.value=.2;const wet=ctx.createGain();wet.gain.value=.18;
+ mbus.connect(lp);lp.connect(master);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(master)}
+function mClank(t){const pan=Math.random()*1.2-.6,b=1600+Math.random()*900;[[1,.035],[2.76,.015],[5.4,.006]].forEach(([k,v])=>{const o=ctx.createOscillator();o.type='sine';o.frequency.value=b*k;const g=ctx.createGain();
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0003,t+.9);const p=ctx.createStereoPanner?ctx.createStereoPanner():null;o.connect(g);if(p){p.pan.value=pan;g.connect(p);p.connect(mbus)}else g.connect(mbus);o.start(t);o.stop(t+1)})}
+function mCreak(t){const d=.5+Math.random()*.7,o=ctx.createOscillator();o.type='sawtooth';const f0=90+Math.random()*70;o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f0*(1.2+Math.random()*.5),t+d);
+ const v=ctx.createOscillator();v.frequency.value=14+Math.random()*10;const vg=ctx.createGain();vg.gain.value=f0*.25;v.connect(vg);vg.connect(o.frequency);
+ const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=700+Math.random()*500;bp.Q.value=4;const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.025,t+d*.3);g.gain.linearRampToValueAtTime(0,t+d);
+ o.connect(bp);bp.connect(g);g.connect(mbus);o.start(t);v.start(t);o.stop(t+d+.05);v.stop(t+d+.05)}
+function mLoop(){if(!ctx||!on)return;if(ctx.state==='running'){const t=ctx.currentTime+.1;
+ if(Math.random()<.6){const n=1+Math.floor(Math.random()*3);for(let k=0;k<n;k++)mClank(t+k*(.25+Math.random()*.35))}
+ if(Math.random()<.45)mCreak(t+Math.random()*1.5)}
+ musT=setTimeout(mLoop,3500+Math.random()*5000)}
+function start(){if(on){try{ctx&&ctx.resume()}catch(e){}return}try{if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+  wave(ctx,master,.11,.3,500,-.4);wave(ctx,master,.07,.25,350,.4);wave(ctx,master,.17,.15,900,0);
+  const w=ctx.createBufferSource();w.buffer=noiseBuf(ctx,4);w.loop=true;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;const wg=ctx.createGain();wg.gain.value=.03;w.connect(hp);hp.connect(wg);wg.connect(master);w.start()}
+  ctx.resume();on=true;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.55,ctx.currentTime,1.2);clearTimeout(gullT);gullT=setTimeout(gull,1500);if(!mbus)mInit();clearTimeout(musT);mLoop()}catch(e){}}
+function stop(){if(!ctx||!on)return;on=false;clearTimeout(gullT);clearTimeout(musT);master.gain.setTargetAtTime(0,ctx.currentTime,.3);setTimeout(()=>{if(!on)ctx.suspend()},1500)}
+return {start,stop,get on(){return on},get playing(){return on&&!!ctx&&ctx.state==='running'},close(){try{clearTimeout(gullT);clearTimeout(musT);ctx&&ctx.close()}catch(e){}}}})();
+
+const pref=()=>{try{return localStorage.getItem('zr-sea')!=='off'}catch(x){return true}};const mb=document.getElementById('mus');const mui=()=>{mb.textContent=SEA.on?'🔊 Шум моря включён':'🔇 Включить шум моря'};
+mb.onclick=e=>{e.preventDefault();e.stopPropagation();if(SEA.playing){SEA.stop();try{localStorage.setItem('zr-sea','off')}catch(x){}}else{SEA.start();try{localStorage.setItem('zr-sea','on')}catch(x){}}mui()};
+const first=e=>{if(e&&e.target===mb)return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(pref())SEA.start();mui()};
+if(pref())SEA.start();mui();
+addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
+let S="",I="",C="";const N=250000;const SRC="https://kazakovacreed-debug.github.io/yellow-club/mk-f10440b722/";let LD=null;
+const pick=(t,k)=>{const a=t.indexOf(k+'="');if(a<0)throw "nf";const b=t.indexOf('"',a+k.length+2);return t.slice(a+k.length+2,b)};
+const load=()=>LD||(LD=fetch(SRC+"index.html?t="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const j=t.indexOf("const S=");const x=t.slice(j);S=pick(x,"S");I=pick(x,",I").replace(/^/,"");C=pick(x,",C")}).catch(e=>{LD=null;throw e}));
+load().catch(()=>{});
+const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open_(pw){await load();const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(S),iterations:N,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(I)},key,u(C));let h=new TextDecoder().decode(pt);h=h.split("`tour/").join("`"+SRC+"tour/");
+try{sessionStorage.setItem('mk',pw)}catch(x){}SEA.close();document.open();document.write(h);document.close()}
+const LAY={q:'й',w:'ц',e:'у',r:'к',t:'е',y:'н',u:'г',i:'ш',o:'щ',p:'з','[':'х',']':'ъ',a:'ф',s:'ы',d:'в',f:'а',g:'п',h:'р',j:'о',k:'л',l:'д',';':'ж',"'":'э',z:'я',x:'ч',c:'с',v:'м',b:'и',n:'т',m:'ь',',':'б','.':'ю'};
+const cands=v=>{v=v.trim();const r=[v,v.toUpperCase(),[...v.toLowerCase()].map(c=>LAY[c]||c).join('').toUpperCase()];return [...new Set(r)]};
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const E=document.getElementById('e');E.textContent='Открываю…';
+for(const pw of cands(document.getElementById('p').value)){try{await open_(pw);return}catch(x){}}E.textContent='Неверный пароль'};
+try{const s=sessionStorage.getItem('mk');if(s)open_(s).catch(()=>{})}catch(x){}
+</script></body></html>
