@@ -281,8 +281,8 @@ function render(){
   <form id="f" novalidate>
   <section class="tune"><h2><span class="n">✦</span>Немного настроимся</h2>
    <p class="lead2">Чтобы точно вспомнить, о чём ты мечтаешь 💛</p>
-   <div class="player"><button type="button" class="pbtn" id="pb" aria-label="Слушать настрой" style="background-image:url(assets/airat.jpg)"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="42" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/><circle id="pr" cx="46" cy="46" r="42" fill="none" stroke="#FFD21F" stroke-width="4" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/></svg><i id="pi">▶</i></button>
-   <div class="pinfo"><b>Настрой от Айрата</b><span id="pt">1 минута · надень наушники 🎧</span></div></div>
+   <div class="player"><button type="button" class="pbtn" id="pb2" aria-label="Слушать настрой" style="background-image:url(assets/airat.jpg)"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="42" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/><circle id="pr2" cx="46" cy="46" r="42" fill="none" stroke="#FFD21F" stroke-width="4" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/></svg><i id="pi2">▶</i></button>
+   <div class="pinfo"><b>Настрой от Айрата</b><span id="pt2">9 минут · записал специально для вас · надень наушники 🎧</span></div></div>
    <div class="wins"><p class="why" style="margin-top:16px"><b style="color:var(--ink)">3 твои победы 2026 года.</b> Что получилось, чем гордишься? Это видишь только ты — в общую таблицу не попадает.</p>
    ${[0,1,2].map(i=>`<label class="f" data-f="w${i}"><span class="wn"><em>${i+1}</em><input data-k="w${i}" value="${esc((state.wins||[])[i]||'')}" placeholder="${['Запустила свою команду','Первые 10 000 подписчиков','Перестала бояться камеры'][i]}"></span></label>`).join('')}</div>
   </section>
@@ -356,7 +356,7 @@ function bind(){
   $('#addd')?.addEventListener('click',()=>{state.dreams.push(blankD());touch();render();document.querySelector('.dream:last-child')?.scrollIntoView({block:'center'})});
   $('#go').addEventListener('click',submit);
   $('#lo')?.addEventListener('click',e=>{e.preventDefault();setTok('');try{localStorage.removeItem(LS())}catch(_){}location.reload()});
-  $('#pb')?.addEventListener('click',togglePlay);
+  $('#pb2')?.addEventListener('click',togglePlay2);
 }
 function calc(){const el=$('#mc');if(!el)return;const now=num(state.now),m=num(state.m);if(now&&m){el.style.display='block';const x=m/now;el.textContent=x>=1?`🚀 Рост в ${(Math.round(x*10)/10).toString().replace('.',',')} раза: с ${fmt(now)} до ${fmt(m)} ₽ в месяц`:'Цель меньше, чем сейчас — проверь цифры'}else el.style.display='none'}
 
@@ -497,8 +497,16 @@ function setRing(p){const r=$('#pr');if(r)r.style.strokeDashoffset=264*(1-p)}
 function tick(){if(!AU)return;setRing(AU.duration?AU.currentTime/AU.duration:0);const left=Math.max(0,Math.ceil((AU.duration||60)-AU.currentTime));const pt=$('#pt');if(pt&&!AU.paused)pt.textContent='Слушаем… осталось '+left+' сек';raf=requestAnimationFrame(tick)}
 function togglePlay(){
   if(!AU){AU=new Audio('assets/nastroy-airat.mp3');AU.preload='auto';AU.addEventListener('ended',()=>{$('#pi').textContent='↺';$('#pt').textContent='Готово 💛 Теперь запиши, что почувствовал(а)';setRing(1);setTimeout(()=>ambientStop(4),3500)})}
-  if(AU.paused){ambientStart();setTimeout(()=>AU&&AU.play().catch(()=>{}),AU.currentTime>0?300:2500);$('#pi').textContent='❚❚';cancelAnimationFrame(raf);tick()}
+  if(AU.paused){if(AU2&&!AU2.paused)togglePlay2();ambientStart();setTimeout(()=>AU&&AU.play().catch(()=>{}),AU.currentTime>0?300:2500);$('#pi').textContent='❚❚';cancelAnimationFrame(raf);tick()}
   else{AU.pause();ambientStop(1);$('#pi').textContent='▶';$('#pt').textContent='На паузе — нажми, чтобы продолжить'}
+}
+let AU2=null,raf2=0;
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function tick2(){if(!AU2)return;const d=AU2.duration||540;const r=$('#pr2');if(r)r.style.strokeDashoffset=264*(1-AU2.currentTime/d);const pt=$('#pt2');if(pt&&!AU2.paused)pt.textContent='Слушаем… осталось '+mmss(Math.max(0,d-AU2.currentTime));raf2=requestAnimationFrame(tick2)}
+function togglePlay2(){
+  if(!AU2){AU2=new Audio('assets/nastroy-airat-full.m4a');AU2.preload='auto';AU2.addEventListener('ended',()=>{$('#pi2').textContent='↺';$('#pt2').textContent='Готово 💛 Теперь запиши свои мечты';cancelAnimationFrame(raf2)})}
+  if(AU2.paused){if(AU&&!AU.paused)togglePlay();AU2.play().catch(()=>{});$('#pi2').textContent='❚❚';cancelAnimationFrame(raf2);tick2()}
+  else{AU2.pause();$('#pi2').textContent='▶';$('#pt2').textContent='На паузе — нажми, чтобы продолжить'}
 }
 function confirmMe(p,t){
   $('#app').innerHTML=`<div class="hero"><h1 class="gt">Мой виш-лист 2027</h1></div>
