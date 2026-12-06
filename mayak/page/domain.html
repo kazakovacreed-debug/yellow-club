@@ -38,18 +38,19 @@ function mLoop(){if(!ctx||!on)return;if(ctx.state==='running'){const t=ctx.curre
  if(Math.random()<.6){const n=1+Math.floor(Math.random()*3);for(let k=0;k<n;k++)mClank(t+k*(.25+Math.random()*.35))}
  if(Math.random()<.45)mCreak(t+Math.random()*1.5)}
  musT=setTimeout(mLoop,3500+Math.random()*5000)}
-function start(){if(on){try{ctx&&ctx.resume()}catch(e){}return}try{if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+function kick(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}try{const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0)}catch(e){}try{ctx.resume()}catch(e){}}
+function start(){if(on){if(ctx)kick();return}try{if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=(window.__mkCtx&&window.__mkCtx.state!=='closed')?window.__mkCtx:new A();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
   wave(ctx,master,.11,.3,500,-.4);wave(ctx,master,.07,.25,350,.4);wave(ctx,master,.17,.15,900,0);
   const w=ctx.createBufferSource();w.buffer=noiseBuf(ctx,4);w.loop=true;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;const wg=ctx.createGain();wg.gain.value=.03;w.connect(hp);hp.connect(wg);wg.connect(master);w.start()}
-  ctx.resume();on=true;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.55,ctx.currentTime,1.2);clearTimeout(gullT);gullT=setTimeout(gull,1500);if(!mbus)mInit();clearTimeout(musT);mLoop()}catch(e){}}
+  kick();on=true;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.55,ctx.currentTime,1.2);clearTimeout(gullT);gullT=setTimeout(gull,1500);if(!mbus)mInit();clearTimeout(musT);mLoop()}catch(e){}}
 function stop(){if(!ctx||!on)return;on=false;clearTimeout(gullT);clearTimeout(musT);master.gain.setTargetAtTime(0,ctx.currentTime,.3);setTimeout(()=>{if(!on)ctx.suspend()},1500)}
 return {start,stop,get on(){return on},get playing(){return on&&!!ctx&&ctx.state==='running'},close(){try{clearTimeout(gullT);clearTimeout(musT);ctx&&ctx.close()}catch(e){}}}})();
 
 const pref=()=>{try{return localStorage.getItem('zr-sea')!=='off'}catch(x){return true}};const mb=document.getElementById('mus');const mui=()=>{mb.textContent=SEA.on?'🔊 Шум моря включён':'🔇 Включить шум моря'};
 mb.onclick=e=>{e.preventDefault();e.stopPropagation();if(SEA.playing){SEA.stop();try{localStorage.setItem('zr-sea','off')}catch(x){}}else{SEA.start();try{localStorage.setItem('zr-sea','on')}catch(x){}}mui()};
-const first=e=>{if(e&&e.target===mb)return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(pref())SEA.start();mui()};
+const first=e=>{if(e&&e.target===mb)return;if(!pref())return;SEA.start();mui();setTimeout(()=>{if(SEA.playing)['pointerdown','pointerup','touchend','click','keydown'].forEach(t=>removeEventListener(t,first,true))},500)};
 if(pref())SEA.start();mui();
-addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
+['pointerdown','pointerup','touchend','click','keydown'].forEach(t=>addEventListener(t,first,true));
 let S="",I="",C="";const N=250000;const SRC="https://kazakovacreed-debug.github.io/yellow-club/mk-f10440b722/";let LD=null;
 const pick=(t,k)=>{const a=t.indexOf(k+'="');if(a<0)throw "nf";const b=t.indexOf('"',a+k.length+2);return t.slice(a+k.length+2,b)};
 const load=()=>LD||(LD=fetch(SRC+"index.html?t="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const j=t.indexOf("const S=");const x=t.slice(j);S=pick(x,"S");I=pick(x,",I").replace(/^/,"");C=pick(x,",C")}).catch(e=>{LD=null;throw e}));
@@ -61,7 +62,7 @@ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(I)},key,u(C));let h=ne
 try{sessionStorage.setItem('mk',pw)}catch(x){}SEA.close();document.open();document.write(h);document.close()}
 const LAY={q:'й',w:'ц',e:'у',r:'к',t:'е',y:'н',u:'г',i:'ш',o:'щ',p:'з','[':'х',']':'ъ',a:'ф',s:'ы',d:'в',f:'а',g:'п',h:'р',j:'о',k:'л',l:'д',';':'ж',"'":'э',z:'я',x:'ч',c:'с',v:'м',b:'и',n:'т',m:'ь',',':'б','.':'ю'};
 const cands=v=>{v=v.trim();const r=[v,v.toUpperCase(),[...v.toLowerCase()].map(c=>LAY[c]||c).join('').toUpperCase()];return [...new Set(r)]};
-document.getElementById('f').onsubmit=async e=>{e.preventDefault();const E=document.getElementById('e');E.textContent='Открываю…';
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();try{if(!window.__mkCtx&&(localStorage.getItem('zr-sea')!=='off')){const A=window.AudioContext||window.webkitAudioContext;if(A){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(x){}const c=new A();window.__mkCtx=c;const b=c.createBuffer(1,1,22050),q=c.createBufferSource();q.buffer=b;q.connect(c.destination);q.start(0);c.resume()}}}catch(x){}const E=document.getElementById('e');E.textContent='Открываю…';
 for(const pw of cands(document.getElementById('p').value)){try{await open_(pw);return}catch(x){}}E.textContent='Неверный пароль'};
 try{const s=sessionStorage.getItem('mk');if(s)open_(s).catch(()=>{})}catch(x){}
 </script></body></html>
