@@ -24,7 +24,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--ink);font:16px/1.45 var(--font);background:radial-gradient(1200px 500px at 90% -10%,var(--glow1) 0%,transparent 60%),radial-gradient(900px 400px at -10% 0%,var(--glow2) 0%,transparent 60%),var(--bg);min-height:100vh}
-.wrap{max-width:720px;margin:0 auto;padding:18px 16px 210px}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 130px}
 h1,h2{font-weight:900;text-transform:uppercase;margin:0}
 .gt{background:var(--title);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero{position:relative;padding:8px 0 4px}
@@ -54,7 +54,6 @@ section .why{color:var(--mut);font-size:14px;margin:8px 0 6px}
 .f{display:block;margin:14px 0 0}
 .f>span{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
 .f>span em{font-style:normal;color:var(--mut);font-weight:400;font-size:13px}
-.agree{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13px;line-height:1.4;color:var(--mut);margin:0 0 10px;padding:10px 12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;cursor:pointer}.agree input{flex:0 0 22px;width:22px;height:22px;margin:0;padding:0;border-radius:6px;-webkit-appearance:checkbox;appearance:auto;accent-color:#FFD21F;cursor:pointer}.agree a{color:var(--ink);text-decoration:underline}.agree.bad{color:var(--err)}.agree.bad input{outline:2px solid var(--err);outline-offset:2px}
 input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px;outline:none;-webkit-appearance:none;appearance:none}
 textarea{min-height:76px;resize:vertical}
 input:focus,textarea:focus{border-color:#E0475B;box-shadow:0 0 0 3px rgba(224,71,91,.12)}
@@ -314,7 +313,7 @@ function render(){
    ${state.goals.length<3?'<button type="button" class="add" id="addg">+ Ещё цель</button>':''}
   </section>
   </form>
-  <div class="send"><div class="in"><label class="agree" id="agl"><input type="checkbox" id="ag"${state.agree?' checked':''}><span>Я ознакомлен(а) и согласен(на) с <a href="https://kazakovacreed-debug.github.io/yellow-club/vl-8b01a59c/docs/politika.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a>, даю <a href="https://kazakovacreed-debug.github.io/yellow-club/vl-8b01a59c/docs/politika.html#soglasie" target="_blank" rel="noopener">Согласие на обработку персональных данных</a> и принимаю условия <a href="https://kazakovacreed-debug.github.io/yellow-club/vl-8b01a59c/docs/oferta.html" target="_blank" rel="noopener">Договора-оферты</a></span></label><button class="btn" id="go" type="button">Собрать мою карту мечт ✨</button><div class="err" id="er"></div></div></div>`;
+  <div class="send"><div class="in"><button class="btn" id="go" type="button">Собрать мою карту мечт ✨</button><div class="err" id="er"></div></div></div>`;
   bind();progress();calc();
 }
 
@@ -366,7 +365,6 @@ function bind(){
   });
   $('#addg')?.addEventListener('click',()=>{state.goals.push(blank().goals[0]);touch();render();document.querySelector('.goal:last-child')?.scrollIntoView({block:'center'})});
   $('#addd')?.addEventListener('click',()=>{state.dreams.push(blankD());touch();render();document.querySelector('.dream:last-child')?.scrollIntoView({block:'center'})});
-  $('#ag')?.addEventListener('change',e=>{state.agree=e.target.checked?new Date().toISOString():'';$('#agl').classList.remove('bad');if(e.target.checked&&/согласие/.test($('#er').textContent))$('#er').textContent='';touch()});
   $('#go').addEventListener('click',submit);
   $('#lo')?.addEventListener('click',e=>{e.preventDefault();setTok('');try{localStorage.removeItem(LS())}catch(_){}location.reload()});
   $('#pb2')?.addEventListener('click',togglePlay2);
@@ -388,7 +386,6 @@ function validate(){
   return first;
 }
 async function submit(){
-  if(!state.agree){const l=$('#agl');l.classList.add('bad');l.scrollIntoView({behavior:'smooth',block:'center'});$('#er').textContent='Поставь галочку согласия с документами — без неё не можем сохранить данные';return}
   const first=validate();
   if(first){first.scrollIntoView({behavior:'smooth',block:'center'});const n=state.dreams.filter(dreamOk).length;$('#er').textContent=n<MIN_D?`Мечт готово ${n} из ${MIN_D} — осталось чуть-чуть 💛`:'Осталось заполнить отмеченные поля';return}
   const b=$('#go');b.disabled=true;b.textContent='Собираю карту…';$('#er').textContent='';
