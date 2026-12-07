@@ -330,7 +330,7 @@ section[id]{scroll-margin-top:64px}
   <div class="eyebrow rv" style="color:var(--purple)">Как оцениваем</div>
   <h2 class="rv">6 понятных <em>критериев</em></h2>
   <div class="crit rv">
-    <div><b>1. Рост блога</b><span>Подписчики «до команды» → сейчас. Зачёт: +3 000 или +35%.</span></div>
+    <div><b>1. Рост блога</b><span>Подписчики на старте (когда пришли в клуб) → сейчас. Зачёт: +3 000 подписчиков.</span></div>
     <div><b>2. Свой контент</b><span>Свои ролики капитана в чате команды за ноябрь. Зачёт: от 30 (≈1 в день).</span></div>
     <div><b>3. Обратная связь</b><span>Сколько роликов участников получили ответ и сколько ответил сам капитан.</span></div>
     <div><b>4. Живой чат</b><span>Сколько людей писали в чат за последние 7 дней. Хорошо: от 40% команды.</span></div>
@@ -425,7 +425,7 @@ const pill=(c,t)=>`<span class="pill ${c}">${t}</span>`;
 const crit=c=>{
  const has=c.now!=null&&c.was!=null;
  const grow=has?c.now-c.was:null, gp=has&&c.was>0?Math.round((c.now/c.was-1)*100):null;
- const g1=grow==null?'x':(grow>=3000||gp>=35)?'g':(grow>=1500||gp>=20)?'o':'r';
+ const g1=grow==null?'x':grow>=3000?'g':grow>=1500?'o':'r';
  const g2=c.own==null?'x':c.own>=30?'g':c.own>=15?'o':'r';
  const ansP=pct(c.ans,c.vids), capP=pct(c.capAns,c.vids);
  const g3=ansP==null?'x':(ansP>=90&&capP>=50)?'g':ansP>=80?'o':'r';
@@ -439,14 +439,14 @@ const ring=(el,list)=>list.forEach((c,i)=>{const a=i/list.length*Math.PI*2-Math.
  s.innerHTML=`<span class="rot">${c.out?'<span class="dot x"></span>':''}<span class="ph">${av(c,1)}</span><span class="lb">№${c.n} ${c.sh}<b>${c.out?c.note:c.now!=null?k(c.now):'—'}</b></span></span>`; el.appendChild(s);});
 ring($('#ring1'),C.slice(0,12)); ring($('#ring2'),[...C.slice(12),...OUT.map(o=>({...o,out:1}))]);
 // цифры
-const pass=C.filter(c=>c.now!=null&&c.was!=null&&(c.now-c.was>=3000||(c.was>0&&c.now/c.was>=1.35))).length;
-const S=[[C.length,'молодых капитанов у Ольги'],[pass,'выросли в блоге на +3K или +35%'],[C.filter(c=>(c.own||0)>=30).length,'сняли от 30 своих роликов за ноябрь'],[C.reduce((s,c)=>s+(c.vids||0),0),'роликов участников в чатах за ноябрь'],[C.filter(c=>c.rep).length,'сдали отчёт Ольге (из 21)']];
+const pass=C.filter(c=>c.now!=null&&c.was!=null&&c.now-c.was>=3000).length;
+const S=[[C.length,'молодых капитанов у Ольги'],[pass,'выросли в блоге на +3 000 подписчиков и больше'],[C.filter(c=>(c.own||0)>=30).length,'сняли от 30 своих роликов за ноябрь'],[C.reduce((s,c)=>s+(c.vids||0),0),'роликов участников в чатах за ноябрь'],[C.filter(c=>c.rep).length,'сдали отчёт Ольге (из 21)']];
 $('#stats').innerHTML=S.map(([n,l])=>`<div class="stat rv"><div class="n" data-to="${n}">0</div><div class="l">${l}</div></div>`).join('');
 const repT=c=>c.rep?'<span class="rep y">отчёт сдан</span>':'<span class="rep n">нет отчёта</span>';
 // таблица
 $('#tbl').innerHTML=`<tr><th>Капитан</th><th>1. Рост блога</th><th>2. Свои ролики, ноябрь</th><th>3. Ответы на ролики</th><th>4. Живой чат, 7 дней</th><th>5. Кейсы · удержание</th><th>6. Уроки GetCourse</th><th>Вектор на месяц</th></tr>`+C.map(c=>{const r=crit(c);return `<tr>
 <td><div class="who2">№${c.n} ${c.name}<small>${c.niche}</small></div></td>
-<td>${pill(r.g1,r.grow==null?'?':(r.grow>0?'+':'')+k(r.grow))}<small>было ${c.was==null?'—':k(c.was)} → сейчас ${c.nowNote}${r.gp!=null?' · +'+r.gp+'%':''}</small></td>
+<td>${pill(r.g1,r.grow==null?'?':(r.grow>0?'+':'')+k(r.grow))}<small>было ${c.was==null?'—':k(c.was)} → сейчас ${c.nowNote}</small></td>
 <td>${pill(r.g2,c.own??'?')}<small>${c.own==null?'чат команды недоступен; ':''}на ОС у Ольги: ${c.os}</small></td>
 <td>${pill(r.g3,r.ansP==null?'?':r.ansP+'%')}<small>${c.vids==null?'нет данных':`ответили на ${c.ans} из ${c.vids}; сам капитан — ${r.capP}%`}</small></td>
 <td>${pill(r.g4,r.a7==null?'?':r.a7+'%')}<small>${c.a7==null?'нет данных':`${c.a7} из ${c.members}; за ноябрь ${c.aNov}`}</small></td>
@@ -455,14 +455,14 @@ $('#tbl').innerHTML=`<tr><th>Капитан</th><th>1. Рост блога</th><
 <td><span class="sum" style="color:${{g:'#1f7a45',o:'#b8650c',r:'var(--red)',x:'var(--mute)',f:'#7a3b8f'}[c.verdict[0]]}">${c.verdict[1]}</span></td></tr>`}).join('');
 // мобильная сводка
 const VC={g:'#1f7a45',o:'#b8650c',r:'var(--red)',x:'var(--mute)',f:'#7a3b8f'};
-$('#mob').innerHTML=`<div class="legend6"><span><i style="background:#2e9d5b"></i>выполнено</span><span><i style="background:#e08a1a"></i>близко</span><span><i style="background:#d9415a"></i>нет</span><span><i style="background:#a59bb0"></i>нет данных</span></div>`+C.map(c=>{const r=crit(c);const ch=[[r.g1,r.gp==null?(r.grow!=null?'с нуля':'—'):'+'+r.gp+'%','рост блога'],[r.g2,c.own??'—','своих роликов'],[r.g3,r.ansP==null?'—':r.ansP+'%','ролики с ответом'],[r.g4,r.a7==null?'—':r.a7+'%','живой чат'],[r.g5,c.cases,'кейсов'],[r.g6,r.gc?r.gc[0]+'/99':'—','уроков']];
+$('#mob').innerHTML=`<div class="legend6"><span><i style="background:#2e9d5b"></i>выполнено</span><span><i style="background:#e08a1a"></i>близко</span><span><i style="background:#d9415a"></i>нет</span><span><i style="background:#a59bb0"></i>нет данных</span></div>`+C.map(c=>{const r=crit(c);const ch=[[r.g1,(r.grow==null?'—':(r.grow>0?'+':'')+r.grow.toLocaleString('ru-RU')),'прирост подписчиков'],[r.g2,c.own??'—','своих роликов'],[r.g3,r.ansP==null?'—':r.ansP+'%','ролики с ответом'],[r.g4,r.a7==null?'—':r.a7+'%','живой чат'],[r.g5,c.cases,'кейсов'],[r.g6,r.gc?r.gc[0]+'/99':'—','уроков']];
 return `<a class="mrow" href="#c${c.n}"><div class="top"><span class="ph">${av(c)}</span><span><b>№${c.n} ${c.sh}</b><small>${c.niche}</small></span><span class="gr" style="color:${c.now==null?'var(--mute)':'var(--ink)'}">${k(c.now)}<small>в Instagram</small></span></div>
 <div class="chips6">${ch.map(([g,v,l])=>`<span class="${g}"><b>${v}</b>${l}</span>`).join('')}</div>
 <div class="vd" style="color:${VC[c.verdict[0]]}">${c.verdict[1]} →</div></a>`}).join('');
 // карточки
 $('#cards').innerHTML=C.map(c=>{const r=crit(c);const bar=(v)=>`<div class="bar"><i data-w="${Math.min(100,v||0)}"></i></div>`;return `<article class="mc rv" id="c${c.n}">
 <div class="hd"><span class="ava2">${av(c)}</span><div><h3>№${c.n} · ${c.name}${repT(c)}</h3><div class="links"><a class="tg" href="https://t.me/${c.tg}" target="_blank" rel="noopener">TG @${c.tg}</a>${c.ig?`<a href="https://www.instagram.com/${c.ig}/" target="_blank" rel="noopener">IG @${c.ig}</a>`:''}</div></div></div>
-<div class="kpis"><div class="kpi ${c.was==null?'na':''}"><b>${k(c.was)}</b><span>подписчиков до команды<br>${c.wasNote}</span></div><div class="kpi ${c.now==null?'na':''}"><b>${k(c.now)}</b><span>сейчас в Instagram (01.12)${c.now==null?'<br>'+c.nowNote:''}</span></div><div class="kpi ${r.grow==null?'na':''}"><b style="color:${r.g1==='g'?'#2e9d5b':r.g1==='r'?'var(--red)':'inherit'}">${r.gp==null?(r.grow!=null?'с нуля':'—'):'+'+r.gp+'%'}</b><span>рост блога</span></div></div>
+<div class="kpis"><div class="kpi ${c.was==null?'na':''}"><b>${k(c.was)}</b><span>подписчиков на старте<br>${c.wasNote}</span></div><div class="kpi ${c.now==null?'na':''}"><b>${k(c.now)}</b><span>сейчас в Instagram (01.12)${c.now==null?'<br>'+c.nowNote:''}</span></div><div class="kpi ${r.grow==null?'na':''}"><b style="color:${r.g1==='g'?'#2e9d5b':r.g1==='r'?'var(--red)':'inherit'}">${(r.grow==null?'—':(r.grow>0?'+':'')+r.grow.toLocaleString('ru-RU'))}</b><span>прирост подписчиков</span></div></div>
 <div class="kpis"><div class="kpi ${c.own==null?'na':''}"><b>${c.own??'—'}</b><span>своих роликов в команде за ноябрь</span></div><div class="kpi ${c.members==null?'na':''}"><b>${c.members??'—'}</b><span>в чате команды</span></div><div class="kpi"><b>${c.cases}</b><span>постов в «Кейсах» у Ольги</span></div></div>
 <div class="kpis"><div class="kpi ${r.gc?'':'na'}"><b style="color:${{g:'#2e9d5b',o:'#b8650c',r:'var(--red)',x:'#c9c2cf'}[r.g6]}">${r.gc?r.gc[0]+'/99':'—'}</b><span>уроков GetCourse (модули 0–7)</span></div>${ADM[c.n]?`<div class="kpi"><b>${ADM[c.n][1]}%</b><span>участников с нормой видео (${ADM[c.n][2]} из ${ADM[c.n][3]})</span></div><div class="kpi"><b>${ADM[c.n][5]}/${ADM[c.n][4]}</b><span>продлили в декабре (на 05.12)</span></div>`:''}</div>
 ${c.vids!=null?`<div style="font-size:12.5px;color:var(--ink2);margin-top:10px">Ролики участников с ответом: <b>${r.ansP}%</b>${bar(r.ansP)}</div><div style="font-size:12.5px;color:var(--ink2);margin-top:8px">Из них ответил сам капитан: <b>${r.capP}%</b>${bar(r.capP)}</div><div style="font-size:12.5px;color:var(--ink2);margin-top:8px">Писали в чат за 7 дней: <b>${r.a7}%</b>${bar(r.a7)}</div>`:''}
