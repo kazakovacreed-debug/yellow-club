@@ -86,6 +86,11 @@ def scrub(d, rev, wall):
     wall = [dict(v, t=clean(v["t"])) for v in wall if not is_raw(v.get("t"))]
     d["marathonReviews"] = [dict(r, t=clean(r["t"])) for r in d.get("marathonReviews", [])]
     d["accounts"] = [dict(a, bio=clean_bio(a["bio"])) if a.get("bio") else a for a in d.get("accounts", [])]
+    # ниши, проставленные по профилю тем, у кого своей не было (data/niche_fill.json)
+    nf_path = ROOT / "data" / "niche_fill.json"
+    if nf_path.exists():
+        nf = json.loads(nf_path.read_text(encoding="utf-8"))
+        d["accounts"] = [dict(a, niche=nf[a["handle"]]) if not a.get("niche") and a.get("handle") in nf else a for a in d["accounts"]]
     cases = []
     for c in d["cases"]:
         c = dict(c)

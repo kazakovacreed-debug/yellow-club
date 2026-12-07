@@ -569,30 +569,53 @@ h2{line-height:1.02;margin:14px 0 22px}
 .faces-run b{display:block;font:800 14px/1.15 var(--text);white-space:nowrap}
 .faces-run small{display:block;font:600 12px/1.2 var(--text);color:#5a4500;white-space:nowrap}
 .faces-run:hover .track{animation-play-state:paused}
-/* поиск «найти участника из моей ниши» (как в концепте Жени 03.12) — сразу под первым экраном, обе версии */
-#find-s{padding-block:56px 40px}
+/* поиск «найти участника из моей ниши» v2 — люди, кейсы, отзывы, видео, миллионники; обе версии */
+#find-s{padding-block:56px 40px;scroll-margin-top:70px}
 #find-s h2{font:900 clamp(30px,5vw,54px)/1 var(--display);text-transform:lowercase;margin:0 0 22px}
 #find-s h2 em{font-style:normal;background:linear-gradient(90deg,#f7931e,#e8336d,#8e2aa8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.fs-box{background:#fff8e6;border-radius:22px;padding:22px;max-width:900px}
+.fs-box{background:#fff8e6;border-radius:22px;padding:22px;max-width:1000px}
 .fs-box label{display:block;font:600 14px/1.3 var(--text);margin-bottom:8px}
-.fs-box input{width:100%;box-sizing:border-box;font:500 18px/1.2 var(--text);padding:15px 18px;border-radius:14px;border:2px solid #e2c98a;background:#fff;color:var(--ink);outline:none}
+.fs-in{display:flex;gap:8px}
+.fs-box input{flex:1;min-width:0;box-sizing:border-box;font:500 18px/1.2 var(--text);padding:15px 18px;border-radius:14px;border:2px solid #e2c98a;background:#fff;color:var(--ink);outline:none}
 .fs-box input:focus{border-color:var(--y)}
+.fs-share{flex:none;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px #e2c98a;font:700 13px/1.1 var(--text);padding:0 14px;cursor:pointer;color:var(--ink)}
+.fs-share[hidden]{display:none}
 .fs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .fs-chips button{font:600 14px/1 var(--text);padding:9px 14px;border-radius:99px;border:0;background:#fff;color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px #ead9a8}
 .fs-chips button.on{background:var(--y);box-shadow:none}
+.fs-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fs-filters select{font:600 13px/1.2 var(--text);padding:8px 10px;border-radius:10px;border:1px solid #e2c98a;background:#fff;color:var(--ink);max-width:100%}
+.fs-tabs{display:flex;gap:6px;overflow-x:auto;margin-top:16px;padding-bottom:2px;scrollbar-width:none}
+.fs-tabs:empty{display:none}
+.fs-tabs button{flex:none;font:700 14px/1 var(--text);padding:10px 14px;border-radius:12px;border:0;background:transparent;color:#6b5a3a;cursor:pointer}
+.fs-tabs button.on{background:var(--ink);color:#fff}
+.fs-tabs button i{font-style:normal;opacity:.6;margin-left:4px}
 .fs-note{font:500 14px/1.4 var(--text);color:#6b5a3a;margin:12px 0 0}
-.fs-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+.fs-note a{color:inherit;font-weight:700}
+.fs-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
 .fs-res:empty{display:none}
-.fs-card{display:flex;flex-direction:column;gap:8px;text-align:left;padding:14px;border-radius:18px;border:0;background:#fff;color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 2px 0 #ead9a8;transition:transform .2s,box-shadow .2s}
+.fs-card{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;padding:14px;border-radius:18px;border:0;background:#fff;color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 2px 0 #ead9a8;transition:transform .2s,box-shadow .2s}
 .fs-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
-.fs-top{display:flex;align-items:center;gap:10px}
-.fs-top img{flex:none;width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--y);background:var(--y3)}
-.fs-top b{display:block;font:800 15px/1.2 var(--text);word-break:break-all}
+.fs-type{position:absolute;top:10px;right:12px;font:700 11px/1 var(--text);color:#9a8250;text-transform:uppercase;letter-spacing:.04em}
+.fs-top{display:flex;align-items:center;gap:10px;padding-right:56px}
+.fs-top img,.fs-top .fs-ini{flex:none;width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--y);background:var(--y3)}
+.fs-ini{display:grid;place-items:center;font:800 18px var(--text);box-sizing:border-box}
+.fs-top b{display:block;font:800 15px/1.2 var(--text);word-break:break-word}
 .fs-top small{display:block;font:600 12px/1.3 var(--text);color:#7a6230}
 .fs-pp{font:800 14px/1.2 var(--text);background:var(--y3);border-radius:10px;padding:6px 10px;align-self:flex-start}
 .fs-case{font:700 14px/1.3 var(--text)}
 .fs-card q{font:500 13px/1.35 var(--text);color:#4a3d2a;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fs-vid{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#222}
+.fs-vid img{width:100%;height:100%;object-fit:cover;display:block}
+.fs-vid::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
 .fs-more{margin-top:14px}
+.fs-sim{margin-top:18px}
+.fs-sim h4{font:800 15px/1.2 var(--text);margin:0 0 10px}
+.fs-sim-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.fs-sim-row button{flex:none;width:86px;border:0;background:none;cursor:pointer;text-align:center;font:600 11px/1.2 var(--text);color:var(--ink);padding:0}
+.fs-sim-row img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--y);display:block;margin:0 auto 4px}
+.fs-sim-row span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-sim a{display:inline-block;margin-top:8px;font:700 13px var(--text);color:var(--purple,#8e2aa8)}
 
 /* значки соцсетей */
 .si{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff}
@@ -824,9 +847,16 @@ html.pick-open{overflow:hidden}
 <section id="find-s"><div class="wrap">
   <h2>найти участника <em>из моей ниши</em></h2>
   <div class="fs-box">
-    <label for="fs-q">Кто в клубе уже снимает про то же, что и ты? Аккаунты, кейсы и отзывы — в одном поиске</label>
-    <input type="search" id="fs-q" placeholder="Например, вяжу на заказ" autocomplete="off">
+    <label for="fs-q">Кто в клубе уже снимает про то же, что и ты? Люди, кейсы, отзывы и видео — в одном поиске</label>
+    <div class="fs-in"><input type="search" id="fs-q" list="fs-dl" placeholder="Например, вяжу на заказ" autocomplete="off" enterkeyhint="search"><button class="fs-share" id="fs-share" type="button" hidden>Ссылка на подборку</button></div>
+    <datalist id="fs-dl"></datalist>
     <div class="fs-chips" id="fs-chips"></div>
+    <div class="fs-filters">
+      <select id="fs-sph" aria-label="Сфера"><option value="">Все сферы</option></select>
+      <select id="fs-start" aria-label="С какой аудитории начинал"><option value="">Любой старт</option><option value="0">Начинали до 1 000</option><option value="1">Начинали с 1 000 – 10 000</option><option value="2">Начинали от 10 000</option></select>
+      <select id="fs-res-t" aria-label="Какой результат"><option value="">Любой результат</option><option value="subs">Подписчики</option><option value="money">Деньги с блога</option><option value="reel1m">Ролик-миллионник</option></select>
+    </div>
+    <div class="fs-tabs" id="fs-tabs" role="tablist"></div>
     <p class="fs-note" id="fs-note">Выбери нишу или напиши, о чём хочешь снимать.</p>
     <div class="fs-res" id="fs-res"></div>
     <button class="btn ghost fs-more" id="fs-more" type="button" hidden>Показать ещё</button>
@@ -972,7 +1002,7 @@ html.pick-open{overflow:hidden}
 </div></section><!--@endif-->
 
 <nav class="m-nav" id="m-nav" aria-label="Разделы">
-  <a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><!--@if external--><a href="#how-s">Отзывы</a><!--@endif--><a href="#cases-s">Кейсы</a><!--@if internal--><a href="#voices-s">Благодарности</a><!--@endif--><!--@if external--><a class="buy" href="#join-s" data-join="меню">990 ₽</a><!--@endif-->
+  <a href="#find-s">🔍 Поиск</a><a href="#spheres-s">Сферы</a><a href="#reels-s">Миллионники</a><a href="#passport-s">До → после</a><!--@if external--><a href="#how-s">Отзывы</a><!--@endif--><a href="#cases-s">Кейсы</a><!--@if internal--><a href="#voices-s">Благодарности</a><!--@endif--><!--@if external--><a class="buy" href="#join-s" data-join="меню">990 ₽</a><!--@endif-->
 </nav>
 <!--@if external--><div class="m-bar" id="m-bar"><span>Марафон Жёлтого · <b>990 ₽</b></span><a class="btn btn-join" href="#join-s" data-join="липкая-кнопка">Хочу →</a></div><!--@endif-->
 <div class="rv-view" id="rv-view" hidden><div class="rv-top"><img id="rv-ava" alt=""><b id="rv-name"></b><button type="button" id="rv-x" aria-label="Закрыть">×</button></div><div class="rv-dots" id="rv-dots"></div><div class="rv-strip" id="rv-strip"></div><button type="button" class="rv-nav p" id="rv-p" aria-label="Назад">‹</button><button type="button" class="rv-nav n" id="rv-n" aria-label="Дальше">›</button><!--@if internal--><a class="btn rv-go" id="rv-go" target="_blank" rel="noopener">Смотреть в Instagram</a><!--@endif--></div>
@@ -1612,56 +1642,149 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
   if (!L.length) $('#passport-s').hidden = true; else ppRender();
 }
 
-/* ---------- Поиск «найти участника из моей ниши» (обе версии, как в концепте Жени 03.12) ---------- */
-// запускаем после загрузки страницы: отзывы и «до → после» лежат ниже этого скрипта
+/* ---------- Поиск «найти участника из моей ниши» v2 (обе версии) ----------
+   Ищет сразу по людям, кейсам, миллионникам, отзывам и видеоотзывам. Понимает синонимы и опечатки,
+   фильтры (сфера, старт, результат), ссылка на подборку (?q=…), «похожие» в окне человека.
+   Запускаем после загрузки страницы: отзывы, «до → после» и отзывы марафона лежат ниже этого скрипта. */
 const findRun = () => {
   if (!$('#fs-q')) return;
   const tidy = (t) => { t = String(t || '').replace(/[«»"“”]/g, '').replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu, '').replace(/\s+/g, ' ').trim(); if (t && t === t.toUpperCase()) t = t.charAt(0) + t.slice(1).toLowerCase(); return t; };
   const cut = (t, n) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t);
   const low = (t) => String(t || '').toLowerCase().replace(/ё/g, 'е');
-  // строка кейса: заголовок (внутр.) или бейдж + категория (во внешней заголовков нет)
-  const line = (c) => tidy(c.title) || tidy(c.quote?.title) || (c.badge ? (topCat(c) === 'none' ? `Результат в клубе: ${c.badge}` : `${c.badge} · ${CAT_META[topCat(c)].short}`) : '');
-  const PP = {}; try { JSON.parse(document.getElementById('passport-data').textContent).items.forEach((r) => (PP[r.handle] = r)); } catch (_) {}
-  const rq = (a) => { const L = revOf(a.handle).filter((q) => q.length > 40); return L.find((q) => /\d/.test(q)) || L[0]; }; // отзыв с цифрами — в приоритете
-  const I = ACC.filter((a) => !a.gone).map((a) => {
-    const pp = PP[a.handle];
-    return { a, pp, cs: a.cs.find((c) => tidy(c.title)) || a.cs.find(line), start: pp ? pp.before : null,
-      k1: low([a.niche, a.sub, pp?.niche, pp?.sub].join(' ')),
-      k2: low([a.handle, a.name, a.igName, a.bio].join(' ')),
-      k3: low([...a.cs.map((c) => [c.title, c.text, c.niche, c.quote?.t].join(' ')), ...revOf(a.handle)].join(' ')) };
+  const json = (id) => { try { return JSON.parse(document.getElementById(id).textContent); } catch (_) { return null; } };
+  const line = (c) => tidy(c.title) || tidy(c.quote?.title) || tidy(c.result) || (c.badge ? (topCat(c) === 'none' ? `Результат в клубе: ${c.badge}` : `${c.badge} · ${CAT_META[topCat(c)].short}`) : '');
+  const PP = {}; (json('passport-data')?.items || []).forEach((r) => (PP[r.handle] = r));
+  const ACCH = new Map(ACC.map((a) => [a.handle.toLowerCase(), a]));
+  const accOf = (h) => (h ? ACCH.get(String(h).toLowerCase()) : null);
+  const rq = (a) => { const L = revOf(a.handle).filter((q) => q.length > 40); return L.find((q) => /\d/.test(q)) || L[0]; };
+  const resOf = (cats) => { const s = new Set(); (cats || []).forEach((k) => { if (/^subs/.test(k)) s.add('subs'); if (/^income/.test(k)) s.add('money'); if (k === 'reel1m') s.add('reel1m'); }); return s; };
+  const accRes = (a) => { const s = new Set(); (a?.cs || []).forEach((c) => { resOf(c.categories).forEach((x) => s.add(x)); if (c.sourceGroup === 'Рилсы-миллионники') s.add('reel1m'); }); return s; };
+  const nicheOf = (a) => (a ? [a.niche, a.sub, PP[a.handle]?.niche].filter(Boolean).join(' ') : '');
+
+  /* ---- индекс ---- */
+  const I = [];
+  const add = (o) => { o.k1 = low(o.k1); o.k2 = low(o.k2); o.k3 = low(o.k3); o.w = o.a?.fi?.n || 0; I.push(o); };
+  ACC.filter((a) => !a.gone).forEach((a) => add({ t: 'p', a, res: accRes(a), k1: nicheOf(a), k2: [a.handle, a.name, a.igName, a.bio].join(' '),
+    k3: [...a.cs.map((c) => [c.title, c.text, c.niche, c.quote?.t].join(' ')), ...revOf(a.handle)].join(' ') }));
+  D.cases.forEach((c) => {
+    const a = (c.instagram || []).map(accOf).find(Boolean) || null; const mil = c.sourceGroup === 'Рилсы-миллионники';
+    if (a?.gone || !(line(c) || c.text)) return;
+    const res = resOf(c.categories); if (mil) res.add('reel1m');
+    add({ t: mil ? 'm' : 'c', c, a, res, sph: c.sphere, k1: [c.niche, nicheOf(a)].join(' '), k2: [c.name, ...(c.instagram || []), c.title, c.badge, c.result].join(' '), k3: [c.text, c.quote?.t].join(' ') });
   });
-  const CH = [['До 1 000 на старте', '@start'], ['Лайфстайл', 'лайф'], ['Психолог', 'психолог'], ['Путешествия', 'путешеств'], ['Косметолог', 'косметолог'], ['Кондитер', 'кондитер'], ['Фотограф', 'фотограф'], ['Вязание', 'вяз'], ['Дизайн интерьера', 'дизайн']];
+  ACC.filter((a) => !a.gone).forEach((a) => revOf(a.handle).filter((q) => q.length > 40).forEach((q) => add({ t: 'r', a, txt: q, res: accRes(a), k1: nicheOf(a), k2: [a.handle, a.name].join(' '), k3: q })));
+  (json('mr-data') || []).forEach((r) => { const a = accOf(r.h); if (a?.gone) return; add({ t: 'r', a, txt: r.t, title: r.title, name: r.name, niche: r.niche, photo: r.photo, res: accRes(a), k1: [r.niche, nicheOf(a)].join(' '), k2: [r.h, r.name, r.title].join(' '), k3: r.t }); });
+  (json('wall-data') || []).forEach((v) => { const a = accOf(v.h); if (a?.gone || !v.t || v.t.length < 40) return; add({ t: 'r', a, txt: v.t, name: v.n, photo: v.ph, res: accRes(a), k1: nicheOf(a), k2: [v.h, v.n].join(' '), k3: v.t }); });
+  VIDS.forEach((v) => { const a = accOf(v.h); const res = new Set(v.kind === 'money' ? ['money'] : v.kind === 'subs' ? ['subs'] : []); accRes(a).forEach((x) => res.add(x));
+    add({ t: 'v', v, a, res, k1: [v.niche, nicheOf(a)].join(' '), k2: [v.h, v.name, v.title, v.badge].join(' '), k3: '' }); });
+
+  /* ---- синонимы: любое слово группы находит всю группу ---- */
+  const SYN = [
+    ['маник', 'ногт', 'ноготк', 'nail', 'педикюр'], ['торт', 'кондит', 'десерт', 'выпеч', 'бенто', 'зефир', 'пастил', 'сладост', 'пряник'],
+    ['психол', 'психотерап', 'терапевт'], ['косметол', 'бьюти', 'омолож', 'фейс', 'уход за кож', 'эстетик'],
+    ['парикм', 'волос', 'окраш', 'стриж', 'колорист', 'блонд'], ['похуд', 'диет', 'нутрици', 'пп-', 'стройн', 'минус '],
+    ['фитнес', 'спорт', 'тренир', 'тренер', 'атлет'], ['йог', 'медитац', 'практик'], ['дач', 'сад', 'огород', 'растен', 'питомник', 'ландшафт', 'саженц'],
+    ['интерьер', 'дизайнер интерьер', 'декор'], ['ремонт', 'стройк', 'строит', 'отделк'], ['недвиж', 'риелт', 'риэлт', 'новострой'],
+    ['путеш', 'travel', 'тревел', 'турист', 'туризм', 'отдых', 'отел', 'турагент'], ['мам', 'декрет', 'материн', 'многодет', 'дети', 'детск'],
+    ['вяз', 'крючк', 'спиц'], ['шить', 'шью', 'шит', 'портн', 'ателье', 'пошив', 'лоскут'], ['украш', 'бижут', 'брош', 'бусин', 'серьг'],
+    ['нейросет', 'ии-', 'ai', 'chatgpt', 'искусствен'], ['монтаж', 'рилсмейк', 'видеомейк', 'съемк', 'capcut'], ['фотограф', 'фотосесс', 'позиров'],
+    ['таро', 'астрол', 'эзотер', 'нумеролог', 'энергопракт'], ['юрист', 'адвокат', 'закон', 'прав'], ['налог', 'бухгалт', 'финанс'],
+    ['рецеп', 'кухн', 'готовк', 'блюд', 'еда'], ['лайф', 'личный блог', 'жизн'], ['авто', 'машин', 'детейлинг'],
+    ['собак', 'кошк', 'питомц', 'животн', 'дрессир'], ['свеч', 'мыло', 'аромат', 'парфюм', 'эфирн'], ['мод', 'стилист', 'гардероб', 'образ', 'одежд'],
+    ['массаж', 'тело', 'спин', 'остеоп'], ['врач', 'доктор', 'здоров', 'медиц'], ['коуч', 'саморазвит', 'мотивац'], ['цвет', 'флорист', 'букет'],
+    ['музык', 'певиц', 'вокал', 'гитар', 'песн'], ['художн', 'картин', 'арт', 'рисов'], ['образован', 'репетит', 'учител', 'язык', 'английск']];
+  const STOP = /^(заказ|хочу|снима|снять|про|для|как|под|блог|ролик|рилс|reels|мой|моя|мои|свой|своя|начин|нача|тоже|тем|тема|это|что|или)/;
+  const stem = (w) => (w.length > 6 ? w.slice(0, -2) : w.length > 4 ? w.slice(0, -1) : w);
+  const tokens = (q) => low(q).replace(/вяж[а-я]*/g, 'вяз').replace(/шью[а-я]*/g, 'шью').split(/[\s,.;!?()]+/).filter((w) => w.length > 1 && !STOP.test(w)).map(stem);
+  const alts = (w) => { const g = SYN.find((G) => G.some((k) => w.startsWith(k.trim()) || (w.length >= 3 && k.startsWith(w)))); return g ? [...new Set([w, ...g])] : [w]; };
+  // словарь для исправления опечаток: слова из ниш и имён
+  const VOC = [...new Set(I.filter((x) => x.t === 'p').flatMap((x) => (x.k1 + ' ' + x.k2).split(/[^a-zа-я0-9]+/)).filter((w) => w.length >= 4))];
+  const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
+  const fix = (w) => { let best = null, bd = 9; const lim = w.length >= 7 ? 2 : 1; for (const v of VOC) { const s = v.slice(0, Math.max(w.length, Math.min(v.length, w.length + 1))); const dd = lev(w, s); if (dd < bd) { bd = dd; best = v; } if (!bd) break; } return bd <= lim ? best : null; };
+  const hit = (x, A) => (A.some((k) => x.k1.includes(k)) ? 100 : A.some((k) => x.k2.includes(k)) ? 30 : A.some((k) => x.k3.includes(k)) ? 10 : 0);
+
+  /* ---- интерфейс ---- */
+  const TYPES = [['all', 'Все'], ['p', 'Люди'], ['c', 'Кейсы'], ['m', 'Миллионники'], ['r', 'Отзывы'], ['v', 'Видео']];
+  const TLBL = { p: 'человек', c: 'кейс', m: 'миллионник', r: 'отзыв', v: 'видеоотзыв' };
+  const PRI = { p: 0, m: 1, c: 2, v: 3, r: 4 };
+  const CH = [['До 1 000 на старте', '@start'], ['Лайфстайл', 'лайфстайл'], ['Психолог', 'психолог'], ['Мамы', 'мамы'], ['Путешествия', 'путешествия'], ['Косметолог', 'косметолог'], ['Торты', 'торты'], ['Фотограф', 'фотограф'], ['Вязание', 'вязание'], ['Нейросети', 'нейросети'], ['Дизайн интерьера', 'дизайн интерьера']];
   $('#fs-chips').innerHTML = CH.map(([l, q]) => `<button type="button" data-q="${esc(q)}">${esc(l)}</button>`).join('');
-  let res = [], shown = 0;
-  const card = (x) => {
-    const a = x.a, pp = x.pp, cur = pp ? (pp.now || pp.after) : null, r = rq(a);
-    return `<button class="fs-card" type="button" data-h="${esc(a.handle)}"><span class="fs-top"><img src="${esc(a.photo)}" alt="" loading="lazy"><span><b>@${esc(a.handle)}</b><small>${esc((a.niche || a.sub || 'участник клуба').split(',')[0])}${a.fi ? ' · ' + esc(kfmt(a.fi.n)) + ' подписчиков' : ''}</small></span></span>` +
-      (pp && pp.before != null && cur ? `<span class="fs-pp">было ${esc(fmt(pp.before))} → сейчас ${esc(fmt(cur))}</span>` : '') +
-      (x.cs ? `<span class="fs-case">${esc(cut(line(x.cs), 90))}</span>` : '') +
-      (r ? `<q>${esc(cut(tidy(r), 170))}</q>` : '') + '</button>';
+  $('#fs-sph').insertAdjacentHTML('beforeend', SPH_ORDER.filter(([k]) => ACC.some((a) => a.sph === k)).map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join(''));
+  const nc = {}; ACC.forEach((a) => { const n = (a.niche || '').split(',')[0].trim(); if (n) nc[n] = (nc[n] || 0) + 1; });
+  $('#fs-dl').innerHTML = Object.entries(nc).sort((p, r) => r[1] - p[1]).slice(0, 250).map(([n]) => `<option value="${esc(n)}">`).join('');
+  const st = { q: '', sph: '', start: '', res: '', tab: 'all' };
+  let res = [], shown = 0, all = [], fixedNote = '';
+  const startOk = (x) => { if (st.start === '') return true; const b = x.a ? PP[x.a.handle]?.before : null; if (b == null) return false; return st.start === '0' ? b < 1000 : st.start === '1' ? b >= 1000 && b < 10000 : b >= 10000; };
+  const pass = (x) => (!st.sph || (x.a?.sph || x.sph) === st.sph) && startOk(x) && (!st.res || x.res?.has(st.res));
+  const ava = (a, photo, name) => (a?.photo || photo ? `<img src="${esc(a?.photo || photo)}" alt="" loading="lazy">` : `<span class="fs-ini">${esc(initials(name || '') || '✦')}</span>`);
+  const who = (a, name, niche) => `<b>${a ? '@' + esc(a.handle) : esc(name || 'Участник клуба')}</b><small>${esc((niche || a?.niche || a?.sub || 'участник клуба').split(',')[0])}${a?.fi ? ' · ' + esc(kfmt(a.fi.n)) + ' подписчиков' : ''}</small>`;
+  const card = (x, i) => {
+    const a = x.a, tl = st.tab === 'all' ? `<span class="fs-type">${TLBL[x.t]}</span>` : '';
+    const open = `class="fs-card" type="button" data-i="${i}"`;
+    if (x.t === 'p') { const pp = PP[a.handle], cur = pp ? (pp.now || pp.after) : null, cs = a.cs.find((c) => tidy(c.title)) || a.cs.find(line), r = rq(a);
+      return `<button ${open}>${tl}<span class="fs-top">${ava(a)}<span>${who(a)}</span></span>` + (pp && pp.before != null && cur ? `<span class="fs-pp">было ${esc(fmt(pp.before))} → сейчас ${esc(fmt(cur))}</span>` : '') +
+        (cs ? `<span class="fs-case">${esc(cut(line(cs), 90))}</span>` : '') + (r ? `<q>${esc(cut(tidy(r), 170))}</q>` : '') + '</button>'; }
+    if (x.t === 'c' || x.t === 'm') { const c = x.c, l = line(c), tx = tidy(c.text);
+      return `<button ${open}>${tl}<span class="fs-top">${ava(a, null, c.name)}<span>${who(a, c.name, c.niche)}</span></span>` + (l ? `<span class="fs-case">${esc(cut(l, 110))}</span>` : '') + (tx && tx !== l ? `<q>${esc(cut(tx, 160))}</q>` : '') + '</button>'; }
+    if (x.t === 'v') { const v = x.v;
+      return `<button ${open}>${tl}<span class="fs-vid"><img src="${esc(v.poster || '')}" alt="" loading="lazy"></span><span class="fs-case">${esc(cut(tidy(v.title), 90))}</span><span class="fs-top" style="padding-right:0">${ava(a, null, v.name)}<span>${who(a, v.name, v.niche)}</span></span></button>`; }
+    return `<button ${open}>${tl}<span class="fs-top">${ava(a, x.photo, x.name)}<span>${who(a, x.name, x.niche)}</span></span>` + (x.title ? `<span class="fs-case">${esc(cut(tidy(x.title), 90))}</span>` : '') + `<q>${esc(cut(tidy(x.txt), 200))}</q></button>`;
   };
-  const draw = () => { const step = MOB ? 4 : 6; $('#fs-res').insertAdjacentHTML('beforeend', res.slice(shown, shown + step).map(card).join('')); shown += step; $('#fs-more').hidden = shown >= res.length; };
-  const run = (key, label) => {
-    const q = low(key).trim(); $('#fs-res').innerHTML = ''; shown = 0;
-    document.querySelectorAll('#fs-chips button').forEach((b) => b.classList.toggle('on', b.textContent === label));
-    if (!q) { res = []; $('#fs-note').textContent = 'Выбери нишу или напиши, о чём хочешь снимать.'; $('#fs-more').hidden = true; return; }
-    if (q === '@start') res = I.filter((x) => x.start != null && x.start < 1000).sort((p, r) => (r.a.fi?.n || 0) - (p.a.fi?.n || 0));
-    else {
-      // грубая основа слова, чтобы «вяжу / вязание», «косметолога» находились
-      const W = q.replace(/вяж[а-я]*/g, 'вяз').replace(/шь[а-я]*/g, 'ш').split(/[\s,.]+/).filter((w) => w.length > 2 && !/^(заказ|хочу|снима|про|для|как|под|блог|ролик|рилс|reels)/.test(w)).map((w) => (w.length > 5 ? w.slice(0, -2) : w));
-      res = I.map((x) => ({ x, s: W.reduce((t, w) => t + (x.k1.includes(w) ? 100 : x.k2.includes(w) ? 30 : x.k3.includes(w) ? 10 : 0), 0) }))
-        .filter((r) => r.s > 0).sort((p, r) => r.s - p.s || (r.x.a.fi?.n || 0) - (p.x.a.fi?.n || 0)).map((r) => r.x);
-    }
-    const n = res.length;
-    $('#fs-note').textContent = !n ? 'Пока никого не нашли. Попробуй короче: «торты», «психолог», «дача».'
-      : q === '@start' ? `${n} ${plural(n, 'участник начинал', 'участника начинали', 'участников начинали')} меньше чем с 1 000 подписчиков. Нажми на карточку — откроются кейсы и отзывы.`
-      : `Участников по запросу: ${n}. Нажми на карточку — откроются кейсы и отзывы.`;
-    draw();
+  const draw = () => { const step = MOB ? 4 : 6; $('#fs-res').insertAdjacentHTML('beforeend', res.slice(shown, shown + step).map((x, j) => card(x, shown + j)).join('')); shown += step; $('#fs-more').hidden = shown >= res.length; };
+  const tabs = () => { const n = { all: all.length }; all.forEach((x) => (n[x.t] = (n[x.t] || 0) + 1));
+    $('#fs-tabs').innerHTML = all.length ? TYPES.filter(([k]) => k === 'all' || n[k]).map(([k, l]) => `<button type="button" role="tab" data-t="${k}" class="${st.tab === k ? 'on' : ''}">${l}<i>${fmt(n[k] || 0)}</i></button>`).join('') : ''; };
+  const show = () => { if (st.tab !== 'all' && !all.some((x) => x.t === st.tab)) st.tab = 'all'; res = st.tab === 'all' ? all : all.filter((x) => x.t === st.tab); $('#fs-res').innerHTML = ''; shown = 0; tabs(); draw(); };
+  const toUrl = () => { const u = new URL(location.href); ['q', 'sph', 'start', 'res', 'tab'].forEach((k) => { const v = k === 'tab' ? (st.tab === 'all' ? '' : st.tab) : st[k]; if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); });
+    const any = st.q || st.sph || st.start || st.res; u.hash = any ? 'find-s' : u.hash === '#find-s' ? '' : u.hash; history.replaceState(null, '', u.toString()); $('#fs-share').hidden = !any || !all.length; };
+  let gT; const track = () => { clearTimeout(gT); gT = setTimeout(() => { if (typeof goal === 'function' && (st.q || st.start)) goal('search', { q: st.q || '(фильтр)', found: all.length, tab: st.tab }); }, 2000); };
+  const run = () => {
+    document.querySelectorAll('#fs-chips button').forEach((b) => b.classList.toggle('on', (b.dataset.q === '@start' && st.start === '0' && !st.q) || (b.dataset.q !== '@start' && low(b.dataset.q) === low(st.q))));
+    fixedNote = '';
+    const T = tokens(st.q), any = T.length || st.sph || st.start || st.res;
+    if (!any) { all = []; res = []; $('#fs-res').innerHTML = ''; tabs(); $('#fs-more').hidden = true; $('#fs-note').textContent = 'Выбери нишу или напиши, о чём хочешь снимать.'; toUrl(); return; }
+    let A = T.map(alts);
+    // опечатки: слово, которое нигде не встречается, заменяем на похожее из словаря
+    A = A.map((g, i) => { if (I.some((x) => hit(x, g))) return g; const f = fix(T[i]); if (f) { fixedNote = f; return alts(stem(f)); } return g; });
+    const scored = (need) => I.filter(pass).map((x) => { let s = 0, m = 0; A.forEach((g) => { const h = hit(x, g); s += h; if (h) m++; }); return { x, s: T.length ? s : 1, m }; })
+      .filter((r) => (T.length ? (need ? r.m === A.length : r.m > 0) : true));
+    let R = scored(true); if (!R.length && A.length > 1) R = scored(false);
+    all = R.sort((p, r) => r.s - p.s || PRI[p.x.t] - PRI[r.x.t] || r.x.w - p.x.w).map((r) => r.x);
+    const n = all.length, np = all.filter((x) => x.t === 'p').length;
+    $('#fs-note').innerHTML = !n ? 'Пока ничего не нашли. Попробуй короче: «торты», «психолог», «дача» — или сбрось фильтры.'
+      : `${fixedNote ? `Показываю по запросу «${esc(fixedNote)}». ` : ''}Нашли: ${fmt(np)} ${plural(np, 'человек', 'человека', 'человек')} и ${fmt(n - np)} ${plural(n - np, 'историю', 'истории', 'историй')} — кейсы, отзывы и видео. Нажми на карточку.`;
+    show(); toUrl(); track();
   };
-  let tmr; $('#fs-q').addEventListener('input', (e) => { clearTimeout(tmr); tmr = setTimeout(() => run(e.target.value, ''), 200); });
-  $('#fs-chips').onclick = (e) => { const b = e.target.closest('[data-q]'); if (!b) return; const st0 = b.dataset.q === '@start'; $('#fs-q').value = st0 ? '' : b.textContent; run(st0 ? '@start' : b.dataset.q, b.textContent); };
+  const set = (k, v) => { st[k] = v; if (k === 'q') st.tab = 'all'; run(); };
+  let tmr; $('#fs-q').addEventListener('input', (e) => { clearTimeout(tmr); tmr = setTimeout(() => set('q', e.target.value.trim()), 220); });
+  $('#fs-q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { clearTimeout(tmr); set('q', e.target.value.trim()); e.target.blur(); } });
+  ['sph', 'start', 'res'].forEach((k) => { const el = $(k === 'res' ? '#fs-res-t' : '#fs-' + k); el.onchange = () => set(k, el.value); });
+  $('#fs-chips').onclick = (e) => { const b = e.target.closest('[data-q]'); if (!b) return;
+    if (b.dataset.q === '@start') { st.q = ''; $('#fs-q').value = ''; st.start = st.start === '0' ? '' : '0'; $('#fs-start').value = st.start; run(); return; }
+    $('#fs-q').value = b.textContent; set('q', b.textContent); };
+  $('#fs-tabs').onclick = (e) => { const b = e.target.closest('[data-t]'); if (!b) return; st.tab = b.dataset.t; show(); toUrl(); };
   $('#fs-more').onclick = draw;
-  $('#fs-res').onclick = (e) => { const b = e.target.closest('[data-h]'); if (b) openAcc(ACC.find((a) => a.handle === b.dataset.h)); };
+  $('#fs-share').onclick = async () => { const b = $('#fs-share'), t0 = 'Ссылка на подборку'; try { await navigator.clipboard.writeText(location.href); b.textContent = 'Скопировано ✓'; } catch (_) { prompt('Скопируй ссылку на подборку:', location.href); } setTimeout(() => (b.textContent = t0), 1800); };
+  const openText = (x) => { $('#dlg-body').innerHTML = `<div class="eyebrow">Отзыв участника клуба</div>${x.title ? `<h3>${esc(tidy(x.title))}</h3>` : ''}<p><b>${esc([x.name, x.niche].filter(Boolean).join(' · ') || 'Участник клуба')}</b></p><p>${esc(x.txt)}</p>`; $('#dlg').showModal(); };
+  $('#fs-res').onclick = (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const x = res[+b.dataset.i]; if (!x) return;
+    if (x.t === 'p') openAcc(x.a); else if (x.t === 'c' || x.t === 'm') openCase(x.c); else if (x.t === 'v') playVid(x.v.src); else if (x.a) openAcc(x.a); else openText(x); };
+
+  /* ---- «похожие из этой ниши» в окне человека ---- */
+  const _openAcc = openAcc;
+  openAcc = (a) => { _openAcc(a); if (!a) return;
+    const key = a.sub || '', L = ACC.filter((b) => b !== a && !b.gone && (key ? b.sub === key : b.sph && b.sph === a.sph)).sort((p, r) => (r.fi?.n || 0) - (p.fi?.n || 0)).slice(0, 12);
+    if (!L.length) return; const q = (a.sub && a.sub !== 'Другое' ? a.sub : (a.niche || '').split(',')[0]).trim();
+    $('#dlg-body').insertAdjacentHTML('beforeend', `<div class="fs-sim"><h4>Похожие из этой ниши</h4><div class="fs-sim-row">${L.map((b) => `<button type="button" data-sim="${esc(b.handle)}"><img src="${esc(b.photo)}" alt="" loading="lazy"><span>@${esc(b.handle)}</span>${b.fi ? `<span>${esc(kfmt(b.fi.n))}</span>` : ''}</button>`).join('')}</div>${q ? `<a href="#find-s" data-fsq="${esc(q)}">Все из ниши «${esc(q)}» →</a>` : ''}</div>`); };
+  $('#dlg-body').addEventListener('click', (e) => { const s = e.target.closest('[data-sim]'); if (s) { openAcc(accOf(s.dataset.sim)); return; }
+    const f = e.target.closest('[data-fsq]'); if (f) { e.preventDefault(); $('#dlg').close(); $('#fs-q').value = f.dataset.fsq; st.sph = ''; st.start = ''; st.res = ''; ['#fs-sph', '#fs-start', '#fs-res-t'].forEach((id) => ($(id).value = '')); set('q', f.dataset.fsq); $('#find-s').scrollIntoView({ behavior: 'smooth' }); } });
+
+  /* ---- подборка по ссылке ?q=… ---- */
+  const P = new URLSearchParams(location.search);
+  if (['q', 'sph', 'start', 'res'].some((k) => P.get(k))) {
+    st.q = P.get('q') || ''; st.sph = P.get('sph') || ''; st.start = P.get('start') || ''; st.res = P.get('res') || ''; st.tab = P.get('tab') || 'all';
+    $('#fs-q').value = st.q; $('#fs-sph').value = st.sph; $('#fs-start').value = st.start; $('#fs-res-t').value = st.res; run();
+    setTimeout(() => $('#find-s').scrollIntoView(), 300);
+  }
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', findRun); else findRun();
 
