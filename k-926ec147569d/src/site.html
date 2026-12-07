@@ -569,6 +569,30 @@ h2{line-height:1.02;margin:14px 0 22px}
 .faces-run b{display:block;font:800 14px/1.15 var(--text);white-space:nowrap}
 .faces-run small{display:block;font:600 12px/1.2 var(--text);color:#5a4500;white-space:nowrap}
 .faces-run:hover .track{animation-play-state:paused}
+/* поиск «найти участника из моей ниши» (как в концепте Жени 03.12) — сразу под первым экраном, обе версии */
+#find-s{padding-block:56px 40px}
+#find-s h2{font:900 clamp(30px,5vw,54px)/1 var(--display);text-transform:lowercase;margin:0 0 22px}
+#find-s h2 em{font-style:normal;background:linear-gradient(90deg,#f7931e,#e8336d,#8e2aa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fs-box{background:#fff8e6;border-radius:22px;padding:22px;max-width:900px}
+.fs-box label{display:block;font:600 14px/1.3 var(--text);margin-bottom:8px}
+.fs-box input{width:100%;box-sizing:border-box;font:500 18px/1.2 var(--text);padding:15px 18px;border-radius:14px;border:2px solid #e2c98a;background:#fff;color:var(--ink);outline:none}
+.fs-box input:focus{border-color:var(--y)}
+.fs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.fs-chips button{font:600 14px/1 var(--text);padding:9px 14px;border-radius:99px;border:0;background:#fff;color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px #ead9a8}
+.fs-chips button.on{background:var(--y);box-shadow:none}
+.fs-note{font:500 14px/1.4 var(--text);color:#6b5a3a;margin:12px 0 0}
+.fs-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+.fs-res:empty{display:none}
+.fs-card{display:flex;flex-direction:column;gap:8px;text-align:left;padding:14px;border-radius:18px;border:0;background:#fff;color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 2px 0 #ead9a8;transition:transform .2s,box-shadow .2s}
+.fs-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.fs-top{display:flex;align-items:center;gap:10px}
+.fs-top img{flex:none;width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--y);background:var(--y3)}
+.fs-top b{display:block;font:800 15px/1.2 var(--text);word-break:break-all}
+.fs-top small{display:block;font:600 12px/1.3 var(--text);color:#7a6230}
+.fs-pp{font:800 14px/1.2 var(--text);background:var(--y3);border-radius:10px;padding:6px 10px;align-self:flex-start}
+.fs-case{font:700 14px/1.3 var(--text)}
+.fs-card q{font:500 13px/1.35 var(--text);color:#4a3d2a;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fs-more{margin-top:14px}
 
 /* значки соцсетей */
 .si{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff}
@@ -795,10 +819,19 @@ html.pick-open{overflow:hidden}
     <div class="mission-cta"><button class="btn ghost" data-go="cases-s">Смотреть кейсы</button></div>
   </div>
 </section>
-
-
-<div class="faces-run" aria-label="Лица клуба"><div class="track" id="faces-run"></div></div>
 <!--@endif-->
+
+<section id="find-s"><div class="wrap">
+  <h2>найти участника <em>из моей ниши</em></h2>
+  <div class="fs-box">
+    <label for="fs-q">Кто в клубе уже снимает про то же, что и ты? Аккаунты, кейсы и отзывы — в одном поиске</label>
+    <input type="search" id="fs-q" placeholder="Например, вяжу на заказ" autocomplete="off">
+    <div class="fs-chips" id="fs-chips"></div>
+    <p class="fs-note" id="fs-note">Выбери нишу или напиши, о чём хочешь снимать.</p>
+    <div class="fs-res" id="fs-res"></div>
+    <button class="btn ghost fs-more" id="fs-more" type="button" hidden>Показать ещё</button>
+  </div>
+</div></section>
 
 
 <section id="ladder-s" hidden style="display:none"><div class="wrap">
@@ -1578,6 +1611,59 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
   });
   if (!L.length) $('#passport-s').hidden = true; else ppRender();
 }
+
+/* ---------- Поиск «найти участника из моей ниши» (обе версии, как в концепте Жени 03.12) ---------- */
+// запускаем после загрузки страницы: отзывы и «до → после» лежат ниже этого скрипта
+const findRun = () => {
+  if (!$('#fs-q')) return;
+  const tidy = (t) => { t = String(t || '').replace(/[«»"“”]/g, '').replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu, '').replace(/\s+/g, ' ').trim(); if (t && t === t.toUpperCase()) t = t.charAt(0) + t.slice(1).toLowerCase(); return t; };
+  const cut = (t, n) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t);
+  const low = (t) => String(t || '').toLowerCase().replace(/ё/g, 'е');
+  // строка кейса: заголовок (внутр.) или бейдж + категория (во внешней заголовков нет)
+  const line = (c) => tidy(c.title) || tidy(c.quote?.title) || (c.badge ? (topCat(c) === 'none' ? `Результат в клубе: ${c.badge}` : `${c.badge} · ${CAT_META[topCat(c)].short}`) : '');
+  const PP = {}; try { JSON.parse(document.getElementById('passport-data').textContent).items.forEach((r) => (PP[r.handle] = r)); } catch (_) {}
+  const rq = (a) => { const L = revOf(a.handle).filter((q) => q.length > 40); return L.find((q) => /\d/.test(q)) || L[0]; }; // отзыв с цифрами — в приоритете
+  const I = ACC.filter((a) => !a.gone).map((a) => {
+    const pp = PP[a.handle];
+    return { a, pp, cs: a.cs.find((c) => tidy(c.title)) || a.cs.find(line), start: pp ? pp.before : null,
+      k1: low([a.niche, a.sub, pp?.niche, pp?.sub].join(' ')),
+      k2: low([a.handle, a.name, a.igName, a.bio].join(' ')),
+      k3: low([...a.cs.map((c) => [c.title, c.text, c.niche, c.quote?.t].join(' ')), ...revOf(a.handle)].join(' ')) };
+  });
+  const CH = [['До 1 000 на старте', '@start'], ['Лайфстайл', 'лайф'], ['Психолог', 'психолог'], ['Путешествия', 'путешеств'], ['Косметолог', 'косметолог'], ['Кондитер', 'кондитер'], ['Фотограф', 'фотограф'], ['Вязание', 'вяз'], ['Дизайн интерьера', 'дизайн']];
+  $('#fs-chips').innerHTML = CH.map(([l, q]) => `<button type="button" data-q="${esc(q)}">${esc(l)}</button>`).join('');
+  let res = [], shown = 0;
+  const card = (x) => {
+    const a = x.a, pp = x.pp, cur = pp ? (pp.now || pp.after) : null, r = rq(a);
+    return `<button class="fs-card" type="button" data-h="${esc(a.handle)}"><span class="fs-top"><img src="${esc(a.photo)}" alt="" loading="lazy"><span><b>@${esc(a.handle)}</b><small>${esc((a.niche || a.sub || 'участник клуба').split(',')[0])}${a.fi ? ' · ' + esc(kfmt(a.fi.n)) + ' подписчиков' : ''}</small></span></span>` +
+      (pp && pp.before != null && cur ? `<span class="fs-pp">было ${esc(fmt(pp.before))} → сейчас ${esc(fmt(cur))}</span>` : '') +
+      (x.cs ? `<span class="fs-case">${esc(cut(line(x.cs), 90))}</span>` : '') +
+      (r ? `<q>${esc(cut(tidy(r), 170))}</q>` : '') + '</button>';
+  };
+  const draw = () => { const step = MOB ? 4 : 6; $('#fs-res').insertAdjacentHTML('beforeend', res.slice(shown, shown + step).map(card).join('')); shown += step; $('#fs-more').hidden = shown >= res.length; };
+  const run = (key, label) => {
+    const q = low(key).trim(); $('#fs-res').innerHTML = ''; shown = 0;
+    document.querySelectorAll('#fs-chips button').forEach((b) => b.classList.toggle('on', b.textContent === label));
+    if (!q) { res = []; $('#fs-note').textContent = 'Выбери нишу или напиши, о чём хочешь снимать.'; $('#fs-more').hidden = true; return; }
+    if (q === '@start') res = I.filter((x) => x.start != null && x.start < 1000).sort((p, r) => (r.a.fi?.n || 0) - (p.a.fi?.n || 0));
+    else {
+      // грубая основа слова, чтобы «вяжу / вязание», «косметолога» находились
+      const W = q.replace(/вяж[а-я]*/g, 'вяз').replace(/шь[а-я]*/g, 'ш').split(/[\s,.]+/).filter((w) => w.length > 2 && !/^(заказ|хочу|снима|про|для|как|под|блог|ролик|рилс|reels)/.test(w)).map((w) => (w.length > 5 ? w.slice(0, -2) : w));
+      res = I.map((x) => ({ x, s: W.reduce((t, w) => t + (x.k1.includes(w) ? 100 : x.k2.includes(w) ? 30 : x.k3.includes(w) ? 10 : 0), 0) }))
+        .filter((r) => r.s > 0).sort((p, r) => r.s - p.s || (r.x.a.fi?.n || 0) - (p.x.a.fi?.n || 0)).map((r) => r.x);
+    }
+    const n = res.length;
+    $('#fs-note').textContent = !n ? 'Пока никого не нашли. Попробуй короче: «торты», «психолог», «дача».'
+      : q === '@start' ? `${n} ${plural(n, 'участник начинал', 'участника начинали', 'участников начинали')} меньше чем с 1 000 подписчиков. Нажми на карточку — откроются кейсы и отзывы.`
+      : `Участников по запросу: ${n}. Нажми на карточку — откроются кейсы и отзывы.`;
+    draw();
+  };
+  let tmr; $('#fs-q').addEventListener('input', (e) => { clearTimeout(tmr); tmr = setTimeout(() => run(e.target.value, ''), 200); });
+  $('#fs-chips').onclick = (e) => { const b = e.target.closest('[data-q]'); if (!b) return; const st0 = b.dataset.q === '@start'; $('#fs-q').value = st0 ? '' : b.textContent; run(st0 ? '@start' : b.dataset.q, b.textContent); };
+  $('#fs-more').onclick = draw;
+  $('#fs-res').onclick = (e) => { const b = e.target.closest('[data-h]'); if (b) openAcc(ACC.find((a) => a.handle === b.dataset.h)); };
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', findRun); else findRun();
 
 /* ---------- Бегущая лента лиц (внутренняя версия) ---------- */
 if ($('#faces-run')) {
