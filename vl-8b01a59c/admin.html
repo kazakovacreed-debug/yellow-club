@@ -100,7 +100,7 @@ async function init(){
 }
 function gate(msg){$('#app').innerHTML=`<div class="gate"><h1 class="gt" style="font-size:34px">Виш-листы 2027</h1><p>${msg||'Страница закрыта. Откройте её по секретной ссылке.'}</p></div>`}
 function render(){
-  const f=ROWS.filter(r=>r.data);const roleOf=r=>r.r==='Наставник'?'m':r.r.startsWith('Капитан')?'c':'o';
+  const f=ROWS.filter(r=>r.data);const roleOf=r=>/марафона$/.test(r.r)?'mm':r.r==='Наставник'?'m':r.r.startsWith('Капитан')?'c':'o';
   const dreams=f.reduce((a,r)=>a+(r.data.dreams||[]).filter(ok).length,0);
   const sumM=f.reduce((a,r)=>a+num(r.data.m),0),sumNow=f.reduce((a,r)=>a+num(r.data.now),0);
   const list=ROWS.filter(r=>tab==='all'||(tab==='no'?!r.data:tab==='yes'?!!r.data:roleOf(r)===tab)).sort((a,b)=>(!!b.data-!!a.data)||num(b.data?.m)-num(a.data?.m));
@@ -108,7 +108,7 @@ function render(){
   dl.sort((a,b)=>a.d.localeCompare(b.d));
   $('#app').innerHTML=`<header><div><h1 class="gt">Виш-листы 2027</h1><p class="lead">Капитаны и наставники Жёлтого: мечты, деньги, цели с дедлайнами. Данные — из формы, обновляются сами.</p></div></header>
   <div class="kpi"><div><b>${f.length} из ${ROWS.length}</b><span>заполнили</span></div><div><b>${dreams}</b><span>мечт на картах</span></div><div><b>${rub(sumNow)}</b><span>₽/мес зарабатывают сейчас</span></div><div><b>${rub(sumM)}</b><span>₽/мес — общая цель</span></div></div>
-  <div class="tabs">${[['all','Все'],['yes','Заполнили'],['no','Не заполнили'],['m','Наставники'],['c','Капитаны']].map(([k,t])=>`<button data-t="${k}" aria-pressed="${tab===k}">${t}</button>`).join('')}</div>
+  <div class="tabs">${[['all','Все'],['yes','Заполнили'],['no','Не заполнили'],['m','Наставники'],['c','Капитаны'],['mm','Марафон']].map(([k,t])=>`<button data-t="${k}" aria-pressed="${tab===k}">${t}</button>`).join('')}</div>
   <div class="grid">${list.map(card).join('')}</div>
   <div class="dl"><h2 class="gt" style="font-size:22px">Ближайшие дедлайны</h2><table>${dl.filter(x=>x.d>=new Date().toISOString().slice(0,7)).slice(0,40).map(x=>`<tr><td>${esc(dM(x.d))}</td><td><b>${esc(x.n)}</b> — ${esc(x.t)}<br><small>${esc(x.s)}</small></td></tr>`).join('')||'<tr><td>—</td></tr>'}</table></div>`;
   document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});

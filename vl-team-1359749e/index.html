@@ -415,9 +415,12 @@ function shareBtns(){if(STAFF)return shareBtnsStaff();
   const T=t=>'https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(t);
   const o=[];
   if(me.r!=='Основатель')o.push({i:'👑',t:'Айрату в личку',s:'Покажи, к чему идёшь в 2027',main:1,u:AIRAT?'https://t.me/'+AIRAT:T(`Айрат, это мой виш-лист на 2027 💛 ${first}, ${me.t}`),copy:AIRAT?`Айрат, это мой виш-лист на 2027 💛 ${link}`:''});
+  if(/марафона$/.test(me.r)){if(me.r==='Наставник марафона')o.unshift({i:'💛',t:'Насте — куратору марафона',s:'Покажи Насте, к чему идёшь в 2027',main:1,u:'https://t.me/med_na_ya',copy:`Настя, это мой виш-лист на 2027 💛 ${link}`});o.forEach((x,j)=>{if(j&&x.main)x.main=0});}
+  else{
   o.push({i:'🔥',t:me.r==='Наставник'?'Моим капитанам':'Моей команде '+me.t,s:'Расскажи ребятам, чего ты хочешь',u:T('Команда, делюсь своей картой мечт на 2027 💛 Вот к чему я иду — и мы идём вместе с вами!')});
   o.push({i:'⚓️',t:'В капитанский чат',s:'Общий чат капитанов',u:T('Капитаны, мой виш-лист на 2027 💛 Давайте сбывать мечты вместе!')});
   if(me.r==='Наставник')o.push({i:'🌟',t:'В чат наставников',s:'Поделись с другими наставниками',u:T('Наставники, моя карта мечт на 2027 💛')});
+  }
   return `<div class="share"><h2 class="gt">Поделись мечтой</h2><p class="why">Когда о мечте знают люди рядом, она сбывается быстрее. Нажми — откроется Telegram, выбери чат.</p>
    ${o.map(x=>`<a class="sb${x.main?' main':''}" href="${esc(x.u)}" target="_blank" rel="noopener" data-copy="${esc(x.copy||'')}"><i>${x.i}</i><span>${esc(x.t)}<small>${esc(x.s)}</small></span></a>`).join('')}
    <div class="links"><button type="button" id="cp">🔗 Скопировать ссылку</button>${navigator.share?'<button type="button" id="ns">📤 Ещё куда-то</button>':''}</div></div>`;
