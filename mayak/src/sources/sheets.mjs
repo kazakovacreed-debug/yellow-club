@@ -4,6 +4,8 @@
 import { norm, num, log } from '../lib.mjs';
 
 export async function fetchSheets() {
+  // ручной прогон: тот же ответ моста, сохранённый в файл (SHEETS_FILE=путь.json)
+  if (process.env.SHEETS_FILE) { const { readFileSync } = await import('node:fs'); return { status: 'ok', data: JSON.parse(readFileSync(process.env.SHEETS_FILE, 'utf8')) }; }
   const url = process.env.SHEETS_URL, key = process.env.SHEETS_KEY;
   if (!url || !key) return { status: 'off', note: 'мост к таблицам не подключён (нет SHEETS_URL / SHEETS_KEY)' };
   const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(key), { redirect: 'follow' });
