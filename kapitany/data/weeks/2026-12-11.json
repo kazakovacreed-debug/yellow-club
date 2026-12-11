@@ -1,0 +1,1292 @@
+{
+ "week": "05.12–11.12",
+ "endDate": "2026-12-11",
+ "savedAt": "2026-12-11T23:07:25.008286Z",
+ "source": "ночная сборка 12.12 (python, без браузера: node недоступен)",
+ "people": {
+  "Алёна Антипова": {
+   "role": "наставник",
+   "followers": 39112,
+   "growth": 212,
+   "growthExact": false,
+   "reels": 17,
+   "bestReel": 4039,
+   "rank": 78,
+   "videos30": 539,
+   "normPct": 31.7,
+   "members": 59,
+   "cases": 17,
+   "teamVideosWeek": 137,
+   "week": {
+    "due": 5,
+    "stayed": 3,
+    "left": 2,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 59,
+    "silent": 31
+   },
+   "wishDreams": 10,
+   "score": 45,
+   "newCases": 0
+  },
+  "Динара Хисметова": {
+   "role": "наставник",
+   "followers": 3223,
+   "growth": 256,
+   "growthExact": true,
+   "reels": 5,
+   "bestReel": 42000,
+   "rank": 58,
+   "videos30": 610,
+   "normPct": 23.6,
+   "members": 55,
+   "cases": 26,
+   "teamVideosWeek": 120,
+   "week": {
+    "due": 1,
+    "stayed": 1,
+    "left": 0,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 56,
+    "silent": 26
+   },
+   "wishDreams": 14,
+   "score": 50,
+   "newCases": 0
+  },
+  "Оксана Козелко": {
+   "role": "наставник",
+   "followers": 54353,
+   "growth": 553,
+   "growthExact": false,
+   "reels": 23,
+   "bestReel": 549000,
+   "rank": 50,
+   "videos30": 562,
+   "normPct": 37.7,
+   "members": 61,
+   "cases": 18,
+   "teamVideosWeek": 187,
+   "week": {
+    "due": 2,
+    "stayed": 2,
+    "left": 0,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 59,
+    "silent": 28
+   },
+   "wishDreams": 10,
+   "score": 80,
+   "newCases": 2
+  },
+  "Иван Коновалов": {
+   "role": "наставник",
+   "followers": 121540,
+   "growth": 2540,
+   "growthExact": false,
+   "reels": 21,
+   "bestReel": 78900,
+   "rank": 6,
+   "videos30": 686,
+   "normPct": 27.4,
+   "members": 73,
+   "cases": 5,
+   "teamVideosWeek": 148,
+   "week": {
+    "due": 1,
+    "stayed": 1,
+    "left": 0,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 53,
+    "silent": 25
+   },
+   "wishDreams": null,
+   "score": 70,
+   "newCases": 1
+  },
+  "Екатерина Далбашы": {
+   "role": "наставник",
+   "followers": 23948,
+   "growth": 548,
+   "growthExact": false,
+   "reels": 6,
+   "bestReel": 16300,
+   "rank": 63,
+   "videos30": 514,
+   "normPct": 26,
+   "members": 50,
+   "cases": 9,
+   "teamVideosWeek": 123,
+   "week": {
+    "due": 0,
+    "stayed": 0,
+    "left": 0,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 44,
+    "silent": 22
+   },
+   "wishDreams": 10,
+   "score": 35,
+   "newCases": 0
+  },
+  "Ольга Панишева": {
+   "role": "наставник",
+   "followers": 56938,
+   "growth": 2638,
+   "growthExact": false,
+   "reels": 8,
+   "bestReel": 135000,
+   "rank": 60,
+   "videos30": 653,
+   "normPct": 27.4,
+   "members": 73,
+   "cases": 15,
+   "teamVideosWeek": 137,
+   "week": {
+    "due": 3,
+    "stayed": 1,
+    "left": 2,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 59,
+    "silent": 24
+   },
+   "wishDreams": 10,
+   "score": 35,
+   "newCases": 0
+  },
+  "Ольга Саханкова": {
+   "role": "наставник",
+   "followers": 4684,
+   "growth": 5,
+   "growthExact": true,
+   "reels": 0,
+   "bestReel": 0,
+   "rank": 75,
+   "videos30": 423,
+   "normPct": 29.7,
+   "members": 36,
+   "cases": 11,
+   "teamVideosWeek": 105,
+   "week": {
+    "due": 1,
+    "stayed": 0,
+    "left": 0,
+    "deciding": 1
+   },
+   "chat": {
+    "people": 37,
+    "silent": 17
+   },
+   "wishDreams": 10,
+   "score": 50,
+   "newCases": 0
+  },
+  "Ирина Калашникова": {
+   "role": "наставник",
+   "followers": 102234,
+   "growth": 2234,
+   "growthExact": false,
+   "reels": 10,
+   "bestReel": 84700,
+   "rank": 80,
+   "videos30": 541,
+   "normPct": 29.4,
+   "members": 51,
+   "cases": 3,
+   "teamVideosWeek": 139,
+   "week": {
+    "due": 2,
+    "stayed": 1,
+    "left": 1,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 43,
+    "silent": 16
+   },
+   "wishDreams": null,
+   "score": 45,
+   "newCases": 0
+  },
+  "Татьяна Сокол": {
+   "role": "наставник",
+   "followers": 61427,
+   "growth": 1127,
+   "growthExact": false,
+   "reels": 6,
+   "bestReel": 8551,
+   "rank": 36,
+   "videos30": 829,
+   "normPct": 36.8,
+   "members": 56,
+   "cases": 11,
+   "teamVideosWeek": 202,
+   "week": {
+    "due": 11,
+    "stayed": 3,
+    "left": 8,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 52,
+    "silent": 24
+   },
+   "wishDreams": 12,
+   "score": 55,
+   "newCases": 0
+  },
+  "Кристина Еске": {
+   "role": "наставник",
+   "followers": 70177,
+   "growth": -24523,
+   "growthExact": false,
+   "reels": 12,
+   "bestReel": 12100,
+   "rank": 35,
+   "videos30": 1017,
+   "normPct": 25,
+   "members": 99,
+   "cases": 28,
+   "teamVideosWeek": 230,
+   "week": {
+    "due": 3,
+    "stayed": 0,
+    "left": 3,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 68,
+    "silent": 43
+   },
+   "wishDreams": 10,
+   "score": 20,
+   "newCases": 3
+  },
+  "Таня Хайретдинова": {
+   "role": "наставник",
+   "followers": 90991,
+   "growth": 878,
+   "growthExact": true,
+   "reels": 13,
+   "bestReel": 11100,
+   "rank": 53,
+   "videos30": 568,
+   "normPct": 35.7,
+   "members": 42,
+   "cases": 6,
+   "teamVideosWeek": 124,
+   "week": {
+    "due": 3,
+    "stayed": 0,
+    "left": 3,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 39,
+    "silent": 18
+   },
+   "wishDreams": null,
+   "score": 55,
+   "newCases": 0
+  },
+  "Мари Примак": {
+   "role": "наставник",
+   "followers": 306108,
+   "growth": 5108,
+   "growthExact": false,
+   "reels": 21,
+   "bestReel": 160000,
+   "rank": 67,
+   "videos30": 686,
+   "normPct": 14.8,
+   "members": 60,
+   "cases": 14,
+   "teamVideosWeek": 142,
+   "week": {
+    "due": 2,
+    "stayed": 0,
+    "left": 2,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 60,
+    "silent": 35
+   },
+   "wishDreams": null,
+   "score": 30,
+   "newCases": 0
+  },
+  "Светлана Данилова": {
+   "role": "наставник",
+   "followers": 24233,
+   "growth": 833,
+   "growthExact": false,
+   "reels": 13,
+   "bestReel": 152000,
+   "rank": 56,
+   "videos30": 335,
+   "normPct": 24,
+   "members": 49,
+   "cases": 8,
+   "teamVideosWeek": 63,
+   "week": {
+    "due": 2,
+    "stayed": 0,
+    "left": 2,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 38,
+    "silent": 23
+   },
+   "wishDreams": 10,
+   "score": 10,
+   "newCases": 0
+  },
+  "Аксана Алиева": {
+   "role": "капитан",
+   "followers": 668706,
+   "growth": 1706,
+   "growthExact": false,
+   "reels": 13,
+   "bestReel": 306000,
+   "rank": 57,
+   "videos30": 643,
+   "normPct": 34.6,
+   "members": 52,
+   "cases": 16,
+   "teamVideosWeek": 215,
+   "week": {
+    "due": 1,
+    "stayed": 0,
+    "left": 1,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 51,
+    "silent": 27
+   },
+   "wishDreams": 11,
+   "score": 30,
+   "newCases": 0
+  },
+  "Алина": {
+   "role": "капитан",
+   "followers": 52572,
+   "growth": 572,
+   "growthExact": false,
+   "reels": 11,
+   "bestReel": 14800,
+   "rank": 91,
+   "videos30": 281,
+   "normPct": 29.6,
+   "members": 27,
+   "cases": 8,
+   "teamVideosWeek": 75,
+   "week": {
+    "due": 2,
+    "stayed": 1,
+    "left": 1,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 23,
+    "silent": 11
+   },
+   "wishDreams": 12,
+   "score": 35,
+   "newCases": 0
+  },
+  "Анастасия Подшивалина": {
+   "role": "капитан",
+   "followers": 4192,
+   "growth": 211,
+   "growthExact": true,
+   "reels": 6,
+   "bestReel": 319000,
+   "rank": 72,
+   "videos30": 570,
+   "normPct": 17.6,
+   "members": 67,
+   "cases": 1,
+   "teamVideosWeek": 105,
+   "week": {
+    "due": 3,
+    "stayed": 1,
+    "left": 2,
+    "deciding": 0
+   },
+   "chat": null,
+   "wishDreams": 11,
+   "score": 0,
+   "newCases": 0
+  },
+  "Анастасия Цветкова": {
+   "role": "капитан",
+   "followers": 54157,
+   "growth": 4857,
+   "growthExact": false,
+   "reels": 10,
+   "bestReel": 264000,
+   "rank": 95,
+   "videos30": 379,
+   "normPct": 30.2,
+   "members": 42,
+   "cases": 5,
+   "teamVideosWeek": 144,
+   "week": {
+    "due": 3,
+    "stayed": 1,
+    "left": 2,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 38,
+    "silent": 25
+   },
+   "wishDreams": 10,
+   "score": 30,
+   "newCases": 0
+  },
+  "Анетта": {
+   "role": "капитан",
+   "followers": 6694,
+   "growth": 18,
+   "growthExact": true,
+   "reels": 11,
+   "bestReel": 4417,
+   "rank": 100,
+   "videos30": 333,
+   "normPct": 13.5,
+   "members": 36,
+   "cases": 4,
+   "teamVideosWeek": 58,
+   "week": {
+    "due": 0,
+    "stayed": 0,
+    "left": 0,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 35,
+    "silent": 24
+   },
+   "wishDreams": 10,
+   "score": 35,
+   "newCases": 0
+  },
+  "Анна": {
+   "role": "капитан",
+   "followers": 92699,
+   "growth": 599,
+   "growthExact": false,
+   "reels": 5,
+   "bestReel": 59500,
+   "rank": 59,
+   "videos30": 467,
+   "normPct": 34.2,
+   "members": 37,
+   "cases": 6,
+   "teamVideosWeek": 111,
+   "week": {
+    "due": 19,
+    "stayed": 8,
+    "left": 11,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 39,
+    "silent": 23
+   },
+   "wishDreams": null,
+   "score": 10,
+   "newCases": 0
+  },
+  "Анна Лопатухина": {
+   "role": "капитан",
+   "followers": 5776,
+   "growth": 162,
+   "growthExact": true,
+   "reels": 19,
+   "bestReel": 7180,
+   "rank": 73,
+   "videos30": 562,
+   "normPct": 23.2,
+   "members": 55,
+   "cases": 2,
+   "teamVideosWeek": 127,
+   "week": {
+    "due": 5,
+    "stayed": 1,
+    "left": 4,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 38,
+    "silent": 19
+   },
+   "wishDreams": null,
+   "score": 20,
+   "newCases": 0
+  },
+  "Вероника Рожко": {
+   "role": "капитан",
+   "followers": 9890,
+   "growth": 460,
+   "growthExact": true,
+   "reels": 8,
+   "bestReel": 3535,
+   "rank": 109,
+   "videos30": 188,
+   "normPct": 13.5,
+   "members": 52,
+   "cases": 3,
+   "teamVideosWeek": 58,
+   "week": {
+    "due": 13,
+    "stayed": 2,
+    "left": 11,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 25,
+    "silent": 17
+   },
+   "wishDreams": 10,
+   "score": 10,
+   "newCases": 0
+  },
+  "Евгений Рудаков": {
+   "role": "капитан",
+   "followers": 228211,
+   "growth": 3211,
+   "growthExact": false,
+   "reels": "31+",
+   "bestReel": 138000,
+   "rank": 82,
+   "videos30": 334,
+   "normPct": 20.7,
+   "members": 29,
+   "cases": 5,
+   "teamVideosWeek": 29,
+   "week": {
+    "due": 2,
+    "stayed": 0,
+    "left": 2,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 27,
+    "silent": 15
+   },
+   "wishDreams": null,
+   "score": 20,
+   "newCases": 0
+  },
+  "Евгения Давыдова": {
+   "role": "капитан",
+   "followers": 135432,
+   "growth": 432,
+   "growthExact": false,
+   "reels": 6,
+   "bestReel": 8963,
+   "rank": 114,
+   "videos30": 0,
+   "normPct": 0,
+   "members": 0,
+   "cases": 0,
+   "teamVideosWeek": 0,
+   "week": {
+    "due": 0,
+    "stayed": 0,
+    "left": 0,
+    "deciding": 0
+   },
+   "chat": null,
+   "wishDreams": null,
+   "score": 25,
+   "newCases": 0
+  },
+  "Елена Матвеева": {
+   "role": "капитан",
+   "followers": 156166,
+   "growth": 1267,
+   "growthExact": true,
+   "reels": 9,
+   "bestReel": 453000,
+   "rank": 66,
+   "videos30": 441,
+   "normPct": 26.7,
+   "members": 44,
+   "cases": 5,
+   "teamVideosWeek": 88,
+   "week": {
+    "due": 2,
+    "stayed": 1,
+    "left": 1,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 43,
+    "silent": 23
+   },
+   "wishDreams": 12,
+   "score": 30,
+   "newCases": 2
+  },
+  "Зафира Байшураева": {
+   "role": "капитан",
+   "followers": 55637,
+   "growth": 2537,
+   "growthExact": false,
+   "reels": 11,
+   "bestReel": 417000,
+   "rank": 107,
+   "videos30": 237,
+   "normPct": 20,
+   "members": 29,
+   "cases": 2,
+   "teamVideosWeek": 48,
+   "week": {
+    "due": 1,
+    "stayed": 0,
+    "left": 1,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 31,
+    "silent": 24
+   },
+   "wishDreams": 10,
+   "score": 20,
+   "newCases": 0
+  },
+  "Илья Гончаров": {
+   "role": "капитан",
+   "followers": 143674,
+   "growth": 3674,
+   "growthExact": false,
+   "reels": 7,
+   "bestReel": 70700,
+   "rank": 76,
+   "videos30": 238,
+   "normPct": 19.2,
+   "members": 25,
+   "cases": 5,
+   "teamVideosWeek": 53,
+   "week": {
+    "due": 0,
+    "stayed": 0,
+    "left": 0,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 25,
+    "silent": 11
+   },
+   "wishDreams": null,
+   "score": 60,
+   "newCases": 0
+  },
+  "Ирина Алферова": {
+   "role": "капитан",
+   "followers": 41282,
+   "growth": 5582,
+   "growthExact": false,
+   "reels": 5,
+   "bestReel": 7742,
+   "rank": 104,
+   "videos30": 287,
+   "normPct": 14.6,
+   "members": 40,
+   "cases": 4,
+   "teamVideosWeek": 73,
+   "week": {
+    "due": 3,
+    "stayed": 0,
+    "left": 3,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 32,
+    "silent": 19
+   },
+   "wishDreams": 10,
+   "score": 10,
+   "newCases": 0
+  },
+  "Ирина Пасова": {
+   "role": "капитан",
+   "followers": 20593,
+   "growth": 193,
+   "growthExact": false,
+   "reels": 18,
+   "bestReel": 12800,
+   "rank": 27,
+   "videos30": 698,
+   "normPct": 36.4,
+   "members": 43,
+   "cases": 6,
+   "teamVideosWeek": 146,
+   "week": {
+    "due": 13,
+    "stayed": 5,
+    "left": 8,
+    "deciding": 0
+   },
+   "chat": null,
+   "wishDreams": 10,
+   "score": 40,
+   "newCases": 2
+  },
+  "Карина Демерчян": {
+   "role": "капитан",
+   "followers": 878,
+   "growth": -10,
+   "growthExact": true,
+   "reels": 9,
+   "bestReel": 1828,
+   "rank": 77,
+   "videos30": 616,
+   "normPct": 35.2,
+   "members": 53,
+   "cases": 5,
+   "teamVideosWeek": 130,
+   "week": {
+    "due": 1,
+    "stayed": 0,
+    "left": 1,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 49,
+    "silent": 24
+   },
+   "wishDreams": 10,
+   "score": 55,
+   "newCases": 0
+  },
+  "Марина Попова": {
+   "role": "капитан",
+   "followers": 4680,
+   "growth": 29,
+   "growthExact": true,
+   "reels": 14,
+   "bestReel": 10700,
+   "rank": 28,
+   "videos30": 589,
+   "normPct": 34.9,
+   "members": 42,
+   "cases": 4,
+   "teamVideosWeek": 166,
+   "week": {
+    "due": 1,
+    "stayed": 0,
+    "left": 1,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 39,
+    "silent": 18
+   },
+   "wishDreams": 10,
+   "score": 35,
+   "newCases": 0
+  },
+  "Матвей Начинов": {
+   "role": "капитан",
+   "followers": 34794,
+   "growth": 994,
+   "growthExact": false,
+   "reels": 27,
+   "bestReel": 16700,
+   "rank": 42,
+   "videos30": 654,
+   "normPct": 29.2,
+   "members": 48,
+   "cases": 8,
+   "teamVideosWeek": 146,
+   "week": {
+    "due": 16,
+    "stayed": 6,
+    "left": 9,
+    "deciding": 1
+   },
+   "chat": {
+    "people": 41,
+    "silent": 23
+   },
+   "wishDreams": null,
+   "score": 30,
+   "newCases": 7
+  },
+  "Маша Фатеева": {
+   "role": "капитан",
+   "followers": 80587,
+   "growth": 7887,
+   "growthExact": false,
+   "reels": 10,
+   "bestReel": 223000,
+   "rank": 93,
+   "videos30": 355,
+   "normPct": 23.8,
+   "members": 42,
+   "cases": 0,
+   "teamVideosWeek": 76,
+   "week": {
+    "due": 2,
+    "stayed": 1,
+    "left": 1,
+    "deciding": 0
+   },
+   "chat": null,
+   "wishDreams": null,
+   "score": 20,
+   "newCases": 0
+  },
+  "Мила Раевская": {
+   "role": "капитан",
+   "followers": 10436,
+   "growth": 236,
+   "growthExact": false,
+   "reels": 21,
+   "bestReel": 17400,
+   "rank": 101,
+   "videos30": 358,
+   "normPct": 12.5,
+   "members": 55,
+   "cases": 7,
+   "teamVideosWeek": 65,
+   "week": {
+    "due": 2,
+    "stayed": 0,
+    "left": 2,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 44,
+    "silent": 29
+   },
+   "wishDreams": 10,
+   "score": 20,
+   "newCases": 4
+  },
+  "Наталья Раскольникова": {
+   "role": "капитан",
+   "followers": 10130,
+   "growth": 955,
+   "growthExact": true,
+   "reels": 9,
+   "bestReel": 21500,
+   "rank": 61,
+   "videos30": 495,
+   "normPct": 26.7,
+   "members": 44,
+   "cases": 5,
+   "teamVideosWeek": 127,
+   "week": {
+    "due": 2,
+    "stayed": 0,
+    "left": 2,
+    "deciding": 0
+   },
+   "chat": null,
+   "wishDreams": 13,
+   "score": 20,
+   "newCases": 0
+  },
+  "Наталья Швирикасова": {
+   "role": "капитан",
+   "followers": 159549,
+   "growth": 1549,
+   "growthExact": false,
+   "reels": 6,
+   "bestReel": 42400,
+   "rank": 90,
+   "videos30": 611,
+   "normPct": 24.4,
+   "members": 77,
+   "cases": 7,
+   "teamVideosWeek": 134,
+   "week": {
+    "due": 0,
+    "stayed": 0,
+    "left": 0,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 72,
+    "silent": 41
+   },
+   "wishDreams": 10,
+   "score": 35,
+   "newCases": 0
+  },
+  "Павел Ткаченко": {
+   "role": "капитан",
+   "followers": 9983,
+   "growth": 418,
+   "growthExact": true,
+   "reels": 14,
+   "bestReel": 83200,
+   "rank": 52,
+   "videos30": 564,
+   "normPct": 20.7,
+   "members": 81,
+   "cases": 3,
+   "teamVideosWeek": 172,
+   "week": {
+    "due": 11,
+    "stayed": 1,
+    "left": 10,
+    "deciding": 0
+   },
+   "chat": null,
+   "wishDreams": 10,
+   "score": 20,
+   "newCases": 0
+  },
+  "Регина Валиева": {
+   "role": "капитан",
+   "followers": 5986,
+   "growth": 616,
+   "growthExact": true,
+   "reels": 19,
+   "bestReel": 172000,
+   "rank": 25,
+   "videos30": 1001,
+   "normPct": 44,
+   "members": 50,
+   "cases": 13,
+   "teamVideosWeek": 248,
+   "week": {
+    "due": 0,
+    "stayed": 0,
+    "left": 0,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 52,
+    "silent": 30
+   },
+   "wishDreams": 14,
+   "score": 65,
+   "newCases": 1
+  },
+  "Роман Ким": {
+   "role": "капитан",
+   "followers": 105729,
+   "growth": 729,
+   "growthExact": false,
+   "reels": 3,
+   "bestReel": 30300,
+   "rank": 89,
+   "videos30": 463,
+   "normPct": 14.3,
+   "members": 77,
+   "cases": 2,
+   "teamVideosWeek": 147,
+   "week": {
+    "due": 2,
+    "stayed": 2,
+    "left": 0,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 51,
+    "silent": 31
+   },
+   "wishDreams": 10,
+   "score": 25,
+   "newCases": 0
+  },
+  "Таисия Дейнега": {
+   "role": "капитан",
+   "followers": 3730,
+   "growth": 94,
+   "growthExact": true,
+   "reels": 7,
+   "bestReel": 21600,
+   "rank": 45,
+   "videos30": 555,
+   "normPct": 36.6,
+   "members": 41,
+   "cases": 8,
+   "teamVideosWeek": 140,
+   "week": {
+    "due": 3,
+    "stayed": 2,
+    "left": 1,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 39,
+    "silent": 19
+   },
+   "wishDreams": 10,
+   "score": 70,
+   "newCases": 0
+  },
+  "Юлия Жбанова": {
+   "role": "капитан",
+   "followers": 184868,
+   "growth": 1868,
+   "growthExact": false,
+   "reels": 21,
+   "bestReel": 926000,
+   "rank": 65,
+   "videos30": 445,
+   "normPct": 32.3,
+   "members": 31,
+   "cases": 6,
+   "teamVideosWeek": 82,
+   "week": {
+    "due": 0,
+    "stayed": 0,
+    "left": 0,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 27,
+    "silent": 15
+   },
+   "wishDreams": 10,
+   "score": 55,
+   "newCases": 0
+  },
+  "Юлия Комиссарова": {
+   "role": "капитан",
+   "followers": 2800,
+   "growth": -5,
+   "growthExact": true,
+   "reels": 6,
+   "bestReel": 546,
+   "rank": 97,
+   "videos30": 353,
+   "normPct": 22.5,
+   "members": 40,
+   "cases": 5,
+   "teamVideosWeek": 85,
+   "week": {
+    "due": 2,
+    "stayed": 0,
+    "left": 2,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 34,
+    "silent": 20
+   },
+   "wishDreams": 10,
+   "score": 10,
+   "newCases": 1
+  },
+  "Александр Овчаренко": {
+   "role": "капитан",
+   "followers": 13488,
+   "growth": 162,
+   "growthExact": true,
+   "reels": 6,
+   "bestReel": 7242,
+   "rank": 112,
+   "videos30": 109,
+   "normPct": 2.8,
+   "members": 35,
+   "cases": 4,
+   "teamVideosWeek": 18,
+   "week": {
+    "due": 2,
+    "stayed": 0,
+    "left": 2,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 36,
+    "silent": 25
+   },
+   "wishDreams": 10,
+   "score": 10,
+   "newCases": 4
+  },
+  "Алеся Чирш": {
+   "role": "капитан",
+   "followers": 11896,
+   "growth": 996,
+   "growthExact": false,
+   "reels": 7,
+   "bestReel": 95900,
+   "rank": 96,
+   "videos30": 475,
+   "normPct": 16.5,
+   "members": 79,
+   "cases": 8,
+   "teamVideosWeek": 95,
+   "week": {
+    "due": 25,
+    "stayed": 10,
+    "left": 15,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 63,
+    "silent": 43
+   },
+   "wishDreams": 11,
+   "score": 0,
+   "newCases": 0
+  },
+  "Анна Карелина": {
+   "role": "капитан",
+   "followers": 91570,
+   "growth": 970,
+   "growthExact": false,
+   "reels": "25+",
+   "bestReel": 371000,
+   "rank": 87,
+   "videos30": 524,
+   "normPct": 32.4,
+   "members": 37,
+   "cases": 5,
+   "teamVideosWeek": 138,
+   "week": {
+    "due": 1,
+    "stayed": 0,
+    "left": 1,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 29,
+    "silent": 13
+   },
+   "wishDreams": 10,
+   "score": 35,
+   "newCases": 1
+  },
+  "Вика Пашкова": {
+   "role": "капитан",
+   "followers": 22543,
+   "growth": 443,
+   "growthExact": false,
+   "reels": 17,
+   "bestReel": 13800,
+   "rank": 88,
+   "videos30": 433,
+   "normPct": 21.6,
+   "members": 36,
+   "cases": 2,
+   "teamVideosWeek": 102,
+   "week": {
+    "due": 3,
+    "stayed": 0,
+    "left": 3,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 36,
+    "silent": 26
+   },
+   "wishDreams": 10,
+   "score": 20,
+   "newCases": 0
+  },
+  "Ильмира Тулбаева": {
+   "role": "капитан",
+   "followers": 10871,
+   "growth": 1179,
+   "growthExact": true,
+   "reels": 10,
+   "bestReel": 34900,
+   "rank": 84,
+   "videos30": 284,
+   "normPct": 26.5,
+   "members": 33,
+   "cases": 4,
+   "teamVideosWeek": 62,
+   "week": {
+    "due": 2,
+    "stayed": 2,
+    "left": 0,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 26,
+    "silent": 15
+   },
+   "wishDreams": 10,
+   "score": 45,
+   "newCases": 1
+  },
+  "Ксения Левакова": {
+   "role": "капитан",
+   "followers": 212,
+   "growth": 0,
+   "growthExact": true,
+   "reels": 5,
+   "bestReel": 692,
+   "rank": 111,
+   "videos30": 121,
+   "normPct": 6.1,
+   "members": 32,
+   "cases": 4,
+   "teamVideosWeek": 17,
+   "week": {
+    "due": 6,
+    "stayed": 1,
+    "left": 5,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 27,
+    "silent": 20
+   },
+   "wishDreams": 11,
+   "score": 0,
+   "newCases": 0
+  },
+  "Елена": {
+   "role": "капитан",
+   "followers": 25671,
+   "growth": 71,
+   "growthExact": false,
+   "reels": 2,
+   "bestReel": 0,
+   "rank": 110,
+   "videos30": 236,
+   "normPct": 12.8,
+   "members": 46,
+   "cases": 0,
+   "teamVideosWeek": 61,
+   "week": {
+    "due": 3,
+    "stayed": 1,
+    "left": 2,
+    "deciding": 0
+   },
+   "chat": {
+    "people": 50,
+    "silent": 37
+   },
+   "wishDreams": 10,
+   "score": 0,
+   "newCases": 0
+  }
+ },
+ "club": {
+  "срок": 241,
+  "остались": 78,
+  "слились": 161,
+  "решают": 2
+ }
+}
