@@ -51,7 +51,7 @@ mb.onclick=e=>{e.preventDefault();e.stopPropagation();if(SEA.playing){SEA.stop()
 const first=e=>{if(e&&e.target===mb)return;if(!pref())return;SEA.start();mui();setTimeout(()=>{if(SEA.playing)['pointerdown','pointerup','touchend','click','keydown'].forEach(t=>removeEventListener(t,first,true))},500)};
 if(pref())SEA.start();mui();
 ['pointerdown','pointerup','touchend','click','keydown'].forEach(t=>addEventListener(t,first,true));
-let S="",I="",C="";const N=250000;const SRC="https://api.airat-reels.com/yc/mk-f10440b722/";let LD=null;
+let S="",I="",C="";const N=250000;const SRC="https://club.airat-reels.com/mk-f10440b722/";let LD=null;
 const pick=(t,k)=>{const a=t.indexOf(k+'="');if(a<0)throw "nf";const b=t.indexOf('"',a+k.length+2);return t.slice(a+k.length+2,b)};
 const load=()=>LD||(LD=fetch(SRC+"index.html?t="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const j=t.indexOf("const S=");const x=t.slice(j);S=pick(x,"S");I=pick(x,",I").replace(/^/,"");C=pick(x,",C")}).catch(e=>{LD=null;throw e}));
 load().catch(()=>{});
