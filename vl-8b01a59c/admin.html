@@ -77,7 +77,7 @@ a.lnk{display:inline-block;margin-top:10px;font-weight:800;color:#E0475B}
 <div class="wrap" id="app"><div class="gate">Загружаю…</div></div>
 <dialog id="dlg"></dialog>
 <script>
-const ENDPOINT='https://script.google.com/macros/s/AKfycbxubicSppRtLLjtSGhRyCHGmTKcN_zwc-KoH-tbwG4lB6GDcd1jqF3Ncrvf_tVPfZslvQ/exec';
+const ENDPOINT='https://api.airat-reels.com/vishlist/';
 const FORM=location.href.replace(/admin[^/]*\.html.*$/,'').replace(/[?#].*$/,'');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

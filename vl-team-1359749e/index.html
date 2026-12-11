@@ -177,7 +177,7 @@ input[type=date],input[type=month]{min-height:48px}
 <div class="wrap" id="app"><div class="gate">Загружаю…</div></div>
 <div class="toast" id="toast"></div>
 <script>
-const ENDPOINT='https://script.google.com/macros/s/AKfycbxubicSppRtLLjtSGhRyCHGmTKcN_zwc-KoH-tbwG4lB6GDcd1jqF3Ncrvf_tVPfZslvQ/exec';
+const ENDPOINT='https://api.airat-reels.com/vishlist/';
 const PEOPLE=[{"h": "eefade63824591de377c0a41", "n": "Женя", "r": "Менеджер", "t": "«Жёлтый клуб»", "fol": 0, "tg": "", "ini": "Ж"}, {"h": "57b6963e1ca1ad258da1bafe", "n": "Сандра", "r": "Менеджер", "t": "«Жёлтый клуб»", "fol": 0, "tg": "", "ini": "С"}, {"h": "f409aded056385544f932d34", "n": "Арина", "r": "Менеджер", "t": "«Жёлтый клуб»", "fol": 0, "tg": "", "ini": "А"}];
 const STAFF=true;
 const TEAMCHAT='https://t.me/c/3841484076/999999';
@@ -543,7 +543,7 @@ function loginScreen(){
    <ul class="tgsteps"><li><b>1</b>Откроется наш бот в Telegram</li><li><b>2</b>Нажми «Старт» (или «Запустить»)</li><li><b>3</b>Вернись сюда — карточка откроется сама</li></ul>
    <div class="tgwait" id="tw" hidden><span class="spin"></span>Жду подтверждение из Telegram…</div>
    <div class="lerr" id="te" style="text-align:center"></div>
-   <button class="alt" id="alt" type="button">Нет Telegram на этом устройстве? Войти по нику</button></section>`;
+   <p class="why" style="text-align:center;margin-top:14px">Нет Telegram на этом устройстве? Напиши Насте <b>@kazakova_tg</b> — пришлём личную ссылку 💛</p></section>`;
   const n=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
   const url='https://t.me/'+BOT+'?start='+n;
   $('#tgb').href=url;
@@ -555,7 +555,6 @@ function loginScreen(){
     if(POLL){POLL.k++;POLL.t=setTimeout(check,POLL.k>120?8000:2500)}};
   $('#tgb').addEventListener('click',()=>{$('#te').textContent='';$('#tw').hidden=false;
     if(!POLL){POLL={k:0,v:()=>{if(document.visibilityState==='visible'&&POLL){clearTimeout(POLL.t);check()}}};document.addEventListener('visibilitychange',POLL.v);POLL.t=setTimeout(check,3000)}});
-  $('#alt').onclick=()=>{stopPoll();nickScreen()};
 }
 function nickScreen(){
   const list=PEOPLE.slice();
