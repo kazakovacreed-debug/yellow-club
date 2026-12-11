@@ -22,7 +22,7 @@
 
 
 <details class="discuss" id="discuss" style="margin:14px 0 18px;border:2px dashed #7B2A9E;border-radius:18px;background:#fbf7ff;padding:4px 18px">
-<summary style="cursor:pointer;font-weight:800;padding:12px 0;font-size:17px">🗣 Для обсуждения на созвоне 12.12: порог кейса и общий балл капитана</summary>
+<summary style="cursor:pointer;font-weight:800;padding:12px 0;font-size:17px">🗣 Для обсуждения на созвоне 12.12: порог кейса и общий рейтинг капитанов</summary>
 <div style="padding:0 0 16px;line-height:1.5">
 <h3 style="margin:6px 0">1. Что считаем кейсом</h3>
 <div style="background:#fff;border-radius:14px;padding:12px 14px;margin:0 0 14px;border-left:5px solid #FFD21F">
@@ -30,8 +30,8 @@
 <p style="margin:0 0 6px">Если участник <b>перешёл к вам из другой команды</b>, присылайте его <b>точку А</b> (сколько было, когда пришёл к вам) и <b>точку Б</b> (до какого результата дошёл с вами). Считаем рост, который был с вами.</p>
 <p style="margin:0;color:#5a4f7a;font-size:14px">Как присылать: ник Instagram, было → стало, даты и скрин. Сейчас капитанам называли разные цифры: 200+, 1 000 и 3 000. Договариваемся на созвоне об одной.</p>
 </div>
-<h3 style="margin:6px 0">2. Общий балл капитана: критерии на согласование</h3>
-<p>Сейчас в отчёте 9 отдельных рейтингов, капитана целиком сравнить не по чему. Предлагаем один общий балл, как «Ход яхты» в Маяке, но по своим критериям. Выполнил критерий за неделю — получаешь его вес целиком, не выполнил — 0. Большие и маленькие команды сравниваются честно: почти всё считаем в процентах от числа людей в команде.</p>
+<h3 style="margin:6px 0">2. Один общий рейтинг капитанов: критерии на согласование</h3>
+<p>Сейчас в отчёте 9 отдельных рейтингов, капитана целиком сравнить не по чему. Предлагаем один общий показатель — рейтинг капитана, который складывается из 6 критериев с весами. Выполнил критерий за неделю — получаешь его вес целиком, не выполнил — 0. Большие и маленькие команды сравниваются честно: почти всё считаем в процентах от числа людей в команде.</p>
 <table style="width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px">
 <tr style="background:#efe6ff"><th style="text-align:left;padding:6px">Критерий</th><th style="padding:6px">Вес</th><th style="text-align:left;padding:6px">Засчитываем, если за неделю</th></tr>
 <tr><td style="padding:6px">🔁 Люди не слились</td><td style="text-align:center">25%</td><td>из тех, у кого был срок, остались в клубе от 60% (цель 60–70%)</td></tr>
@@ -42,19 +42,16 @@
 <tr><td style="padding:6px">⭐ Подписчики капитана</td><td style="text-align:center">10%</td><td>прирост больше 1 000 подписчиков за неделю</td></tr>
 <tr style="background:#fff7d6"><td style="padding:6px"><b>Итого</b></td><td style="text-align:center"><b>90%</b></td><td>10% пока не распределены: решаем, что добавить, например кейсы</td></tr>
 </table>
-<p>Посчитанный балл каждого капитана — во вкладке <b>«Общий балл»</b> в рейтинге. Нажмите на человека, чтобы увидеть, какие критерии выполнены. Пока это черновик по данным прошлой недели.</p>
+<p><b>Как бы выглядела общая таблица, если примем это решение.</b> Пример по данным недели 28.11–05.12: наставники и капитаны вместе, по каждому критерию видно, засчитан он или нет. Тот же балл есть во вкладке «Общий балл» в рейтингах ниже: там можно нажать на человека и посмотреть цифры.</p>
+<div id="scoreTable" style="overflow-x:auto;margin:6px 0 12px"></div>
 <p><b>Что решить:</b></p>
 <ol style="margin-top:0">
 <li>Согласовываем критерии и веса как в таблице?</li>
 <li>Куда отдаём оставшиеся 10%: кейсы или что-то другое?</li>
 <li>«Всё или ничего» или частичный балл? Например, при 30% снимающих давать половину веса.</li>
 <li>Порог «не слились»: 60% или 70%?</li>
-<li>Кому показываем общий балл: всем капитанам или только Айрату и наставникам.</li>
+<li>Кому показываем общую таблицу: всем капитанам или только Айрату и наставникам.</li>
 </ol>
-<p style="color:#5a4f7a;font-size:13px">Для сравнения — как общий балл («Ход яхты») устроен в Маяке, регата недели 10.12.</p>
-<figure style="margin:10px 0"><img src="assets/discuss/mayak-hod-yahty.jpg" alt="Маяк: что двигает яхту" loading="lazy" style="width:100%;border-radius:14px"><figcaption style="font-size:13px;color:#5a4f7a">Маяк → Регата: что двигает яхту и как читать регату</figcaption></figure>
-<figure style="margin:10px 0"><img src="assets/discuss/mayak-regata.jpg" alt="Маяк: регата, топ-12" loading="lazy" style="width:100%;border-radius:14px"><figcaption style="font-size:13px;color:#5a4f7a">Регата: топ-12 яхт и изменение хода за 7 дней</figcaption></figure>
-<details><summary style="cursor:pointer;font-size:14px;padding:6px 0">Показать таблицу «Капитаны по всем показателям» (47 яхт)</summary><img src="assets/discuss/mayak-tablica.jpg" alt="Маяк: капитаны по всем показателям" loading="lazy" style="width:100%;border-radius:14px;margin-top:6px"></details>
 </div>
 </details>
 <nav class="tabs" role="tablist"><button class="tab" role="tab" id="b-mentors" data-t="mentors">Наставники <span class="cnt">· 13</span></button><button class="tab" role="tab" id="b-captains" data-t="captains">Капитаны <span class="cnt">· 27</span></button><button class="tab" role="tab" id="b-ivan" data-t="ivan">В наставничестве у Ивана <span class="cnt">· 6</span></button><button class="tab" role="tab" id="b-marathon" data-t="marathon">Наставники марафона <span class="cnt">· 12</span></button></nav>
@@ -1060,7 +1057,7 @@ window.CASES_FOL_DATE='07.12';})();
    cases:Math.max((CASES[n]||[]).length,a[4]),fol:g[0],reels:typeof g[1]==='number'?g[1]:parseInt(g[1])||0,reelsT:String(g[1]),best:g[2],
    norm:Math.round(a[2]*a[3]/100),part:a[3],normP:a[2],rank:a[0],
    stay:dec?Math.round(100*a[5]/dec):0,x:a[5],s:a[7],y:a[6],vids:(VIDS[n]!=null)?VIDS[n]:(vids?parseInt(vids.querySelector('.v').textContent.replace(/\s/g,''))||0:0),txt,gr:GROW[n]?GROW[n][1]-GROW[n][0]:null,grA:GROW[n]?!GROW[n][2]:false});
-  P[P.length-1].sc=SCORE(P[P.length-1]);
+  P[P.length-1].sc=SCORE(P[P.length-1]);P[P.length-1].role=pid==='p-mentors'?'наставник':'';(window.__SC=window.__SC||[]).push(P[P.length-1]);
  }
  const M=[
   {k:'score',t:'Общий балл',d:'Общий балл капитана за неделю, черновик на согласование (критерии в блоке «Для обсуждения» вверху). Выполнил критерий — получаешь его вес целиком: не слились от 60% — 25, норму видео выполняют больше 35% людей — 20, больше 50% людей писали в чат — 15, роликов не меньше людей × 3 — 10, у капитана больше 7 рилсов — 10, прирост больше 1 000 подписчиков — 10. Максимум 90: ещё 10% пока не распределены.',v:p=>p.sc.t,f:p=>`${p.sc.t} <small>из 90</small>`},
@@ -1136,6 +1133,13 @@ window.CASES_FOL_DATE='07.12';})();
  const capN=ids('p-captains'),ivN=ids('p-ivan');
  document.querySelectorAll('article.card').forEach(c=>{const n=c.id.slice(2).replace(/-/g,' ');const nm=c.querySelector('.nm');if(ABS[n]&&nm&&!nm.querySelector('.abs')){const rk=nm.querySelector('.rk');const sp=document.createElement('span');sp.className='abs';sp.textContent=' ('+ABS[n]+')';rk?nm.insertBefore(sp,rk):nm.appendChild(sp);}});
  build('p-mentors',MENT);build('p-captains',capN);build('p-ivan',ivN);
+ (function(){const T=document.getElementById('scoreTable');if(!T||!window.__SC)return;
+  const seen=new Set(),A=window.__SC.filter(p=>!seen.has(p.n)&&seen.add(p.n)).sort((a,b)=>b.sc.t-a.sc.t||b.fol-a.fol);
+  const H=['🔁 Не слились<br><small>25</small>','🎬 Норма видео<br><small>20</small>','💬 Чат<br><small>15</small>','📹 Ролики<br><small>10</small>','🧢 Рилсы<br><small>10</small>','⭐ Подписчики<br><small>10</small>'];
+  const th='padding:6px 4px;font-size:12px;text-align:center;background:#efe6ff;position:sticky;top:0',td='padding:5px 4px;text-align:center;border-bottom:1px solid #eee;font-size:13px';
+  const col=t=>t>=60?'#0a7a3d':t>=40?'#8a6d00':'#b3261e';
+  T.innerHTML=`<table style="width:100%;border-collapse:collapse;min-width:640px;background:#fff;border-radius:12px"><tr><th style="${th}">№</th><th style="${th};text-align:left">Капитан</th>${H.map(h=>`<th style="${th}">${h}</th>`).join('')}<th style="${th}">Итого<br><small>из 90</small></th></tr>`+
+   A.map((p,i)=>`<tr><td style="${td}">${i+1}</td><td style="${td};text-align:left"><b>${DN[p.n]||p.n}</b><br><small style="color:#777">${p.team}${p.role?' · '+p.role:''}</small></td>${p.sc.C.map(c=>`<td style="${td}" title="${c.v.replace(/"/g,'&quot;')}">${c.ok?`<b style="color:#0a7a3d">${c.wt}</b>`:'<span style="color:#bbb">0</span>'}</td>`).join('')}<td style="${td};font-weight:800;font-size:15px;color:${col(p.sc.t)}">${p.sc.t}</td></tr>`).join('')+'</table><p style="font-size:12px;color:#5a4f7a;margin:6px 0 0">Зелёный — 60 и больше, жёлтый — 40–55, красный — меньше 40. Наведите на клетку, чтобы увидеть цифру.</p>';})();
 })();
 const IDS=["mentors","captains","ivan","marathon"];
 function showTab(id){ if(!IDS.includes(id)) id=IDS[0];
