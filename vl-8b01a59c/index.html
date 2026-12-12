@@ -403,7 +403,7 @@ function posterHTML(p,dreams){
    <h1 class="gt">Мой идеальный виш-лист 2027</h1>
    <div class="me">${avaHTML(p)}<div><b>${esc(p.n)}</b><span>${esc(p.r)} · ${esc(p.t)}</span></div></div></div>
    <div class="sum"><div><b>${ds.length}</b>мечт</div><div><b>${total?rub(total):'—'}</b>₽ на мечты</div><div><b>${ds.length?esc(fmtMs(ds[ds.length-1].date)):'—'}</b>следующий check point</div></div>
-   <div class="board">${ds.map(d=>`<div class="bc"><div class="i" style="background-image:url('${esc(sm(d.img))}')"></div><span class="dt">${esc(fmtMs(d.date))}</span><div class="tx"><b>${esc(d.t)}</b>${num(d.cost)?fmt(num(d.cost))+' ₽':'бесценно 💛'}</div></div>`).join('')}</div>
+   <div class="board">${ds.map(d=>`<div class="bc"><div class="i" style="background-image:url('${esc(sm(d.img))}')"></div><span class="dt">${esc(fmtMs(d.date))}</span><div class="tx"><b>${esc(d.t)}</b>${new URLSearchParams(location.search).has('v')?'':(num(d.cost)?fmt(num(d.cost))+' ₽':'бесценно 💛')}</div></div>`).join('')}</div>
    <div class="slogan"><b>Достигай мечты с&nbsp;Жёлтым</b></div></div>`;
 }
 function shareBtnsStaff(){
